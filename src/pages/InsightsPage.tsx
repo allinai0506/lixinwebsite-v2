@@ -158,7 +158,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/[0.1]">
                 <nav
                   aria-label="研究主题筛选"
-                  className="flex flex-wrap items-center gap-x-6 gap-y-2 -mb-px"
+                  className="flex flex-nowrap sm:flex-wrap items-center gap-x-6 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 -mb-px"
                 >
                   {RESEARCH_TOPIC_OPTIONS.map((opt) => {
                     const active = topicFilter === opt.id;
@@ -430,14 +430,14 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
       {/* Editorial Reader Modal */}
       {activeArticle && (
         <div
-          className="fixed inset-0 z-50 bg-[#071A33]/65 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#071A33]/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="article-modal-title"
           onClick={() => setActiveArticle(null)}
         >
           <div
-            className="bg-white rounded-lg border border-black/[0.08] shadow-[0_12px_36px_rgba(7,26,51,0.2)] max-w-3xl w-full max-h-[88vh] overflow-y-auto"
+            className="bg-white rounded-lg border border-black/[0.08] shadow-[0_12px_36px_rgba(7,26,51,0.2)] max-w-3xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sticky top-0 z-10 bg-white px-6 lg:px-8 py-4 border-b border-black/[0.08] flex items-center justify-between gap-4">

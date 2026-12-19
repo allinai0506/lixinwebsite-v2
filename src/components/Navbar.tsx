@@ -177,6 +177,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage }) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
       window.clearTimeout(closeTimerRef.current);
@@ -307,7 +316,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage }) => {
               }}
               aria-label={mobileOpen ? '关闭导航菜单' : '打开导航菜单'}
               aria-expanded={mobileOpen}
-              className={`lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md cursor-pointer transition-colors ${
+              className={`lg:hidden inline-flex items-center justify-center w-10 h-10 -mr-1.5 rounded-md cursor-pointer transition-colors ${
                 isOverlayHero
                   ? 'text-white hover:bg-white/15'
                   : 'text-[#071A33] hover:bg-neutral-100'
@@ -376,82 +385,89 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage }) => {
         </div>
       )}
 
-      {/* Mobile Architectural Drawer with Expandable Sub-Menus */}
+      {/* Mobile Architectural Drawer with Dimming Backdrop & Expandable Sub-Menus */}
       {mobileOpen && (
-        <div className="lg:hidden w-full bg-white border-b border-black/[0.1] shadow-[0_12px_28px_rgba(7,26,51,0.08)] max-h-[82dvh] overflow-y-auto">
-          <div className="max-w-[1280px] mx-auto px-4 py-3 divide-y divide-black/[0.08]">
-            {NAV_ITEMS.map((item) => {
-              const active = activePage === item.key;
-              const hasMenu = Boolean(item.children && item.children.length > 0);
-              const expanded = mobileExpanded === item.key;
-              return (
-                <div key={item.key} className="py-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => go(item.key)}
-                      className={`flex-1 py-2.5 text-left text-[15px] font-medium cursor-pointer ${
-                        active ? 'text-[#1447A6]' : 'text-[#071A33]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                    {hasMenu && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="lg:hidden fixed inset-0 top-14 bg-[#071A33]/35 backdrop-blur-[1px] z-[-1]"
+          />
+          <div className="lg:hidden w-full bg-white border-b border-black/[0.1] shadow-[0_12px_28px_rgba(7,26,51,0.12)] max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
+            <div className="max-w-[1280px] mx-auto px-4 py-3 divide-y divide-black/[0.08]">
+              {NAV_ITEMS.map((item) => {
+                const active = activePage === item.key;
+                const hasMenu = Boolean(item.children && item.children.length > 0);
+                const expanded = mobileExpanded === item.key;
+                return (
+                  <div key={item.key} className="py-0.5">
+                    <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
-                        aria-label={`展开${item.label}二级菜单`}
-                        aria-expanded={expanded}
-                        onClick={() =>
-                          setMobileExpanded((prev) => (prev === item.key ? null : item.key))
-                        }
-                        className="w-9 h-9 inline-flex items-center justify-center text-neutral-500 hover:text-[#071A33] cursor-pointer"
+                        onClick={() => go(item.key)}
+                        className={`flex-1 min-h-[44px] py-2.5 text-left text-[15px] font-medium cursor-pointer flex items-center ${
+                          active ? 'text-[#1447A6]' : 'text-[#071A33]'
+                        }`}
                       >
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-150 ${
-                            expanded ? 'rotate-180' : ''
-                          }`}
-                        />
+                        {item.label}
                       </button>
+                      {hasMenu && (
+                        <button
+                          type="button"
+                          aria-label={`展开${item.label}二级菜单`}
+                          aria-expanded={expanded}
+                          onClick={() =>
+                            setMobileExpanded((prev) => (prev === item.key ? null : item.key))
+                          }
+                          className="w-11 h-11 -mr-1.5 inline-flex items-center justify-center text-neutral-500 hover:text-[#071A33] cursor-pointer"
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-150 ${
+                              expanded ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
+                    </div>
+
+                    {hasMenu && expanded && item.children && (
+                      <div className="pl-3 pb-2.5 space-y-0.5 border-t border-black/[0.05] pt-1.5">
+                        {item.children.map((sub) => (
+                          <button
+                            key={sub.label}
+                            type="button"
+                            onClick={() => go(sub.page, sub.query)}
+                            className="w-full min-h-[42px] py-2 text-left text-[14px] text-neutral-700 hover:text-[#1447A6] flex items-center justify-between gap-2 cursor-pointer"
+                          >
+                            <span className="truncate">{sub.label}</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                          </button>
+                        ))}
+                      </div>
                     )}
                   </div>
+                );
+              })}
 
-                  {hasMenu && expanded && item.children && (
-                    <div className="pl-3 pb-2 space-y-1 border-t border-black/[0.05] pt-2">
-                      {item.children.map((sub) => (
-                        <button
-                          key={sub.label}
-                          type="button"
-                          onClick={() => go(sub.page, sub.query)}
-                          className="w-full py-2 text-left text-[13px] text-neutral-700 hover:text-[#1447A6] flex items-center justify-between gap-2 cursor-pointer"
-                        >
-                          <span className="truncate">{sub.label}</span>
-                          <ArrowRight className="w-3 h-3 text-neutral-400 shrink-0" />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            <div className="pt-3 pb-2 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => go('contact')}
-                className="w-full h-10 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] cursor-pointer transition-colors"
-              >
-                联系我们
-              </button>
-              <button
-                type="button"
-                onClick={() => go('contact', { section: 'verify' })}
-                className="w-full h-9 rounded-md text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.08] cursor-pointer"
-              >
-                报告防伪与备案核验说明
-              </button>
+              <div className="pt-4 pb-3 flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => go('contact')}
+                  className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] cursor-pointer transition-colors"
+                >
+                  联系我们
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('contact', { section: 'verify' })}
+                  className="w-full h-10 rounded-md text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.08] cursor-pointer"
+                >
+                  报告防伪与备案核验说明
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

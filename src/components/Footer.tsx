@@ -21,7 +21,7 @@ const FIRM_LINKS: { label: string; key: RouteKey; query?: Record<string, string>
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#071A33] text-slate-300 border-t-2 border-t-[#1447A6] mt-auto">
+    <footer className="bg-[#071A33] text-slate-300 border-t-2 border-t-[#1447A6] mt-auto pb-[env(safe-area-inset-bottom)]">
       <div className="max-w-[1280px] mx-auto px-4">
         {/* Top Tier: Firm Lockup & Mandate CTA */}
         <div className="py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/[0.12]">

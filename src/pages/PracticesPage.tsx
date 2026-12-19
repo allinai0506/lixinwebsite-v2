@@ -47,11 +47,48 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
         ]}
       />
 
+      {/* Mobile Horizontal Swipeable Practice Index */}
+      <div className="lg:hidden w-full bg-[#F8FAFC] border-b border-black/[0.08]">
+        <div
+          role="tablist"
+          aria-label="选择服务领域"
+          className="max-w-[1280px] mx-auto px-4 flex items-center gap-5 overflow-x-auto no-scrollbar"
+        >
+          {PRACTICE_AREAS.map((area, idx) => {
+            const active = area.id === current.id;
+            return (
+              <button
+                key={area.id}
+                role="tab"
+                type="button"
+                aria-selected={active}
+                onClick={() => {
+                  setSelectedId(area.id);
+                  setImgFailed(false);
+                }}
+                className={`relative py-3.5 text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  active ? 'text-[#071A33]' : 'text-neutral-500'
+                }`}
+              >
+                <span className="tabular text-[#1447A6] mr-1">{`0${idx + 1}`}</span>
+                {area.categoryLabel}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#1447A6] transition-opacity ${
+                    active ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Primary Practice Workspace */}
-      <section className="w-full bg-white py-10 lg:py-14 border-b border-black/[0.08]">
+      <section className="w-full bg-white py-8 lg:py-14 border-b border-black/[0.08]">
         <div className="max-w-[1280px] mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Sticky Chapter Index */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-[84px]">
+          {/* Left Sticky Chapter Index (Desktop) */}
+          <aside className="hidden lg:block lg:col-span-4 lg:sticky lg:top-[84px]">
             <div className="pb-3 border-b border-black/[0.12] flex items-center justify-between">
               <span className="text-xs font-medium tracking-wide text-[#071A33]">
                 全部专业服务板块
@@ -117,7 +154,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
           <div className="lg:col-span-8 space-y-8">
             {/* Hero Visual Banner (Real Photo or Deep Marine Typographic Banner) */}
             {current.image && !imgFailed ? (
-              <div className="relative aspect-[16/8] w-full rounded-lg overflow-hidden border border-black/[0.08] bg-[#071A33]">
+              <div className="relative aspect-[16/10] sm:aspect-[16/8] w-full rounded-lg overflow-hidden border border-black/[0.08] bg-[#071A33]">
                 <img
                   src={current.image}
                   alt={current.imageAlt ?? current.title}
@@ -129,17 +166,17 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#071A33]/78 via-[#071A33]/20 to-transparent"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 text-white space-y-1">
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 lg:p-7 text-white space-y-1">
                   <div className="text-xs font-medium text-sky-300 tabular">
                     {`0${currentIdx + 1}`} · {current.categoryLabel}
                   </div>
-                  <h2 className="font-display text-2xl lg:text-[28px] font-medium tracking-tight leading-tight text-white">
+                  <h2 className="font-display text-xl sm:text-2xl lg:text-[28px] font-medium tracking-tight leading-tight text-white">
                     {current.title}
                   </h2>
                 </div>
               </div>
             ) : (
-              <div className="relative aspect-[16/7] w-full rounded-lg overflow-hidden border border-black/[0.08] bg-[#071A33] flex items-end p-6 lg:p-8">
+              <div className="relative aspect-[16/9] sm:aspect-[16/7] w-full rounded-lg overflow-hidden border border-black/[0.08] bg-[#071A33] flex items-end p-4 sm:p-6 lg:p-8">
                 <img
                   src={MANDATES_ARCH_IMAGE}
                   alt=""
@@ -154,7 +191,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
                   <div className="text-xs font-medium text-sky-300 tabular">
                     {`0${currentIdx + 1}`} · {current.categoryLabel}
                   </div>
-                  <h2 className="font-display text-2xl lg:text-[28px] font-medium tracking-tight leading-tight text-white">
+                  <h2 className="font-display text-xl sm:text-2xl lg:text-[28px] font-medium tracking-tight leading-tight text-white">
                     {current.title}
                   </h2>
                 </div>
@@ -283,11 +320,11 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-black/[0.08] pt-5">
               <span className="text-xs text-neutral-500">
                 可协同跨领域技术专家与海外成员机构开展综合估值论证
               </span>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -296,14 +333,14 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
                       specialty: PRACTICE_TO_SPECIALTY[current.id] ?? 'all',
                     })
                   }
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.12] hover:border-[#1447A6] hover:text-[#1447A6] whitespace-nowrap cursor-pointer transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.12] hover:border-[#1447A6] hover:text-[#1447A6] whitespace-nowrap cursor-pointer transition-colors duration-150"
                 >
                   查看该领域专家团队
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('contact', { topic: current.title })}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap cursor-pointer transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap cursor-pointer transition-colors duration-150"
                 >
                   发起该领域业务委托
                   <ArrowRight className="w-3.5 h-3.5" />

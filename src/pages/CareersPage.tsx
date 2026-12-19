@@ -149,7 +149,7 @@ export const CareersPage: React.FC = () => {
                 href={`mailto:${CAREER_GROWTH_SYSTEM.hrEmails[0]}?subject=${encodeURIComponent(
                   `应聘-${activeJob.title}`,
                 )}`}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 transition-colors w-full sm:w-auto"
               >
                 <Mail className="w-3.5 h-3.5" />
                 发送应聘邮件
@@ -183,11 +183,12 @@ export const CareersPage: React.FC = () => {
             </h2>
           </div>
 
-          <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-white/[0.14] rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/[0.14]"
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-white/[0.14] rounded-lg overflow-hidden">
             {CAREER_GROWTH_SYSTEM.promotionPath.map((step, i) => (
-              <div key={step} className="p-6 bg-white/[0.03] space-y-3">
+              <div
+                key={step}
+                className="p-5 sm:p-6 bg-white/[0.03] border-r border-b border-white/[0.14] space-y-2.5"
+              >
                 <div className="flex items-center justify-between text-xs text-sky-300 tabular">
                   <span>{`层级 0${i + 1}`}</span>
                   {i < CAREER_GROWTH_SYSTEM.promotionPath.length - 1 && (

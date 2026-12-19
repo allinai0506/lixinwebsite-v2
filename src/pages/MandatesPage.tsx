@@ -118,12 +118,12 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
               className="absolute inset-0 bg-gradient-to-r from-[#071A33]/96 via-[#071A33]/90 to-[#071A33]/94"
             />
             <div className="relative z-10 max-w-[1280px] mx-auto px-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4">
                 {INSTITUTIONAL_METRICS.map((metric, idx) => (
                   <div
                     key={metric.unit}
                     className={`space-y-1.5 border-white/[0.14] ${
-                      idx % 2 === 1 ? 'sm:border-l sm:pl-6' : 'sm:pr-6'
+                      idx % 2 === 1 ? 'border-l pl-4 sm:pl-6' : 'pr-4 sm:pr-6'
                     } ${
                       idx >= 2 ? 'border-t pt-5 mt-5 lg:border-t-0 lg:pt-0 lg:mt-0' : ''
                     } ${
@@ -187,7 +187,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                   <div
                     role="tablist"
                     aria-label="按经济行为筛选案例"
-                    className="flex flex-wrap items-center gap-x-5 gap-y-2"
+                    className="flex flex-nowrap sm:flex-wrap items-center gap-x-5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5"
                   >
                     {CASE_BEHAVIOR_OPTIONS.map((opt) => {
                       const active = behaviorFilter === opt.id;
@@ -223,7 +223,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                   <div
                     role="tablist"
                     aria-label="按行业筛选案例"
-                    className="flex flex-wrap items-center gap-x-5 gap-y-2"
+                    className="flex flex-nowrap sm:flex-wrap items-center gap-x-5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5"
                   >
                     {CASE_INDUSTRY_OPTIONS.map((opt) => {
                       const active = industryFilter === opt.id;
@@ -497,7 +497,10 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                 </div>
               </div>
 
-              <div className="pt-2 overflow-x-auto">
+              <p className="md:hidden text-xs text-neutral-500">
+                左右滑动查看 2011 至 2025 年全部年度收入数据，点击柱体可切换高亮。
+              </p>
+              <div className="pt-2 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
                 <div className="relative min-w-[680px] h-[280px] pt-8 pb-8 flex flex-col justify-end">
                   {[10000, 20000, 30000].map((tick) => {
                     const bottomPct = Math.round((tick / Math.max(chartCeiling, maxRevenue)) * 100);
