@@ -1,0 +1,202 @@
+import React from 'react';
+import { ChevronRight } from 'lucide-react';
+import {
+  EDITORIAL_STUDY_IMAGE,
+  HERO_IMAGE,
+  INDUSTRIAL_TECH_IMAGE,
+  MANDATES_ARCH_IMAGE,
+  OUTBOUND_IMAGE,
+} from '../data/lixinData';
+import { navigate } from '../lib/router';
+
+export interface PageHeaderTab {
+  id: string;
+  label: string;
+}
+
+interface PageHeaderProps {
+  title: string;
+  subtitle: string;
+  currentLabel: string;
+  stats?: { label: string; value: string }[];
+  image?: string;
+  tabs?: PageHeaderTab[];
+  activeTab?: string;
+  onTabChange?: (tabId: string) => void;
+  tabsAriaLabel?: string;
+}
+
+const DEFAULT_MEDIA: Record<string, { src: string; alt: string; position: string }> = {
+  走进立信: {
+    src: HERO_IMAGE,
+    alt: '上海外滩建筑柱廊与陆家嘴金融区天际线',
+    position: 'object-[50%_58%]',
+  },
+  服务领域: {
+    src: INDUSTRIAL_TECH_IMAGE,
+    alt: '现代科研与产业园区建筑',
+    position: 'object-center',
+  },
+  公司业绩: {
+    src: MANDATES_ARCH_IMAGE,
+    alt: '金融中心蓝色时刻现代玻璃幕墙建筑群',
+    position: 'object-[50%_45%]',
+  },
+  立信成员: {
+    src: OUTBOUND_IMAGE,
+    alt: '港口航运与城市金融中心全景',
+    position: 'object-[50%_45%]',
+  },
+  新闻中心: {
+    src: EDITORIAL_STUDY_IMAGE,
+    alt: '上海外滩窗景前的黄铜天平与深蓝线装研究报告',
+    position: 'object-[55%_55%]',
+  },
+  诚聘英才: {
+    src: HERO_IMAGE,
+    alt: '上海陆家嘴金融区办公楼宇全景',
+    position: 'object-[50%_38%]',
+  },
+  联系我们: {
+    src: INDUSTRIAL_TECH_IMAGE,
+    alt: '现代办公园区环境',
+    position: 'object-[50%_55%]',
+  },
+};
+
+export const PageHeader: React.FC<PageHeaderProps> = ({
+  title,
+  subtitle,
+  currentLabel,
+  stats,
+  image,
+  tabs,
+  activeTab,
+  onTabChange,
+  tabsAriaLabel,
+}) => {
+  const media = image
+    ? { src: image, alt: title, position: 'object-center' }
+    : DEFAULT_MEDIA[currentLabel] ?? DEFAULT_MEDIA['走进立信'];
+
+  return (
+    <section className="relative pt-[84px] lg:pt-[92px] overflow-hidden bg-white border-b border-black/[0.08]">
+      {/* Subtle architectural paper grid & cool marine mist */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(140deg,rgba(20,71,166,0.03)_0%,rgba(255,255,255,0.6)_46%,rgba(7,26,51,0.04)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.38] bg-[linear-gradient(to_right,rgba(7,26,51,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(7,26,51,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.65),transparent)]"
+      />
+
+      <div className="relative max-w-[1280px] mx-auto px-4">
+        <div
+          className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center ${
+            tabs && tabs.length > 0 ? 'pb-7 lg:pb-8' : 'pb-8 lg:pb-10'
+          }`}
+        >
+          {/* Left editorial masthead */}
+          <div className="lg:col-span-7 flex flex-col justify-center gap-5">
+            <div className="space-y-3">
+              <nav aria-label="面包屑导航" className="flex items-center gap-1.5 text-xs text-neutral-500">
+                <button
+                  type="button"
+                  onClick={() => navigate('home')}
+                  className="hover:text-[#1447A6] cursor-pointer transition-colors duration-150"
+                >
+                  首页
+                </button>
+                <ChevronRight className="w-3 h-3 text-neutral-400 shrink-0" />
+                <span className="text-[#071A33] font-medium">{currentLabel}</span>
+              </nav>
+
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    上海立信资产评估
+                  </span>
+                </div>
+                <h1 className="font-display text-3xl lg:text-[38px] font-medium tracking-tight leading-[1.15] text-[#071A33] [text-wrap:balance]">
+                  {title}
+                </h1>
+                <p className="text-[14px] lg:text-[15px] leading-relaxed text-neutral-600 max-w-2xl">
+                  {subtitle}
+                </p>
+              </div>
+            </div>
+
+            {stats && stats.length > 0 && (
+              <div className="flex flex-wrap items-stretch border-t border-black/[0.08] pt-4 gap-y-3">
+                {stats.map((item, idx) => (
+                  <div
+                    key={item.label}
+                    className={`pr-6 ${
+                      idx > 0 ? 'pl-6 border-l border-black/[0.08]' : ''
+                    } space-y-0.5`}
+                  >
+                    <div className="text-xs text-neutral-500 leading-tight">{item.label}</div>
+                    <div className="font-display text-[17px] lg:text-lg font-medium text-[#071A33] tabular leading-tight">
+                      {item.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Right crisp architectural photo frame */}
+          <div className="lg:col-span-5 hidden sm:block">
+            <div className="relative w-full h-[172px] lg:h-[208px] overflow-hidden rounded-lg border border-black/[0.08] bg-[#071A33]">
+              <img
+                src={media.src}
+                alt={media.alt}
+                referrerPolicy="no-referrer"
+                className={`absolute inset-0 w-full h-full object-cover ${media.position}`}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-tr from-[#071A33]/35 via-transparent to-white/10"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Optional docked Big-Four underline sub-navigation */}
+        {tabs && tabs.length > 0 && onTabChange && (
+          <div
+            role="tablist"
+            aria-label={tabsAriaLabel ?? `${currentLabel}子栏目`}
+            className="flex items-center gap-6 lg:gap-8 overflow-x-auto border-t border-black/[0.08]"
+          >
+            {tabs.map((item) => {
+              const active = item.id === activeTab;
+              return (
+                <button
+                  key={item.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => onTabChange(item.id)}
+                  className={`relative py-3.5 text-[13px] lg:text-[14px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
+                    active ? 'text-[#071A33]' : 'text-neutral-500 hover:text-[#071A33]'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 bottom-0 h-[2px] transition-opacity duration-150 ${
+                      active ? 'bg-[#1447A6] opacity-100' : 'bg-[#1447A6] opacity-0'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
