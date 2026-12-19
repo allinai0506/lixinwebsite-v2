@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-well: #eceef2;
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-marine: #071a33;
+  --color-marine-surface: #0d2545;
+  --color-accent: #1447a6;
+  --color-accent-hover: #0e3682;
+
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: clip;
+    font-size: 14px;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: rgba(20, 71, 166, 0.08);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 横向滚动条右侧渐隐：提示还可以继续往右滑（属性由 useHScrollFade 挂载） */
+  [data-hscroll-overflow='true'] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+
+  /* Well & Surface primitives */
+  .ui-well {
+    background-color: rgb(229 231 235 / 0.55);
+    padding: 0.375rem; /* p-1.5 = 6px */
+    border-radius: 1rem; /* rounded-2xl = 16px */
+    border: 1px solid rgb(0 0 0 / 0.05);
+  }
+
+  .ui-well-tight {
+    background-color: rgb(229 231 235 / 0.65);
+    padding: 0.25rem; /* p-1 = 4px */
+    border-radius: 0.75rem; /* rounded-xl = 12px */
+    border: 1px solid rgb(0 0 0 / 0.04);
+  }
+
+  .ui-surface {
+    background-color: #ffffff;
+    border-radius: 0.625rem; /* 10px = 16px - 6px exact concentric */
+    border: 1px solid rgb(0 0 0 / 0.06);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .ui-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem; /* rounded-xl */
+    border: 1px solid rgb(0 0 0 / 0.06);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Compact grouped island radius helper */
+  .island-v-item {
+    border-radius: 4px;
+  }
+  .island-v-item:first-child {
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+  }
+  .island-v-item:last-child {
+    border-bottom-left-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+  }
+
+  .ui-dark-well {
+    background-color: rgb(255 255 255 / 0.05);
+    padding: 0.375rem; /* 6px */
+    border-radius: 1rem; /* 16px */
+    border: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .ui-dark-surface {
+    background-color: rgb(255 255 255 / 0.06);
+    border-radius: 0.625rem; /* 10px = 16px - 6px exact concentric */
+    border: 1px solid rgb(255 255 255 / 0.08);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    transform: translateY(12px);
+    opacity: 0.88;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-reveal {
+  animation: heroReveal 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-reveal {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

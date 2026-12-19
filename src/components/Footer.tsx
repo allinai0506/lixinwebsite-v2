@@ -1,0 +1,476 @@
+import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { LOGO_WHITE_IMAGE, PRACTICE_AREAS, WECHAT_QR_IMAGE } from '../data/lixinData';
+import { navigate, RouteKey } from '../lib/router';
+import { QrCodeModal } from './QrCodeModal';
+
+const ABOUT_LINKS: { label: string; key: RouteKey; query?: Record<string, string> }[] = [
+  { label: '立信简介与品牌传承', key: 'about', query: { tab: 'profile' } },
+  { label: '资质荣誉与行业贡献', key: 'about', query: { tab: 'credentials' } },
+  { label: '组织架构与质控体系', key: 'about', query: { tab: 'governance' } },
+  { label: '按专业线检索专家', key: 'about', query: { tab: 'team' } },
+];
+
+const FIRM_LINKS: { label: string; key: RouteKey; query?: Record<string, string> }[] = [
+  { label: '公司业绩与客户', key: 'mandates' },
+  { label: '立信成员网络', key: 'members' },
+  { label: '新闻中心与洞察', key: 'insights' },
+  { label: '准则研究与课题', key: 'insights', query: { category: 'research' } },
+  { label: '报告核验指引', key: 'contact', query: { section: 'verify' } },
+  { label: '诚聘英才', key: 'careers' },
+  { label: 'English Overview', key: 'en' },
+];
+
+interface FooterProps {
+  activePage?: RouteKey;
+  isEnglish?: boolean;
+}
+
+const EN_PRACTICE_LINKS = [
+  'Enterprise Valuation & Financial Reporting',
+  'Cross-Border Transactions & IVS Advisory',
+  'Real Estate, Land & Urban Renewal',
+  'Mining Rights & Natural Resources',
+  'Data Assets, IP & Due Diligence',
+  'Fiscal Performance & Credit Assessment',
+];
+
+function scrollToEnSection(id: string) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglishProp }) => {
+  const [qrOpen, setQrOpen] = useState(false);
+  const isEnglish = isEnglishProp ?? activePage === 'en';
+
+  const handleEnAnchor = (id: string) => {
+    if (activePage === 'en') {
+      scrollToEnSection(id);
+    } else {
+      navigate('en');
+      window.setTimeout(() => scrollToEnSection(id), 120);
+    }
+  };
+
+  if (isEnglish) {
+    return (
+      <footer
+        lang="en"
+        className="bg-[#071A33] text-slate-300 border-t-2 border-t-[#1447A6] mt-auto pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="max-w-[1280px] mx-auto px-4">
+          {/* Top Tier */}
+          <div className="py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/[0.12]">
+            <div className="space-y-2 max-w-2xl">
+              <button
+                type="button"
+                onClick={() =>
+                  activePage === 'en'
+                    ? window.scrollTo({ top: 0, behavior: 'smooth' })
+                    : navigate('en')
+                }
+                aria-label="Shanghai Lixin Appraisal Co., Ltd. · Back to top"
+                className="inline-flex items-center cursor-pointer transition-opacity hover:opacity-90"
+              >
+                <img
+                  src={LOGO_WHITE_IMAGE}
+                  alt="Shanghai Lixin Appraisal Co., Ltd."
+                  className="h-8 w-auto block"
+                />
+              </button>
+              <div className="font-display text-lg lg:text-xl font-medium tracking-tight text-white">
+                Shanghai Lixin Appraisal Co., Ltd.
+              </div>
+              <p className="text-[13px] leading-relaxed text-slate-300">
+                Inheriting Dr. Pan Xulun's 1927 "Lixin" brand. First-batch securities-qualified
+                appraisal institution in China, IVSC member organization, and National Civilized
+                Unit.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => navigate('home')}
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-white bg-white/[0.08] border border-white/[0.2] hover:bg-white/[0.16] whitespace-nowrap cursor-pointer transition-colors"
+              >
+                Chinese Portal
+              </button>
+              <a
+                href={`mailto:lixin@lixin.cn?subject=${encodeURIComponent(
+                  'International Valuation Inquiry — Shanghai Lixin Appraisal',
+                )}`}
+                className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap transition-colors"
+              >
+                Email Inquiry
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Middle Tier */}
+          <div className="py-10 lg:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 border-b border-white/[0.12]">
+            <div className="lg:col-span-2 space-y-3">
+              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+                Overview
+              </div>
+              <ul className="space-y-2.5 text-[13px]">
+                {[
+                  { label: 'Firm Profile', id: 'en-overview' },
+                  { label: 'Practice Areas', id: 'en-practices' },
+                  { label: 'Global Credentials', id: 'en-credentials' },
+                  { label: 'Contact HQ', id: 'en-contact' },
+                ].map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleEnAnchor(item.id)}
+                      className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-4 space-y-3">
+              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+                Core Practice Areas
+              </div>
+              <ul className="space-y-2.5 text-[13px]">
+                {EN_PRACTICE_LINKS.map((title) => (
+                  <li key={title}>
+                    <button
+                      type="button"
+                      onClick={() => handleEnAnchor('en-practices')}
+                      className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      {title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2 space-y-3">
+              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+                Chinese Portal
+              </div>
+              <ul className="space-y-2.5 text-[13px]">
+                {[
+                  { label: 'Home (中文首页)', key: 'home' as RouteKey, query: undefined },
+                  { label: 'Leadership & Team', key: 'about' as RouteKey, query: { tab: 'team' } },
+                  { label: 'Track Record', key: 'mandates' as RouteKey, query: undefined },
+                  { label: 'Member Network', key: 'members' as RouteKey, query: undefined },
+                  { label: 'News & Insights', key: 'insights' as RouteKey, query: undefined },
+                  { label: 'Careers', key: 'careers' as RouteKey, query: undefined },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(item.key, item.query)}
+                      className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-4 space-y-3">
+              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+                Shanghai Headquarters
+              </div>
+              <div className="space-y-2 text-[13px] leading-relaxed text-slate-300">
+                <div>8F, 738 Shenjianong Road, Pudong New Area, Shanghai 200135, P.R. China</div>
+                <div className="tabular">
+                  Tel:{' '}
+                  <a
+                    href="tel:+862168877288"
+                    className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                  >
+                    +86-21-68877288
+                  </a>
+                </div>
+                <div className="tabular">Fax: +86-21-68877020</div>
+                <div>
+                  Email:{' '}
+                  <a
+                    href="mailto:lixin@lixin.cn"
+                    className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                  >
+                    lixin@lixin.cn
+                  </a>
+                </div>
+                <div className="pt-2 text-xs text-slate-400">
+                  Offices: Beijing · SOE Division · Shenzhen · Jiangsu · Nanjing Office · Hubei ·
+                  Ningbo Lixin
+                </div>
+                <div className="pt-3 flex items-center gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setQrOpen(true)}
+                    aria-label="Enlarge Shanghai Lixin Official QR Code"
+                    className="w-[74px] h-[74px] p-1 rounded-md bg-white shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                  >
+                    <img
+                      src={WECHAT_QR_IMAGE}
+                      alt="Shanghai Lixin Official QR Code"
+                      className="w-full h-full object-contain block"
+                    />
+                  </button>
+                  <div className="space-y-0.5 text-xs leading-snug">
+                    <div className="font-medium text-white">Official QR Code</div>
+                    <div className="text-slate-400">Scan via WeChat</div>
+                    <button
+                      type="button"
+                      onClick={() => setQrOpen(true)}
+                      className="text-sky-300 hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+                    >
+                      Enlarge
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Tier */}
+          <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>© 1996-2026 Shanghai Lixin Appraisal Co., Ltd. All rights reserved.</span>
+              <span aria-hidden="true" className="hidden sm:inline text-white/20">
+                |
+              </span>
+              <span>Independent · Objective · Impartial</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 tabular">
+              <button
+                type="button"
+                onClick={() => navigate('privacy', { lang: 'en' })}
+                className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+              >
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('compliance', { lang: 'en' })}
+                className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+              >
+                Compliance & Ethics
+              </button>
+              <span aria-hidden="true" className="hidden sm:inline text-white/20">
+                |
+              </span>
+              <span>ICP 17038392-1</span>
+              <span>PSB 31011502005992</span>
+            </div>
+          </div>
+        </div>
+        <QrCodeModal open={qrOpen} onClose={() => setQrOpen(false)} lang="en" />
+      </footer>
+    );
+  }
+
+  return (
+    <footer className="bg-[#071A33] text-slate-300 border-t-2 border-t-[#1447A6] mt-auto pb-[env(safe-area-inset-bottom)]">
+      <div className="max-w-[1280px] mx-auto px-4">
+        {/* Top Tier: Firm Lockup & Mandate CTA */}
+        <div className="py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/[0.12]">
+          <div className="space-y-2 max-w-2xl">
+            <button
+              type="button"
+              onClick={() => navigate('home')}
+              aria-label="上海立信资产评估有限公司 · 返回首页"
+              className="inline-flex items-center cursor-pointer transition-opacity hover:opacity-90"
+            >
+              <img
+                src={LOGO_WHITE_IMAGE}
+                alt="上海立信资产评估有限公司"
+                className="h-8 w-auto block"
+              />
+            </button>
+            <div className="font-display text-lg lg:text-xl font-medium tracking-tight text-white">
+              上海立信资产评估有限公司
+            </div>
+            <p className="text-[13px] leading-relaxed text-slate-300">
+              承袭1927年潘序伦博士“立信”品牌，全国首批证券期货评估资质机构、国际评估准则理事会（IVSC）成员、全国文明单位。
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => navigate('contact', { section: 'verify' })}
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-white bg-white/[0.08] border border-white/[0.2] hover:bg-white/[0.16] whitespace-nowrap cursor-pointer transition-colors"
+            >
+              报告核验指引
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('contact')}
+              className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap cursor-pointer transition-colors"
+            >
+              发起评估委托咨询
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Middle Tier: Structured 4-Column Corporate Sitemap */}
+        <div className="py-10 lg:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 border-b border-white/[0.12]">
+          <div className="lg:col-span-2 space-y-3">
+            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              走进立信
+            </div>
+            <ul className="space-y-2.5 text-[13px]">
+              {ABOUT_LINKS.map((item) => (
+                <li key={item.label}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(item.key, item.query)}
+                    className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-4 space-y-3">
+            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              专业服务领域
+            </div>
+            <ul className="space-y-2.5 text-[13px]">
+              {PRACTICE_AREAS.map((area) => (
+                <li key={area.id}>
+                  <button
+                    type="button"
+                    onClick={() => navigate('practices', { id: area.id })}
+                    className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    {area.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2 space-y-3">
+            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              机构与洞察
+            </div>
+            <ul className="space-y-2.5 text-[13px]">
+              {FIRM_LINKS.map((item) => (
+                <li key={item.label}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(item.key, item.query)}
+                    className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-4 space-y-3">
+            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              上海总部与全国网络
+            </div>
+            <div className="space-y-2 text-[13px] leading-relaxed text-slate-300">
+              <div>上海市浦东新区沈家弄路738号8楼（邮编 200135）</div>
+              <div className="tabular">
+                总机：
+                <a
+                  href="tel:+862168877288"
+                  className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                >
+                  +86-21-68877288
+                </a>
+              </div>
+              <div className="tabular">传真：+86-21-68877020</div>
+              <div>
+                邮箱：
+                <a
+                  href="mailto:lixin@lixin.cn"
+                  className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                >
+                  lixin@lixin.cn
+                </a>
+              </div>
+              <div className="pt-2 text-xs text-slate-400">
+                全国分支：北京分公司 · 央企事业部 · 深圳 · 江苏 · 江苏办事处 · 湖北 · 宁波立信
+              </div>
+              <div className="pt-3 flex items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => setQrOpen(true)}
+                  aria-label="点击放大上海立信官方二维码"
+                  className="w-[74px] h-[74px] p-1 rounded-md bg-white shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                >
+                  <img
+                    src={WECHAT_QR_IMAGE}
+                    alt="上海立信资产评估有限公司官方二维码"
+                    className="w-full h-full object-contain block"
+                  />
+                </button>
+                <div className="space-y-0.5 text-xs leading-snug">
+                  <div className="font-medium text-white">官方二维码</div>
+                  <div className="text-slate-400">微信扫一扫 · 宣传册封底</div>
+                  <button
+                    type="button"
+                    onClick={() => setQrOpen(true)}
+                    className="text-sky-300 hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+                  >
+                    点击放大查看
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Tier: Legal & Motto Sign-off */}
+        <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>© 1996-2026 上海立信资产评估有限公司 版权所有</span>
+            <span aria-hidden="true" className="hidden sm:inline text-white/20">
+              |
+            </span>
+            <span>独立 · 客观 · 公正</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 tabular">
+            <button
+              type="button"
+              onClick={() => navigate('privacy')}
+              className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+            >
+              隐私政策
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('compliance')}
+              className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+            >
+              合规与监督通道
+            </button>
+            <span aria-hidden="true" className="hidden sm:inline text-white/20">
+              |
+            </span>
+            <span>沪ICP备17038392号-1</span>
+            <span>沪公网安备 31011502005992号</span>
+          </div>
+        </div>
+      </div>
+      <QrCodeModal open={qrOpen} onClose={() => setQrOpen(false)} lang="zh" />
+    </footer>
+  );
+};

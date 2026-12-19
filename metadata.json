@@ -1,0 +1,8 @@
+{
+  "name": "Remix 上海立信资产评估有限公司",
+  "description": "始于1996年的中国权威资产评估与价值咨询机构，恪守独立、客观、公正执业准则，评定当下价值之实，估算未来发展之势。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
