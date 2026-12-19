@@ -53,6 +53,12 @@
     display: none;
   }
 
+  /* 横向滚动条右侧渐隐：提示还可以继续往右滑（属性由 useHScrollFade 挂载） */
+  [data-hscroll-overflow='true'] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+
   /* Well & Surface primitives */
   .ui-well {
     background-color: rgb(229 231 235 / 0.55);

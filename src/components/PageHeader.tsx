@@ -8,6 +8,7 @@ import {
   OUTBOUND_IMAGE,
 } from '../data/lixinData';
 import { navigate } from '../lib/router';
+import { useHScrollFade } from '../lib/useHScrollFade';
 
 export interface PageHeaderTab {
   id: string;
@@ -78,6 +79,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   const media = image
     ? { src: image, alt: title, position: 'object-center' }
     : DEFAULT_MEDIA[currentLabel] ?? DEFAULT_MEDIA['走进立信'];
+  const tabsRef = useHScrollFade<HTMLDivElement>();
 
   return (
     <section className="relative pt-[84px] lg:pt-[92px] overflow-hidden bg-white border-b border-black/[0.08]">
@@ -175,6 +177,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           <div
             role="tablist"
             aria-label={tabsAriaLabel ?? `${currentLabel}子栏目`}
+            ref={tabsRef}
             className="flex items-center gap-6 lg:gap-8 overflow-x-auto no-scrollbar border-t border-black/[0.08] -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {tabs.map((item) => {

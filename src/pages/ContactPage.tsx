@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { OFFICE_LOCATIONS, VERIFICATION_CONTACTS } from '../data/lixinData';
@@ -53,6 +53,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [brief, setBrief] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const successRef = useRef<HTMLDivElement | null>(null);
 
   const hqOffice = OFFICE_LOCATIONS[0];
 
@@ -78,6 +79,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       }
     }
   }, [initialSection]);
+
+  // 提交成功后表单区块被成功卡片替换，需把视口带到成功卡片上，否则用户在窄屏下看不到任何反馈
+  useEffect(() => {
+    if (!submittedRef) return;
+    const el = successRef.current;
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
+  }, [submittedRef]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -134,7 +144,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
             {submittedRef ? (
-              <div className="border border-black/[0.08] rounded-lg bg-[#F8FAFC] p-6 lg:p-8 space-y-4">
+              <div
+                ref={successRef}
+                tabIndex={-1}
+                className="border border-black/[0.08] rounded-lg bg-[#F8FAFC] p-6 lg:p-8 space-y-4 outline-none scroll-mt-24"
+              >
                 <div className="flex items-center gap-2.5 text-[#1447A6]">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
                   <h3 className="font-display text-xl font-medium text-[#071A33]">

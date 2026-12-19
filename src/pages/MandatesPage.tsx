@@ -14,6 +14,7 @@ import {
   REVENUE_SERIES,
 } from '../data/lixinData';
 import { navigate } from '../lib/router';
+import { useHScrollFade } from '../lib/useHScrollFade';
 
 type MandateTab = 'cases' | 'distribution' | 'revenue';
 
@@ -59,6 +60,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
   const [behaviorFilter, setBehaviorFilter] = useState<CaseBehaviorId>('all');
   const [industryFilter, setIndustryFilter] = useState<CaseIndustryId>('all');
   const [hoveredYear, setHoveredYear] = useState<string | null>('2021');
+  const behaviorTabsRef = useHScrollFade<HTMLDivElement>();
+  const industryTabsRef = useHScrollFade<HTMLDivElement>();
 
   useEffect(() => {
     if (initialTab && VALID_MANDATE_TABS.has(initialTab as MandateTab)) {
@@ -187,6 +190,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                   <div
                     role="tablist"
                     aria-label="按经济行为筛选案例"
+                    ref={behaviorTabsRef}
                     className="flex flex-nowrap sm:flex-wrap items-center gap-x-5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5"
                   >
                     {CASE_BEHAVIOR_OPTIONS.map((opt) => {
@@ -223,6 +227,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                   <div
                     role="tablist"
                     aria-label="按行业筛选案例"
+                    ref={industryTabsRef}
                     className="flex flex-nowrap sm:flex-wrap items-center gap-x-5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5"
                   >
                     {CASE_INDUSTRY_OPTIONS.map((opt) => {

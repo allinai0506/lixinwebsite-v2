@@ -25,6 +25,7 @@ import {
   TeamSpecialtyId,
 } from '../data/lixinData';
 import { navigate } from '../lib/router';
+import { useHScrollFade } from '../lib/useHScrollFade';
 
 type AboutTab = 'profile' | 'credentials' | 'governance' | 'team';
 
@@ -73,6 +74,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       ? (initialSpecialty as TeamSpecialtyId)
       : 'all',
   );
+  const scenarioTabsRef = useHScrollFade<HTMLDivElement>();
+  const specialtyTabsRef = useHScrollFade<HTMLDivElement>();
 
   useEffect(() => {
     if (initialTab && VALID_TABS.has(initialTab as AboutTab)) {
@@ -308,6 +311,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div
                   role="tablist"
                   aria-label="方法论场景"
+                  ref={scenarioTabsRef}
                   className="flex items-center gap-5 overflow-x-auto no-scrollbar border-b lg:border-b-0 border-white/[0.1] -mx-4 px-4 lg:mx-0 lg:px-0"
                 >
                   {METHODOLOGY_SCENARIOS.map((s) => {
@@ -717,6 +721,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div
                   role="tablist"
                   aria-label="按专业线筛选专家"
+                  ref={specialtyTabsRef}
                   className="flex items-center gap-x-6 overflow-x-auto no-scrollbar border-t border-black/[0.08] pt-3 -mx-4 px-4 sm:mx-0 sm:px-0"
                 >
                   {TEAM_SPECIALTY_OPTIONS.map((option) => {

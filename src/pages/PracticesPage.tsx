@@ -10,6 +10,7 @@ import {
   PRACTICE_TO_SPECIALTY,
 } from '../data/lixinData';
 import { navigate } from '../lib/router';
+import { useHScrollFade } from '../lib/useHScrollFade';
 
 interface PracticesPageProps {
   initialId?: string;
@@ -22,6 +23,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
       : PRACTICE_AREAS[0].id,
   );
   const [imgFailed, setImgFailed] = useState(false);
+  const practiceTabsRef = useHScrollFade<HTMLDivElement>();
 
   useEffect(() => {
     if (initialId && PRACTICE_AREAS.some((p) => p.id === initialId)) {
@@ -52,6 +54,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId }) => {
         <div
           role="tablist"
           aria-label="选择服务领域"
+          ref={practiceTabsRef}
           className="max-w-[1280px] mx-auto px-4 flex items-center gap-5 overflow-x-auto no-scrollbar"
         >
           {PRACTICE_AREAS.map((area, idx) => {

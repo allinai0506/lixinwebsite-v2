@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { LOGO_IMAGE, PRACTICE_AREAS } from '../data/lixinData';
 import { navigate, RouteKey } from '../lib/router';
+import { useBodyScrollLock } from '../lib/useBodyScrollLock';
 
 interface NavbarProps {
   activePage: RouteKey;
@@ -177,14 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage }) => {
     };
   }, []);
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [mobileOpen]);
+  useBodyScrollLock(mobileOpen);
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {

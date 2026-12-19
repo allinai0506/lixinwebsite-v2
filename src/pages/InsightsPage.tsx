@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, FileText, X } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { navigate } from '../lib/router';
+import { useBodyScrollLock } from '../lib/useBodyScrollLock';
+import { useHScrollFade } from '../lib/useHScrollFade';
 import {
   INSIGHT_ARTICLES,
   InsightArticle,
@@ -53,6 +55,9 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
   const [topicFilter, setTopicFilter] = useState<ResearchTopicId>('all');
   const [activeArticle, setActiveArticle] = useState<InsightArticle | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const researchTabsRef = useHScrollFade<HTMLElement>();
+
+  useBodyScrollLock(!!activeArticle);
 
   useEffect(() => {
     if (initialCategory && VALID_CATEGORIES.has(initialCategory as CategoryFilter)) {
@@ -158,6 +163,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/[0.1]">
                 <nav
                   aria-label="研究主题筛选"
+                  ref={researchTabsRef}
                   className="flex flex-nowrap sm:flex-wrap items-center gap-x-6 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 -mb-px"
                 >
                   {RESEARCH_TOPIC_OPTIONS.map((opt) => {
