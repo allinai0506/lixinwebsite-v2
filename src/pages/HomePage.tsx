@@ -86,7 +86,7 @@ export const HomePage: React.FC = () => {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#071A33]/82 via-[#071A33]/50 to-[#071A33]/18"
+          className="absolute inset-0 bg-gradient-to-r from-[#071A33]/92 via-[#071A33]/77 to-[#071A33]/56"
         />
         <div
           aria-hidden="true"
@@ -100,7 +100,7 @@ export const HomePage: React.FC = () => {
                 评定当下价值之实，估算未来发展之势
               </h1>
               <p className="text-sm leading-snug text-white/90 max-w-[56ch]">
-                上海立信资产评估有限公司成立于1996年，承袭1927年“立信”品牌，全国首批证券期货评估资质与沪上矿业权评估资质兼备，国际评估准则理事会（IVSC）成员。
+                全国首批证券期货评估资质，国际评估准则理事会（IVSC）成员机构。
               </p>
             </div>
 
