@@ -129,16 +129,22 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
             </div>
 
             {stats && stats.length > 0 && (
-              <div className="flex flex-wrap items-stretch border-t border-black/[0.08] pt-4 gap-y-3">
+              <div className="grid grid-cols-2 gap-y-3 sm:flex sm:flex-wrap sm:items-stretch border-t border-black/[0.08] pt-4">
                 {stats.map((item, idx) => (
                   <div
                     key={item.label}
-                    className={`pr-6 ${
-                      idx > 0 ? 'pl-6 border-l border-black/[0.08]' : ''
-                    } space-y-0.5`}
+                    className={`space-y-0.5 border-black/[0.08] ${
+                      idx % 2 === 1 ? 'border-l pl-4 sm:pl-6' : 'pr-4 sm:pr-6'
+                    } ${
+                      idx >= 2
+                        ? 'col-span-2 border-t pt-3 sm:col-span-1 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-6'
+                        : ''
+                    } ${idx === 0 ? 'sm:border-l-0 sm:pl-0' : ''} ${
+                      idx === stats.length - 1 ? 'sm:pr-0' : 'sm:pr-6'
+                    }`}
                   >
                     <div className="text-xs text-neutral-500 leading-tight">{item.label}</div>
-                    <div className="font-display text-[17px] lg:text-lg font-medium text-[#071A33] tabular leading-tight">
+                    <div className="font-display text-[16px] sm:text-[17px] lg:text-lg font-medium text-[#071A33] tabular leading-tight">
                       {item.value}
                     </div>
                   </div>
@@ -169,7 +175,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           <div
             role="tablist"
             aria-label={tabsAriaLabel ?? `${currentLabel}子栏目`}
-            className="flex items-center gap-6 lg:gap-8 overflow-x-auto border-t border-black/[0.08]"
+            className="flex items-center gap-6 lg:gap-8 overflow-x-auto no-scrollbar border-t border-black/[0.08] -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {tabs.map((item) => {
               const active = item.id === activeTab;

@@ -308,7 +308,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div
                   role="tablist"
                   aria-label="方法论场景"
-                  className="flex flex-wrap items-center gap-5 border-b lg:border-b-0 border-white/[0.1]"
+                  className="flex items-center gap-5 overflow-x-auto no-scrollbar border-b lg:border-b-0 border-white/[0.1] -mx-4 px-4 lg:mx-0 lg:px-0"
                 >
                   {METHODOLOGY_SCENARIOS.map((s) => {
                     const active = s.id === currentScenario.id;
@@ -530,8 +530,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     { tier: '质量控', desc: '项目经理、总评估师与法定代表人三级审核制度' },
                     { tier: '风险防', desc: '严格按监管要求提取风险基金并投保执业责任保险' },
                   ].map((row) => (
-                    <div key={row.tier} className="py-4 flex items-baseline gap-5">
-                      <span className="text-xs font-medium text-[#1447A6] w-14 shrink-0">
+                    <div
+                      key={row.tier}
+                      className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5"
+                    >
+                      <span className="text-xs font-medium text-[#1447A6] sm:w-14 shrink-0">
                         {row.tier}
                       </span>
                       <span className="text-[14px] leading-relaxed text-neutral-800">{row.desc}</span>
@@ -714,7 +717,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div
                   role="tablist"
                   aria-label="按专业线筛选专家"
-                  className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/[0.08] pt-3"
+                  className="flex items-center gap-x-6 overflow-x-auto no-scrollbar border-t border-black/[0.08] pt-3 -mx-4 px-4 sm:mx-0 sm:px-0"
                 >
                   {TEAM_SPECIALTY_OPTIONS.map((option) => {
                     const active = specialty === option.id;
@@ -744,7 +747,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
               {showChairman && (
                 <div className="space-y-4">
-                  <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
                     <h3 className="font-display text-xl font-medium text-[#071A33]">
                       董事长
                     </h3>
@@ -787,7 +790,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
               {otherBoard.length > 0 && (
                 <div className="space-y-4">
-                  <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
                     <h3 className="font-display text-xl font-medium text-[#071A33]">
                       董事会成员与核心高管
                     </h3>
@@ -827,16 +830,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                             />
                           </div>
                           <div
-                            className={`p-6 flex flex-col justify-between gap-4 ${
+                            className={`p-5 sm:p-6 flex flex-col justify-between gap-4 ${
                               single ? 'md:col-span-8 md:p-8' : 'flex-1'
                             }`}
                           >
                             <div className="space-y-2">
-                              <div className="flex items-baseline justify-between gap-3">
+                              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                                 <h4 className="font-display text-xl lg:text-[22px] font-medium text-[#071A33]">
                                   {member.name}
                                 </h4>
-                                <span className="text-xs font-medium text-[#1447A6] text-right shrink-0">
+                                <span className="text-xs font-medium text-[#1447A6]">
                                   {member.title}
                                 </span>
                               </div>

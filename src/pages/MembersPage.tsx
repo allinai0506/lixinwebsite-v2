@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { GROUP_AFFILIATES, OFFICE_LOCATIONS } from '../data/lixinData';
@@ -77,8 +77,18 @@ export const MembersPage: React.FC = () => {
       : ALL_MEMBERS.filter((m) => m.group === groupFilter);
 
   const [selectedId, setSelectedId] = useState<string>(ALL_MEMBERS[0].id);
+  const dossierRef = useRef<HTMLDivElement | null>(null);
   const current =
     filteredMembers.find((m) => m.id === selectedId) ?? filteredMembers[0] ?? ALL_MEMBERS[0];
+
+  const handleSelectMember = (id: string) => {
+    setSelectedId(id);
+    if (window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        dossierRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  };
 
   const handleGroupChange = (id: string) => {
     const nextGroup = id as MemberGroup;
@@ -125,8 +135,8 @@ export const MembersPage: React.FC = () => {
                   <button
                     key={member.id}
                     type="button"
-                    onClick={() => setSelectedId(member.id)}
-                    className={`group w-full py-3.5 px-3 -mx-3 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors duration-150 ${
+                    onClick={() => handleSelectMember(member.id)}
+                    className={`group w-full min-h-[56px] py-3.5 px-3 -mx-3 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors duration-150 ${
                       active ? 'bg-[#F8FAFC]' : 'hover:bg-[#F8FAFC]/70'
                     }`}
                   >
@@ -156,7 +166,10 @@ export const MembersPage: React.FC = () => {
           </aside>
 
           {/* Right Institutional Dossier */}
-          <div className="lg:col-span-7 lg:sticky lg:top-[84px] border border-black/[0.08] rounded-lg bg-white overflow-hidden">
+          <div
+            ref={dossierRef}
+            className="lg:col-span-7 lg:sticky lg:top-[84px] scroll-mt-20 border border-black/[0.08] rounded-lg bg-white overflow-hidden"
+          >
             <div className="p-6 lg:p-8 border-b border-black/[0.08] bg-[#F8FAFC] space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
                 <span className="font-medium text-[#1447A6]">{current.group}</span>

@@ -107,7 +107,7 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
             >
               发起评估委托咨询
               <ArrowRight className="w-3.5 h-3.5" />
@@ -392,11 +392,11 @@ export const HomePage: React.FC = () => {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-[#071A33]/72 via-[#071A33]/12 to-transparent"
                   />
-                  <div className="absolute inset-x-0 bottom-0 px-5 pb-4 flex items-center justify-between gap-2">
+                  <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 pb-3.5 sm:pb-4 flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1.5">
                     <span className="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-[#071A33]/90 text-white border border-white/[0.18]">
                       {tag}
                     </span>
-                    <span className="text-xs font-medium text-white/90">{scopeNote}</span>
+                    <span className="text-xs font-medium text-white/90 leading-snug">{scopeNote}</span>
                   </div>
                 </div>
 
@@ -508,11 +508,11 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => navigate('mandates')}
-                  className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
                 >
                   查看公司业绩
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -520,7 +520,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('members')}
-                  className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-[13px] font-medium text-white bg-white/[0.08] border border-white/[0.18] hover:bg-white/[0.16] whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-white/[0.08] border border-white/[0.18] hover:bg-white/[0.16] whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
                 >
                   立信成员网络
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -535,7 +535,7 @@ export const HomePage: React.FC = () => {
                   key={item.title}
                   type="button"
                   onClick={() => navigate('mandates')}
-                  className="group w-full py-5 px-2 -mx-2 rounded hover:bg-white/[0.06] text-left flex flex-col sm:flex-row sm:items-start gap-4 cursor-pointer transition-colors duration-150"
+                  className="group w-full py-5 px-0 sm:px-2 sm:-mx-2 rounded hover:bg-white/[0.06] text-left flex flex-col sm:flex-row sm:items-start gap-4 cursor-pointer transition-colors duration-150"
                 >
                   <div className="sm:w-[116px] shrink-0 space-y-0.5">
                     <div className="font-display text-2xl font-medium text-sky-300 tabular leading-none">

@@ -175,7 +175,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={orgName}
                       onChange={(e) => setOrgName(e.target.value)}
                       placeholder="例：上海某某科技股份有限公司"
-                      className="w-full h-10 px-3 rounded-md text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -192,7 +192,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       placeholder="例：张先生，财务总监"
-                      className="w-full h-10 px-3 rounded-md text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
                     />
                   </div>
                 </div>
@@ -212,7 +212,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={contactPhoneOrEmail}
                       onChange={(e) => setContactPhoneOrEmail(e.target.value)}
                       placeholder="手机号码或 name@company.com"
-                      className="w-full h-10 px-3 rounded-md text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -226,7 +226,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       id="inquiryType"
                       value={inquiryType}
                       onChange={(e) => setInquiryType(e.target.value)}
-                      className="w-full h-10 px-3 rounded-md text-[14px] bg-white border border-black/[0.14] text-[#071A33] focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] focus:outline-none focus:border-[#1447A6] transition-colors"
                     >
                       {INQUIRY_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -247,7 +247,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={brief}
                     onChange={(e) => setBrief(e.target.value)}
                     placeholder="请简述评估目的、涉及资产类型及预计时间节点"
-                    className="w-full p-3 rounded-md text-[14px] leading-relaxed bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                    className="w-full p-3 rounded-md text-[16px] sm:text-[14px] leading-relaxed bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
                   />
                 </div>
 
@@ -263,7 +263,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </span>
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-11 sm:h-10 px-5 rounded-lg text-[14px] sm:text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                   >
                     提交委托意向
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -357,7 +357,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   setInquiryType('评估报告防伪与合规核验咨询');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap cursor-pointer transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap cursor-pointer transition-colors"
               >
                 发起报告核验咨询
                 <ArrowRight className="w-3.5 h-3.5" />
