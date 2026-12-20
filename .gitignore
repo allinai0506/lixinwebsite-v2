@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# 站点素材源文件：仅本机留存，不入库、不参与打包
+source-assets/
