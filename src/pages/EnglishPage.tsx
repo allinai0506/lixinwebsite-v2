@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { EnglishInquiry } from '../components/EnglishInquiry';
 import { ProjectIllustration } from '../components/ProjectIllustration';
-import { EDITORIAL_STATS, FEATURED_CLIENTS, INTERNATIONAL_PROJECTS } from '../data/homeHighlights';
+import { CLIENT_LOGO_SIZE_CLASS, EDITORIAL_STATS, FEATURED_CLIENTS, INTERNATIONAL_PROJECTS } from '../data/homeHighlights';
 import {
   BOARD_PROFILES, EXPERT_NEEDS, HERO_IMAGE, PAN_CALLIGRAPHY_IMAGE, PAN_PORTRAIT_IMAGE, REGIONAL_LEADERS,
 } from '../data/lixinData';
@@ -74,9 +74,9 @@ export function EnglishPage() {
           <h2 className={heading}>Selected clients</h2>
           <ul className="mt-6 grid grid-cols-3 gap-px bg-slate-200 sm:grid-cols-4 lg:grid-cols-6">
             {FEATURED_CLIENTS.map(([logo, , name]) => (
-              <li key={logo} className="flex h-16 items-center justify-center bg-white px-3 sm:h-24">
+              <li key={logo} className="flex h-16 items-center justify-center bg-white px-4 sm:h-24">
                 <img src={`/src/assets/images/clients/${logo}.webp`} alt={name} loading="lazy"
-                  className="h-10 w-full max-w-28 object-contain saturate-50 transition-[filter] hover:saturate-100 sm:h-14" />
+                  className={`w-full ${CLIENT_LOGO_SIZE_CLASS[logo] ?? 'max-w-28 h-10 sm:h-14'} object-contain saturate-50 transition-[filter] hover:saturate-100`} />
               </li>
             ))}
           </ul>

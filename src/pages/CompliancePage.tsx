@@ -187,8 +187,8 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ lang = 'zh' }) =
               </h2>
               <p className="text-[13px] leading-relaxed text-neutral-600">
                 {isEn
-                  ? 'A dedicated standalone disciplinary hotline/mailbox has not been separately published in our 2026 corporate brochure. Until then, please direct compliance, ethics, or report-authenticity inquiries to Shanghai headquarters below.'
-                  : '注：本司暂未于公开宣传册中另行刊登独立纪检举报专线或专用邮箱；专设通道公示前，执业质量、职业道德及报告核验反馈均可通过上海总部官方电话与邮箱直达质量与合规对接部门。'}
+                  ? 'Please direct compliance, ethics, independence, or report-authenticity inquiries to Shanghai headquarters below. A dedicated standalone disciplinary hotline/mailbox will be published here once formally approved.'
+                  : '执业质量、职业道德、独立性及报告核验反馈，请通过以下上海总部官方电话与邮箱联系质量与合规对接部门。（专设纪检监督专线与专用邮箱将于正式审定公示后在此增列。）'}
               </p>
 
               <dl className="pt-3 border-t border-black/[0.08] space-y-2 text-[13px] text-neutral-700 tabular">

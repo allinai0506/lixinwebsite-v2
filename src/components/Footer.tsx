@@ -293,8 +293,8 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             <div className="font-display text-lg lg:text-xl font-medium tracking-tight text-white">
               上海立信资产评估有限公司
             </div>
-            <p className="text-[13px] leading-relaxed text-slate-300">
-              承袭1927年潘序伦博士“立信”品牌，全国首批证券期货评估资质机构、国际评估准则理事会（IVSC）成员、全国文明单位。
+            <p className="text-[13px] leading-relaxed text-slate-300 max-w-2xl">
+              承袭1927年潘序伦博士“立信”品牌，<span className="whitespace-nowrap">全国首批证券期货评估资质机构；</span><br className="hidden sm:inline" /><span className="whitespace-nowrap">国际评估准则理事会（IVSC）成员、</span><span className="whitespace-nowrap">全国文明单位。</span>
             </p>
           </div>
 
@@ -419,7 +419,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                 </button>
                 <div className="space-y-0.5 text-xs leading-snug">
                   <div className="font-medium text-white">官方二维码</div>
-                  <div className="text-slate-400">微信扫一扫 · 宣传册封底</div>
+                  <div className="text-slate-400">微信扫一扫 · 关注立信评估</div>
                   <button
                     type="button"
                     onClick={() => setQrOpen(true)}

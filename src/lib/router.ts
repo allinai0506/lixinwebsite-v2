@@ -19,7 +19,7 @@ export interface RouteState {
 }
 
 export const ROUTE_TITLES: Record<RouteKey, string> = {
-  home: '上海立信资产评估有限公司 | 评现值之实，估未来之势',
+  home: '上海立信资产评估有限公司 | 评定当下价值之实，估算未来发展之势',
   about: '走进立信 | 上海立信资产评估有限公司',
   practices: '服务领域 | 上海立信资产评估有限公司',
   mandates: '公司业绩 | 上海立信资产评估有限公司',

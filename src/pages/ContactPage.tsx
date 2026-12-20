@@ -402,7 +402,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </button>
                 <div className="space-y-1 text-xs leading-relaxed">
                   <div className="font-medium text-[#071A33]">官方二维码</div>
-                  <p className="text-neutral-600">使用微信扫一扫（源自2026版宣传册封底）。</p>
+                  <p className="text-neutral-600">使用微信扫一扫 · 关注立信评估。</p>
                   <button
                     type="button"
                     onClick={() => setQrOpen(true)}

@@ -603,7 +603,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
               </div>
 
               <p className="text-xs leading-relaxed text-neutral-500 pt-1">
-                数据来源：上海立信资产评估有限公司官方披露及2026年画册（单位：万元）。2022–2025年受宏观周期与资本市场发行节奏调整影响呈现行业共性波动，但公司整体规模仍稳固保持在2.5亿元以上。
+                数据来源：上海立信资产评估有限公司官方披露（单位：万元）。2022–2025年受宏观周期与资本市场发行节奏调整影响呈现行业共性波动，但公司整体规模仍稳固保持在2.5亿元以上。
               </p>
             </div>
           </section>

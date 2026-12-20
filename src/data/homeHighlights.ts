@@ -41,6 +41,21 @@ export const FEATURED_CLIENTS = [
   ['willsemi', '韦尔股份', 'Will Semiconductor'],
 ];
 
+export const CLIENT_LOGO_SIZE_CLASS: Record<string, string> = {
+  cmg: 'max-w-28 h-10 sm:h-[52px]',
+  cccc: 'max-w-[144px] h-10 sm:h-12',
+  crrc: 'max-w-[136px] h-9 sm:h-11',
+  baowu: 'max-w-[140px] h-8 sm:h-10',
+  huaneng: 'max-w-28 h-10 sm:h-12',
+  sinopharm: 'max-w-[144px] h-9 sm:h-11',
+  cosco: 'max-w-[132px] h-11 sm:h-[56px]',
+  minmetals: 'max-w-24 h-10 sm:h-12',
+  volkswagen: 'max-w-24 h-10 sm:h-[46px]',
+  lenovo: 'max-w-[138px] h-7 sm:h-8',
+  ibm: 'max-w-[104px] h-9 sm:h-10',
+  willsemi: 'max-w-24 h-10 sm:h-12',
+};
+
 export const INTERNATIONAL_PROJECTS = [
   {
     subject: 'chip',

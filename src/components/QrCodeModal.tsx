@@ -53,8 +53,8 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({ open, onClose, lang = 
           </div>
           <p className="text-xs text-neutral-500">
             {isEn
-              ? 'Scan via WeChat · Source: 2026 Brochure Back Cover'
-              : '请使用微信扫一扫 · 源自2026版公司宣传册封底'}
+              ? 'Scan via WeChat · Follow Shanghai Lixin'
+              : '请使用微信扫一扫 · 关注立信评估'}
           </p>
         </div>
 

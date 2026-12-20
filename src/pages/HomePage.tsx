@@ -10,7 +10,7 @@ import {
   PAN_PORTRAIT_IMAGE,
   PRACTICE_AREAS,
 } from '../data/lixinData';
-import { EDITORIAL_STATS, FEATURED_CLIENTS, INTERNATIONAL_PROJECTS } from '../data/homeHighlights';
+import { CLIENT_LOGO_SIZE_CLASS, EDITORIAL_STATS, FEATURED_CLIENTS, INTERNATIONAL_PROJECTS } from '../data/homeHighlights';
 import { HomeExperts } from '../components/HomeExperts';
 import { ProjectIllustration } from '../components/ProjectIllustration';
 import { navigate } from '../lib/router';
@@ -136,9 +136,9 @@ export const HomePage: React.FC = () => {
           </h2>
           <ul className="mt-6 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-px bg-slate-200">
             {FEATURED_CLIENTS.map(([logo, name]) => (
-              <li key={logo} className="flex items-center justify-center h-16 sm:h-24 lg:h-28 bg-white px-3">
+              <li key={logo} className="flex items-center justify-center h-16 sm:h-24 lg:h-28 bg-white px-4">
                 <img src={`/src/assets/images/clients/${logo}.webp`} alt={name} loading="lazy"
-                  className="w-full max-w-28 h-10 sm:h-14 object-contain saturate-50 hover:saturate-100 transition-[filter]" />
+                  className={`w-full ${CLIENT_LOGO_SIZE_CLASS[logo] ?? 'max-w-28 h-10 sm:h-14'} object-contain saturate-50 hover:saturate-100 transition-[filter]`} />
               </li>
             ))}
           </ul>
@@ -547,22 +547,33 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <section aria-labelledby="contact-title" className="bg-gradient-to-r from-[#071A33] to-[#123C70] py-8 sm:py-10 lg:py-14 text-white">
+      <section aria-labelledby="contact-title" className="bg-[#EEF3FA] border-t border-black/[0.08] py-10 sm:py-12 lg:py-14 text-[#071A33]">
         <div className="max-w-[1280px] mx-auto px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div>
-            <p className="text-sm text-blue-200 mb-3">联系立信</p>
-            <h2 id="contact-title" className="font-display text-2xl lg:text-[28px] text-balance">为您的重大决策，提供专业的价值判断</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-200">从企业并购、跨境投资到国资改革与无形资产评估，欢迎与立信团队交流项目需求。</p>
-            <p className="mt-3 text-xs sm:text-sm leading-6 text-blue-200 break-keep max-[360px]:[word-spacing:-2px]">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="lixin-rule text-accent" aria-hidden="true" />
+              <span className="text-xs font-medium tracking-wide text-[#1447A6]">联系立信</span>
+            </div>
+            <h2 id="contact-title" className="font-display text-2xl lg:text-[28px] font-medium text-[#071A33] text-balance">为您的重大决策，提供专业的价值判断</h2>
+            <p className="mt-3 text-sm leading-6 text-neutral-600">从企业并购、跨境投资到国资改革与无形资产评估，欢迎与立信团队交流项目需求。</p>
+            <p className="mt-3 text-xs sm:text-sm leading-6 text-[#1447A6] break-keep max-[360px]:[word-spacing:-2px]">
               独立执业 · 利益冲突排查 · 商业秘密保护 · 三级审核
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0 max-[360px]:flex-col">
-            <button type="button" onClick={focusExperts} className={primaryAction}>
+            <button
+              type="button"
+              onClick={focusExperts}
+              className="inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-5 text-sm font-medium cursor-pointer bg-[#071A33] text-white hover:bg-[#1447A6] transition-colors"
+            >
               咨询评估专家 <ArrowRight className="size-4" />
             </button>
-            <button type="button" onClick={() => navigate('contact', { section: 'offices' })} className={secondaryAction}>
-              联系全国分支机构 <ArrowRight className="size-4" />
+            <button
+              type="button"
+              onClick={() => navigate('contact', { section: 'offices' })}
+              className="inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-5 text-sm font-medium cursor-pointer bg-white border border-black/[0.14] text-[#071A33] hover:border-[#1447A6] hover:text-[#1447A6] transition-colors"
+            >
+              浏览全国分支机构 <ArrowRight className="size-4" />
             </button>
           </div>
         </div>
