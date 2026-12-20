@@ -316,14 +316,14 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
               onClick={() => navigate('contact')}
               className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap cursor-pointer transition-colors"
             >
-              发起评估委托咨询
+              联系评估团队
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
         {/* Middle Tier: Structured 4-Column Corporate Sitemap */}
-        <div className="py-10 lg:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 border-b border-white/[0.12]">
+        <div className="py-7 lg:py-12 grid grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-6 lg:gap-10 border-b border-white/[0.12]">
           <div className="lg:col-span-2 space-y-3">
             <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
               走进立信
@@ -343,11 +343,11 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             </ul>
           </div>
 
-          <div className="lg:col-span-4 space-y-3">
+          <div className="max-sm:row-start-2 col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
             <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
               专业服务领域
             </div>
-            <ul className="space-y-2.5 text-[13px]">
+            <ul className="grid grid-cols-2 gap-3 sm:block sm:space-y-2.5 text-[13px]">
               {PRACTICE_AREAS.map((area) => (
                 <li key={area.id}>
                   <button
@@ -381,7 +381,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             </ul>
           </div>
 
-          <div className="lg:col-span-4 space-y-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
             <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
               上海总部与全国网络
             </div>

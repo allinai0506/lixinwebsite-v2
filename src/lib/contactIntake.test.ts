@@ -14,12 +14,27 @@ import {
 test('validateInquiryInput rejects missing required fields', () => {
   const err = validateInquiryInput({
     orgName: '  ',
-    contactName: '张三',
+    contactName: ' ',
     contactPhoneOrEmail: '13800138000',
     inquiryType: '企业价值评估',
     brief: '',
   });
-  assert.equal(err, '请完整填写机构名称、联系人及有效联系电话或企业邮箱。');
+  assert.equal(err, '请填写联系人称呼和联系电话或邮箱。');
+});
+
+test('a first inquiry can omit the organization without leaving blank fields in the draft', () => {
+  const input = {
+    orgName: '  ', contactName: '张女士', contactPhoneOrEmail: 'client@example.com',
+    inquiryType: '商誉减值测试', brief: '',
+  };
+  assert.equal(validateInquiryInput(input), null);
+  assert.ok(validateInquiryInput({ ...input, contactPhoneOrEmail: '' }));
+  assert.ok(validateInquiryInput({ ...input, contactPhoneOrEmail: '-------' }));
+  const draft = buildInquiryDraft(input);
+  assert.ok(draft.subject.endsWith(input.inquiryType));
+  assert.ok(!draft.body.includes('委托机构/企业'));
+  assert.ok(draft.body.includes(input.contactName));
+  assert.ok(draft.body.includes(input.contactPhoneOrEmail));
 });
 
 test('validateInquiryInput rejects malformed phone or email', () => {

@@ -35,6 +35,46 @@
   h1,
   h2 {
     font-family: var(--font-display);
+    text-wrap: balance;
+    line-break: strict;
+  }
+
+  h3, p {
+    text-wrap: pretty;
+  }
+
+  :where(button, a, summary, input, select, textarea):focus-visible {
+    outline: 2px solid #609cef;
+    outline-offset: 3px;
+  }
+
+  :where(button, a, summary) {
+    transition: color 160ms, background-color 160ms, border-color 160ms;
+  }
+
+  /* The paired strokes echo the two parts of 评估. */
+  .lixin-rule {
+    width: 1.5rem;
+    height: 6px;
+    flex: none;
+    border-top: 2px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) left bottom / 60% 1px no-repeat;
+  }
+
+  .lixin-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .lixin-heading::before {
+    content: "";
+    flex: none;
+    width: 4px;
+    height: 0.95em;
+    background: var(--color-accent);
+    box-shadow: 3px 0 white, 4px 0 var(--color-accent);
+    margin-right: 4px;
   }
 
   .font-display {
