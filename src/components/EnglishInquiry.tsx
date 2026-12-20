@@ -56,40 +56,40 @@ export function EnglishInquiry({ request }: { request: { topic: string } }) {
   }
 
   return (
-    <section id="en-contact" tabIndex={-1} className="scroll-mt-14 bg-marine py-10 lg:py-16 text-white">
+    <section id="en-contact" tabIndex={-1} className="scroll-mt-14 bg-[#EEF3FA] border-t border-[#1447A6]/[0.12] py-10 lg:py-16 text-marine">
       <div className="mx-auto grid max-w-[1280px] gap-7 px-4 lg:grid-cols-[2fr_3fr] lg:gap-14">
         <div>
-          <p className="text-xs uppercase tracking-widest text-blue-200">Shanghai headquarters</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-accent">Shanghai headquarters</p>
           <h2 className="mt-3 text-3xl lg:text-4xl">Discuss a valuation</h2>
-          <p className="mt-4 max-w-md text-sm leading-6 text-slate-200">
+          <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">
             Call or email us directly, or prepare an email here. Please keep confidential information out of your first inquiry.
           </p>
           <div className="my-4 flex flex-col items-start">
-            <a className="inline-flex min-h-11 items-center gap-3 hover:underline" href={toTelHref(OFFICIAL_HQ_PHONE)}><Phone size={16} />{OFFICIAL_HQ_PHONE}</a>
-            <a className="inline-flex min-h-11 items-center gap-3 hover:underline" href={`mailto:${HQ_INQUIRY_EMAIL}`}><Mail size={16} />{HQ_INQUIRY_EMAIL}</a>
+            <a className="inline-flex min-h-11 items-center gap-3 text-marine hover:text-accent hover:underline" href={toTelHref(OFFICIAL_HQ_PHONE)}><Phone size={16} />{OFFICIAL_HQ_PHONE}</a>
+            <a className="inline-flex min-h-11 items-center gap-3 text-marine hover:text-accent hover:underline" href={`mailto:${HQ_INQUIRY_EMAIL}`}><Mail size={16} />{HQ_INQUIRY_EMAIL}</a>
           </div>
-          <address className="text-sm not-italic leading-6 text-slate-300">
+          <address className="text-sm not-italic leading-6 text-slate-600">
             8F, 738 Shenjianong Road, Pudong New Area<br />Shanghai 200135, China
           </address>
           <details className="mt-3 text-sm">
-            <summary className="cursor-pointer py-3 text-blue-200">Regional offices in China</summary>
-            <ul className="divide-y divide-white/15">
+            <summary className="cursor-pointer py-3 font-medium text-accent">Regional offices in China</summary>
+            <ul className="divide-y divide-slate-200">
               {OFFICE_LOCATIONS.filter(office => offices[office.id]).map(office => {
                 const phone = '+86 ' + office.phone.split('/')[0].trim().replace(/^0/, '');
                 return (
-                  <li key={office.id} className="flex flex-wrap items-center justify-between gap-x-2 py-2">
+                  <li key={office.id} className="flex flex-wrap items-center justify-between gap-x-2 py-2 text-slate-700">
                     {offices[office.id]}
-                    <a className="py-1 hover:underline" href={toTelHref(phone)}>{phone}</a>
+                    <a className="py-1 text-accent hover:underline" href={toTelHref(phone)}>{phone}</a>
                   </li>
                 );
               })}
             </ul>
           </details>
-          <p className="mt-5 border-t border-white/20 pt-4 text-sm leading-6 text-blue-100">
+          <p className="mt-5 border-t border-[#1447A6]/[0.14] pt-4 text-sm leading-6 text-slate-600">
             We check independence and conflicts of interest before accepting an engagement. Where needed, we arrange a confidentiality agreement before sharing sensitive documents.
           </p>
         </div>
-        <div className="min-w-0 rounded-lg bg-white p-5 text-marine sm:p-8">
+        <div className="min-w-0 rounded-lg border border-black/[0.08] bg-white p-5 text-marine shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-8">
           {draft ? (
             <div ref={result} tabIndex={-1} className="scroll-mt-24 space-y-4 [overflow-wrap:anywhere]">
               <h3 className="font-display text-2xl">Draft ready. No email has been sent.</h3>

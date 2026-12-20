@@ -234,7 +234,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     “弘扬潘序伦博士倡导的‘信以立志、信以守身、信以处事、信以待人’立信精神，建成世界一流的资产评估公司。”
                   </blockquote>
                   <p className="text-xs text-neutral-500">
-                    上海立信资产评估有限公司（1996–2026）· 董事长杨伟暾三十周年正式署名致辞审定更新中
+                    上海立信资产评估有限公司（1996–2026）
                   </p>
                 </div>
               </div>

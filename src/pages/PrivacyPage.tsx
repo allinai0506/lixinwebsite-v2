@@ -13,8 +13,7 @@ const ZH_SECTIONS = [
     num: '01',
     title: '适用范围与声明性质',
     paragraphs: [
-      '本隐私与信息保护声明适用于上海立信资产评估有限公司（以下简称“上海立信”或“本司”）官方展示网站。本声明旨在如实说明本网站的信息处理方式及线下正式委托中的保密原则。',
-      '提示：正式对外发布版本之法律条款细则以本司法律合规部门最终审定稿为准。',
+      '本隐私与信息保护声明适用于上海立信资产评估有限公司（以下简称“上海立信”或“本司”）官方网站。本声明旨在如实说明本网站的信息处理方式及线下正式委托中的保密原则。',
     ],
   },
   {
@@ -56,7 +55,6 @@ const EN_SECTIONS = [
     title: 'Scope & Legal Notice',
     paragraphs: [
       'This Privacy & Data Protection Notice describes how Shanghai Lixin Appraisal Co., Ltd. ("Shanghai Lixin") handles information on this official corporate website and outlines our confidentiality principles for offline client engagements.',
-      'Note: Final binding legal terms remain subject to formal approval by Shanghai Lixin\'s legal and compliance function.',
     ],
   },
   {

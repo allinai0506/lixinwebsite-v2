@@ -402,7 +402,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                 </a>
               </div>
               <div className="pt-2 text-xs text-slate-400">
-                全国分支：北京分公司 · 央企事业部 · 深圳 · 江苏 · 江苏办事处 · 湖北 · 宁波立信
+                全国分支：<span className="whitespace-nowrap">北京分公司</span> · <span className="whitespace-nowrap">央企事业部</span> · <span className="whitespace-nowrap">深圳</span> · <span className="whitespace-nowrap">江苏</span> · <span className="whitespace-nowrap">江苏办事处</span> · <span className="whitespace-nowrap">湖北</span> · <span className="whitespace-nowrap">宁波立信</span>
               </div>
               <div className="pt-3 flex items-center gap-3.5">
                 <button
