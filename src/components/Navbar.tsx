@@ -195,15 +195,17 @@ const NAV_ITEMS: NavItemConfig[] = [
 
 const EN_NAV_LINKS: { id: string; label: string }[] = [
   { id: 'en-overview', label: 'Overview' },
-  { id: 'en-practices', label: 'Practices' },
-  { id: 'en-credentials', label: 'Credentials' },
-  { id: 'en-contact', label: 'Contact' },
+  { id: 'en-credentials', label: 'Projects' },
+  { id: 'en-practices', label: 'Services' },
+  { id: 'en-quality', label: 'Quality' },
+  { id: 'en-team', label: 'Team' },
+  { id: 'en-heritage', label: 'Heritage' },
 ];
 
 function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.scrollIntoView({ block: 'start' });
   }
 }
 

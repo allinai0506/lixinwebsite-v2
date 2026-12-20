@@ -64,7 +64,7 @@ const EN_SECTIONS = [
     title: 'Website Data Handling & Local Processing',
     paragraphs: [
       'This site operates as an informational corporate portal. It does not require user accounts, does not maintain a backend database of visitor submissions, and does not deploy advertising or cross-site tracking cookies.',
-      'When using the pre-communication inquiry form on the Chinese Contact page, entered details are processed strictly inside your browser to generate a standardized mailto email draft. No form content is transmitted to or stored on our servers. Please review drafts before sending via your email client and avoid attaching confidential client workpapers in initial correspondence.',
+      'The English and Chinese inquiry forms use your browser to prepare an email draft. You can copy the draft or open it in your email app. No form content is transmitted to or stored on our servers. Please review drafts before sending via your email client and avoid attaching confidential client workpapers in initial correspondence.',
     ],
   },
   {

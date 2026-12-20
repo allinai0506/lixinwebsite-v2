@@ -122,3 +122,21 @@ test('ECONOMIC_BEHAVIOR_ROUTES maps every quick-route tile to a unique destinati
     'Every quick-route tile should navigate to a distinct destination or section',
   );
 });
+
+test('English inquiries validate locally and encode the selected service without changing Chinese defaults', () => {
+  const input = {
+    contactName: 'A & B', contactPhoneOrEmail: 'a@example.org', orgName: '',
+    inquiryType: 'Data & intellectual property', brief: 'Licensing 50% + fees',
+  };
+  assert.match(validateInquiryInput({ ...input, contactName: '' }, 'en')!, /name/i);
+  assert.match(validateInquiryInput({ ...input, contactPhoneOrEmail: '---' }, 'en')!, /valid/i);
+  assert.equal(validateInquiryInput(input, 'en'), null);
+  const draft = buildInquiryDraft(input, HQ_INQUIRY_EMAIL, 'en');
+  const mail = new URL(draft.mailtoHref);
+  assert.equal(mail.pathname, HQ_INQUIRY_EMAIL);
+  assert.equal(mail.searchParams.get('body'), draft.body);
+  assert.equal(mail.searchParams.get('subject'), draft.subject);
+  assert.ok(draft.body.includes(input.brief) && draft.subject.includes(input.inquiryType));
+  assert.doesNotMatch(draft.body, /[一-龥]|Organisation:/);
+  assert.match(buildInquiryDraft(input).subject, /官网业务咨询/);
+});

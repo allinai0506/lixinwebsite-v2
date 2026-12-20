@@ -1070,29 +1070,35 @@ export const TEAM_SPECIALTY_MAP: Record<string, TeamSpecialtyId[]> = {
 export const EXPERT_NEEDS = [
   {
     title: '企业并购与重组', name: '姚凌', specialty: 'ma', topic: '企业价值',
+    en: { name: 'Yao Ling', title: 'Mergers and restructuring', experience: 'Worked on SAIC Motor’s restructuring and Walvax Biotechnology’s acquisition of assets through a share issue.' },
     experience: '参与上汽集团资产重组、沃森生物发行股份购买资产等项目。',
   },
   {
     title: '境外投资与并购', name: '于洪涛', specialty: 'outbound', topic: '跨境出海',
+    en: { name: 'Yu Hongtao', title: 'Cross-border investment', experience: 'Values businesses for overseas acquisitions, public listings and major corporate restructurings.' },
     experience: '长期负责大型企业海外并购、股改上市及重大资产重组评估。',
   },
   {
     title: '矿业权评估', name: '于学滋', specialty: 'mining', topic: '矿业权',
+    en: { name: 'Yu Xuezi', title: 'Mining rights', experience: 'Led mining rights valuations for the listings of Chalco in Shanghai and China Shenhua in Hong Kong.' },
     experience: '主持中铝 A 股、神华 H 股上市相关矿业权评估项目。',
   },
   {
     title: '商誉减值测试', name: '骆自玲', specialty: 'ma', topic: '企业价值',
+    en: { name: 'Luo Ziling', title: 'Goodwill impairment', experience: 'Helped develop standard working papers for goodwill impairment testing and has valued major equity acquisitions.' },
     experience: '参与制定商誉减值测试评估标准底稿，具有重大股权收购评估经验。',
   },
   {
     title: '数据资产评估', name: '舒英', specialty: 'data-ip', topic: '数据资产',
+    en: { name: 'Shu Ying', title: 'Data assets', experience: 'Deputy chair of the China Appraisal Society’s professional committee on data asset valuation.' },
     experience: '中国资产评估协会数据资产评估专业委员会副主任委员。',
   },
   {
     title: '央企资产评估', name: '于红梅', specialty: 'soe', topic: '国资改革',
+    en: { name: 'Yu Hongmei', title: 'State-owned enterprises', experience: 'Has worked on valuations for central state-owned enterprises for over 20 years.' },
     experience: '从事中央企业资产评估工作二十余年，负责北京央企事业部工作。',
   },
-] satisfies { title: string; name: string; specialty: TeamSpecialtyId; topic: string; experience: string }[];
+] satisfies { title: string; name: string; specialty: TeamSpecialtyId; topic: string; experience: string; en: { name: string; title: string; experience: string } }[];
 
 export const PRACTICE_TO_SPECIALTY: Record<string, TeamSpecialtyId> = {
   'enterprise-valuation': 'ma',

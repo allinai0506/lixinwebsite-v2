@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { LOGO_WHITE_IMAGE, PRACTICE_AREAS, WECHAT_QR_IMAGE } from '../data/lixinData';
 import { navigate, RouteKey } from '../lib/router';
+import { EN_PRACTICES } from '../lib/englishConstants';
 import { QrCodeModal } from './QrCodeModal';
 
 const ABOUT_LINKS: { label: string; key: RouteKey; query?: Record<string, string> }[] = [
@@ -18,7 +19,7 @@ const FIRM_LINKS: { label: string; key: RouteKey; query?: Record<string, string>
   { label: '准则研究与课题', key: 'insights', query: { category: 'research' } },
   { label: '报告核验指引', key: 'contact', query: { section: 'verify' } },
   { label: '诚聘英才', key: 'careers' },
-  { label: 'English Overview', key: 'en' },
+  { label: 'English site', key: 'en' },
 ];
 
 interface FooterProps {
@@ -26,19 +27,10 @@ interface FooterProps {
   isEnglish?: boolean;
 }
 
-const EN_PRACTICE_LINKS = [
-  'Enterprise Valuation & Financial Reporting',
-  'Cross-Border Transactions & IVS Advisory',
-  'Real Estate, Land & Urban Renewal',
-  'Mining Rights & Natural Resources',
-  'Data Assets, IP & Due Diligence',
-  'Fiscal Performance & Credit Assessment',
-];
-
 function scrollToEnSection(id: string) {
   const el = document.getElementById(id);
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.scrollIntoView({ block: 'start' });
   }
 }
 
@@ -85,13 +77,13 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                 Shanghai Lixin Appraisal Co., Ltd.
               </div>
               <p className="text-[13px] leading-relaxed text-slate-300">
-                Inheriting Dr. Pan Xulun's 1927 "Lixin" brand. First-batch securities-qualified
-                appraisal institution in China, IVSC member organization, and National Civilized
-                Unit.
+                Founded in Shanghai in 1996, Lixin was among the first firms in China to qualify
+                for securities and futures appraisal work. Lixin joined the International Valuation
+                Standards Council in 2025.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto shrink-0">
+            <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto shrink-0">
               <button
                 type="button"
                 onClick={() => navigate('home')}
@@ -112,16 +104,19 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
           </div>
 
           {/* Middle Tier */}
-          <div className="py-10 lg:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 border-b border-white/[0.12]">
+          <div className="py-8 lg:py-12 grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10 border-b border-white/[0.12]">
             <div className="lg:col-span-2 space-y-3">
               <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
                 Overview
               </div>
               <ul className="space-y-2.5 text-[13px]">
                 {[
-                  { label: 'Firm Profile', id: 'en-overview' },
-                  { label: 'Practice Areas', id: 'en-practices' },
-                  { label: 'Global Credentials', id: 'en-credentials' },
+                  { label: 'Firm overview', id: 'en-overview' },
+                  { label: 'Selected clients', id: 'en-clients' },
+                  { label: 'International projects', id: 'en-credentials' },
+                  { label: 'Quality assurance', id: 'en-quality' },
+                  { label: 'Our professionals', id: 'en-team' },
+                  { label: 'Our heritage', id: 'en-heritage' },
                   { label: 'Contact HQ', id: 'en-contact' },
                 ].map((item) => (
                   <li key={item.id}>
@@ -137,16 +132,16 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
               </ul>
             </div>
 
-            <div className="lg:col-span-4 space-y-3">
+            <div className="max-sm:row-start-2 col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
               <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
-                Core Practice Areas
+                Services
               </div>
               <ul className="space-y-2.5 text-[13px]">
-                {EN_PRACTICE_LINKS.map((title) => (
+                {EN_PRACTICES.map(({ title, id }) => (
                   <li key={title}>
                     <button
                       type="button"
-                      onClick={() => handleEnAnchor('en-practices')}
+                      onClick={() => handleEnAnchor(`en-${id}`)}
                       className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
                     >
                       {title}
@@ -162,7 +157,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
               </div>
               <ul className="space-y-2.5 text-[13px]">
                 {[
-                  { label: 'Home (中文首页)', key: 'home' as RouteKey, query: undefined },
+                  { label: 'Home (Chinese)', key: 'home' as RouteKey, query: undefined },
                   { label: 'Leadership & Team', key: 'about' as RouteKey, query: { tab: 'team' } },
                   { label: 'Track Record', key: 'mandates' as RouteKey, query: undefined },
                   { label: 'Member Network', key: 'members' as RouteKey, query: undefined },
@@ -182,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
               </ul>
             </div>
 
-            <div className="lg:col-span-4 space-y-3">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
               <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
                 Shanghai Headquarters
               </div>

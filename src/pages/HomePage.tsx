@@ -10,69 +10,10 @@ import {
   PAN_PORTRAIT_IMAGE,
   PRACTICE_AREAS,
 } from '../data/lixinData';
+import { EDITORIAL_STATS, FEATURED_CLIENTS, INTERNATIONAL_PROJECTS } from '../data/homeHighlights';
 import { HomeExperts } from '../components/HomeExperts';
 import { ProjectIllustration } from '../components/ProjectIllustration';
 import { navigate } from '../lib/router';
-
-const EDITORIAL_STATS = [
-  {
-    figure: '三十载',
-    label: '1996年创立于上海',
-    detail: '承袭1927年潘序伦“立信”品牌，全国首批证券期货评估机构之一',
-  },
-  {
-    figure: '6大洲39国',
-    label: '全球项目经验',
-    detail: '已完成数百项境外评估及咨询项目，涉及半导体、矿业和港口等领域',
-  },
-  {
-    figure: '连续3年',
-    label: '上海国资评估质量评价榜首',
-    detail: '2021–2023年，上海市企业国有资产评估项目参与机构执业质量综合评价第一',
-  },
-  {
-    figure: 'IVSC',
-    label: '国际评估准则理事会成员',
-    detail: '2025年加入，增进与全球客户及合作伙伴的互信',
-  },
-];
-
-// 公司介绍第 24 页（印刷页码 22），仅展示画册已列明的客户。
-const FEATURED_CLIENTS = [
-  ['cmg', '招商局集团'],
-  ['cccc', '中国交建'],
-  ['crrc', '中国中车'],
-  ['baowu', '中国宝武'],
-  ['huaneng', '中国华能'],
-  ['sinopharm', '国药集团'],
-  ['cosco', '中远海运'],
-  ['minmetals', '中国五矿'],
-  ['volkswagen', '大众汽车'],
-  ['lenovo', '联想集团'],
-  ['ibm', 'IBM'],
-  ['willsemi', '韦尔股份'],
-];
-
-const INTERNATIONAL_PROJECTS = [
-  {
-    subject: 'chip',
-    category: '半导体跨境并购',
-    title: '韦尔股份收购北京豪威',
-    detail: '2019年，立信承办韦尔股份发行股份收购北京豪威项目。标的资产分布于美国、新加坡等多个国家和地区。项目通过证监会并购重组委第21次会议审核。',
-  },
-  {
-    subject: 'mine',
-    category: '境外采矿权评估',
-    title: '南非帕拉博拉铜矿',
-    detail: '2016年，立信受宣化工程机械股份有限公司委托，评估南非帕拉博拉铜矿采矿权。该重组项目获证监会无条件通过，并获《新财富》当年“海外最佳并购项目”。',
-  },
-  {
-    subject: 'port',
-    category: '港口基础设施评估',
-    title: '比利时泽布吕赫港口',
-    detail: '受上海国际港务集团委托，立信团队赴比利时开展泽布吕赫港口调研和评估。评估结果获得港务局和境外机构认可。',
-  },
-] as const;
 
 function focusExperts() {
   const section = document.getElementById('experts');
