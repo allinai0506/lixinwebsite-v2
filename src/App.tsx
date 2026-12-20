@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useEffect } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { isEnglishChrome } from './lib/complianceLinks';
@@ -23,6 +24,10 @@ export default function App() {
   const route = useHashRoute();
   const langParam = route.params.get('lang');
   const isEnglish = isEnglishChrome(route.page, langParam);
+
+  useEffect(() => {
+    document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
+  }, [isEnglish]);
 
   const renderPage = () => {
     switch (route.page) {
