@@ -15,8 +15,8 @@ import { navigate } from '../lib/router';
 
 const EDITORIAL_STATS = [
   {
-    figure: '1996',
-    label: '创立于上海',
+    figure: '三十载',
+    label: '1996年创立于上海',
     detail: '承袭1927年潘序伦“立信”品牌，全国首批证券期货评估机构之一',
   },
   {
@@ -108,7 +108,7 @@ export const HomePage: React.FC = () => {
                 评定当下价值之实，估算未来发展之势
               </h1>
               <p className="text-sm leading-snug text-white/90 max-w-[56ch]">
-                1996–2026 三十载执业积淀 · 全国首批证券期货评估资质，国际评估准则理事会（IVSC）成员机构。
+                承袭1927年“立信”品牌，全国首批证券期货评估资质，国际评估准则理事会（IVSC）成员机构。
               </p>
             </div>
 
