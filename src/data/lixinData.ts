@@ -1026,7 +1026,7 @@ export const CAREER_GROWTH_SYSTEM = {
   ],
   hrContacts: '刘女士、朱女士',
   hrEmails: ['liujue@lixin.cn', 'zhuchengyan@lixin.cn'],
-  hqAddress: '上海市浦东新区沈家弄路738号8层',
+  hqAddress: '上海市浦东新区沈家弄路738号8楼',
 };
 
 export type TeamSpecialtyId =
@@ -1103,7 +1103,7 @@ export const EXPERT_NEEDS = [
 export const PRACTICE_TO_SPECIALTY: Record<string, TeamSpecialtyId> = {
   'enterprise-valuation': 'ma',
   'outbound-valuation': 'outbound',
-  'real-estate-land': 'mining',
+  'real-estate-land': 'all',
   'mining-resources': 'mining',
   'data-intangible': 'data-ip',
   'performance-credit': 'soe',

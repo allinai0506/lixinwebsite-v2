@@ -14,7 +14,7 @@ export const EDITORIAL_STATS = [
   {
     figure: '连续3年',
     en: { figure: '3 years', label: 'Ranked first in Shanghai', detail: '2021–2023, in Shanghai SASAC’s quality review of appraisers for state-owned assets.' },
-    label: '上海国资评估质量评价榜首',
+    label: '上海国资评估质量榜首',
     detail: '2021–2023年，上海市企业国有资产评估项目参与机构执业质量综合评价第一',
   },
   {

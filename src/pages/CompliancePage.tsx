@@ -21,8 +21,8 @@ const ZH_PILLARS = [
   },
   {
     num: '02',
-    title: 'ISO9001 三级质量复核体系',
-    desc: '落实项目经理初核、部门负责人复核与总部质量控制部终审的三级复核机制，经受证券监管问询与司法质证检验。',
+    title: 'ISO9001 三级质量审核体系',
+    desc: '落实项目经理一级审核、总评估师二级审核与法定代表人三级终审的审核机制，经受证券监管问询与司法质证检验。',
   },
   {
     num: '03',
@@ -45,7 +45,7 @@ const EN_PILLARS = [
   {
     num: '02',
     title: 'Three-Tier Quality Review',
-    desc: 'Grounded in our ISO9001 quality management system, deliverables pass project-manager review, department review, and headquarters quality control sign-off.',
+    desc: 'Grounded in our ISO9001 quality management system, deliverables undergo first review by the project manager, second review by the chief appraiser, and final review by the legal representative.',
   },
   {
     num: '03',
@@ -187,8 +187,8 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ lang = 'zh' }) =
               </h2>
               <p className="text-[13px] leading-relaxed text-neutral-600">
                 {isEn
-                  ? 'Please direct compliance, ethics, independence, or report-authenticity inquiries to Shanghai headquarters below. A dedicated standalone disciplinary hotline/mailbox will be published here once formally approved.'
-                  : '执业质量、职业道德、独立性及报告核验反馈，请通过以下上海总部官方电话与邮箱联系质量与合规对接部门。（专设纪检监督专线与专用邮箱将于正式审定公示后在此增列。）'}
+                  ? 'Please direct compliance, ethics, independence, or report-authenticity inquiries to Shanghai headquarters using the official contact channels below.'
+                  : '执业质量、职业道德、独立性及报告核验反馈，请通过以下上海总部官方电话与邮箱联系质量与合规对接部门。'}
               </p>
 
               <dl className="pt-3 border-t border-black/[0.08] space-y-2 text-[13px] text-neutral-700 tabular">
