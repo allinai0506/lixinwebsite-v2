@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Landmark } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Landmark } from 'lucide-react';
 import {
   ECONOMIC_BEHAVIOR_ROUTES,
   HERO_IMAGE,
   INDUSTRIAL_TECH_IMAGE,
   INSIGHT_ARTICLES,
-  LANDMARK_CASES,
   MINING_ENERGY_IMAGE,
   PAN_CALLIGRAPHY_IMAGE,
   PAN_PORTRAIT_IMAGE,
   PRACTICE_AREAS,
 } from '../data/lixinData';
+import { HomeExperts } from '../components/HomeExperts';
+import { ProjectIllustration } from '../components/ProjectIllustration';
 import { navigate } from '../lib/router';
 
 const EDITORIAL_STATS = [
@@ -20,24 +21,67 @@ const EDITORIAL_STATS = [
     detail: '承袭1927年潘序伦“立信”品牌，全国首批证券期货评估机构之一',
   },
   {
-    figure: '3.2亿+',
-    label: '2021年营收新高',
-    detail: '2014年破亿，2021年达32,177万元，全国收入第8 / 总部第5',
+    figure: '6大洲39国',
+    label: '全球项目经验',
+    detail: '已完成数百项境外评估及咨询项目，涉及半导体、矿业和港口等领域',
   },
   {
-    figure: '39国',
-    label: '6大洲全球服务网络',
-    detail: '国内遍及34省市，2025年加入国际评估准则理事会（IVSC）',
+    figure: '连续3年',
+    label: '上海国资评估质量评价榜首',
+    detail: '2021–2023年，上海市企业国有资产评估项目参与机构执业质量综合评价第一',
   },
   {
-    figure: '榜首',
-    label: '2021–2023国资评价',
-    detail: '2021–2023年连续3年上海国资委质量评价榜首，2025年获“全国文明单位”',
+    figure: 'IVSC',
+    label: '国际评估准则理事会成员',
+    detail: '2025年加入，增进与全球客户及合作伙伴的互信',
   },
 ];
 
-const PING_CHECKPOINTS = ['股权与权属穿透核验', 'PPA及表外无形资产识别', '监管问询与司法质证'];
-const GU_MODELS = ['DCF收益折现与敏感性', 'rNPV风险调整净现值', '市场可比交易倍数校验'];
+// 公司介绍第 24 页（印刷页码 22），仅展示画册已列明的客户。
+const FEATURED_CLIENTS = [
+  ['cmg', '招商局集团'],
+  ['cccc', '中国交建'],
+  ['crrc', '中国中车'],
+  ['baowu', '中国宝武'],
+  ['huaneng', '中国华能'],
+  ['sinopharm', '国药集团'],
+  ['cosco', '中远海运'],
+  ['minmetals', '中国五矿'],
+  ['volkswagen', '大众汽车'],
+  ['lenovo', '联想集团'],
+  ['ibm', 'IBM'],
+  ['willsemi', '韦尔股份'],
+];
+
+const INTERNATIONAL_PROJECTS = [
+  {
+    subject: 'chip',
+    category: '半导体跨境并购',
+    title: '韦尔股份收购北京豪威',
+    detail: '2019年，立信承办韦尔股份发行股份收购北京豪威项目。标的资产分布于美国、新加坡等多个国家和地区。项目通过证监会并购重组委第21次会议审核。',
+  },
+  {
+    subject: 'mine',
+    category: '境外采矿权评估',
+    title: '南非帕拉博拉铜矿',
+    detail: '2016年，立信受宣化工程机械股份有限公司委托，评估南非帕拉博拉铜矿采矿权。该重组项目获证监会无条件通过，并获《新财富》当年“海外最佳并购项目”。',
+  },
+  {
+    subject: 'port',
+    category: '港口基础设施评估',
+    title: '比利时泽布吕赫港口',
+    detail: '受上海国际港务集团委托，立信团队赴比利时开展泽布吕赫港口调研和评估。评估结果获得港务局和境外机构认可。',
+  },
+] as const;
+
+function focusExperts() {
+  const section = document.getElementById('experts');
+  section?.focus({ preventScroll: true });
+  section?.scrollIntoView({ block: 'start' });
+}
+
+const primaryAction = 'inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-4 text-sm font-medium cursor-pointer bg-white text-[#071A33] hover:bg-blue-50';
+const secondaryAction = 'inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-4 text-sm font-medium cursor-pointer border border-white/60 text-white hover:bg-white/10';
 
 const PRACTICE_SHORT_BASIS: Record<string, string> = {
   'outbound-valuation': 'IVS国际准则 · ODI备案',
@@ -57,23 +101,13 @@ export const HomePage: React.FC = () => {
     (p) => p.id !== enterprisePractice.id && p.id !== miningPractice.id,
   );
 
-  const featuredMandates = [
-    {
-      year: '2019',
-      title: '韦尔股份发行股份收购北京豪威（全球半导体集团）',
-      category: '跨境重大资产重组',
-      metricValue: '多法域并购',
-      metricLabel: '覆盖美、新、中多法域半导体资产，证监会并购重组委顺利通过',
-    },
-    ...LANDMARK_CASES.slice(1, 3),
-  ];
   const leadInsight = INSIGHT_ARTICLES[0];
   const secondaryInsights = INSIGHT_ARTICLES.slice(1, 4);
 
   return (
     <div className="flex flex-col">
       {/* Hero Banner */}
-      <section className="relative w-full min-h-[66dvh] lg:min-h-[74dvh] flex items-center bg-[#071A33] overflow-hidden">
+      <section className="relative w-full min-h-[56svh] sm:min-h-[66dvh] lg:min-h-[74dvh] flex items-center bg-[#071A33] overflow-hidden">
         {!heroImgFailed ? (
           <img
             src={HERO_IMAGE}
@@ -103,30 +137,30 @@ export const HomePage: React.FC = () => {
 
         <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 pt-20 pb-10 lg:pt-24 lg:pb-12">
           <div className="hero-reveal max-w-3xl flex flex-col items-start gap-3">
-            <div className="flex flex-col gap-1.5">
-              <h1 className="font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12] font-medium tracking-tight text-white [text-wrap:balance]">
+            <div className="flex flex-col gap-3">
+              <h1 className="font-display text-[clamp(1.75rem,8vw,2.25rem)] sm:text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12] font-medium tracking-tight text-white [text-wrap:balance]">
                 评定当下价值之实，估算未来发展之势
               </h1>
-              <p className="text-sm leading-snug text-white/90 max-w-[56ch]">
+              <p className="text-sm leading-relaxed text-white/90 max-w-[56ch]">
                 承袭1927年“立信”品牌，全国首批证券期货评估资质，国际评估准则理事会（IVSC）成员机构。
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
-            >
-              发起评估委托咨询
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <button type="button" onClick={() => navigate('about')} className={primaryAction}>
+                了解立信 <ArrowRight className="size-4" />
+              </button>
+              <button type="button" onClick={focusExperts} className={secondaryAction}>
+                咨询评估专家 <ArrowRight className="size-4" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Band 1: Full-Bleed Editorial Authority Stat Strip */}
       <section className="w-full bg-white border-b border-black/[0.08]">
-        <div className="max-w-[1280px] mx-auto px-4 py-8 lg:py-10">
+        <div className="max-w-[1280px] mx-auto px-4 py-6 sm:py-8 lg:py-10">
           <div className="grid grid-cols-2 lg:grid-cols-4">
             {EDITORIAL_STATS.map((stat, idx) => (
               <div
@@ -143,7 +177,7 @@ export const HomePage: React.FC = () => {
                     : 'lg:border-l lg:px-6'
                 }`}
               >
-                <div className="font-display text-3xl lg:text-[36px] font-medium tracking-tight leading-none text-[#071A33] tabular">
+                <div className="font-display text-[clamp(22px,7vw,30px)] lg:text-[36px] font-medium tracking-tight leading-none text-[#071A33] tabular">
                   {stat.figure}
                 </div>
                 <div className="text-[13px] font-medium text-[#1447A6] pt-1">{stat.label}</div>
@@ -151,208 +185,78 @@ export const HomePage: React.FC = () => {
               </div>
             ))}
           </div>
-
-          {/* Kroll-style Economic Behavior Quick Routing Strip */}
-          <div className="mt-8 pt-6 border-t border-black/[0.08] space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#071A33]">
-                <span className="w-4 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                <span>按经济行为快速直达</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate('about', { tab: 'team' })}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#1447A6] hover:text-[#071A33] whitespace-nowrap cursor-pointer transition-colors"
-              >
-                按专业线查找签字专家
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-l border-black/[0.08] rounded-lg overflow-hidden bg-[#F8FAFC]">
-              {ECONOMIC_BEHAVIOR_ROUTES.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigate(item.targetPage, item.query)}
-                  className="group border-r border-b border-black/[0.08] p-3.5 text-left flex flex-col justify-between gap-2 bg-[#F8FAFC] hover:bg-white cursor-pointer transition-colors duration-150"
-                >
-                  <div className="space-y-0.5">
-                    <div className="text-[13px] font-medium text-[#071A33] group-hover:text-[#1447A6] leading-snug transition-colors">
-                      {item.label}
-                    </div>
-                    <div className="text-xs text-neutral-500 leading-snug">{item.basis}</div>
-                  </div>
-                  <div className="inline-flex items-center gap-1 text-xs font-medium text-[#1447A6]">
-                    <span>进入</span>
-                    <ArrowRight className="w-3 h-3 transition-transform duration-150 group-hover:translate-x-0.5" />
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Band 2: Architectural "评 · 估" Methodology Split (Big-Four Flush Planes) */}
-      <section className="w-full bg-[#F5F6F8] py-12 lg:py-14">
-        <div className="max-w-[1280px] mx-auto px-4 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.08]">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-wide text-[#1447A6]">
-                  核心方法论
-                </span>
-              </div>
-              <h2 className="font-display text-2xl lg:text-[28px] font-medium tracking-tight leading-tight text-[#071A33]">
-                以“评”夯实底数，以“估”量化未来
-              </h2>
-            </div>
+      <section aria-labelledby="clients-title" className="bg-white py-7 sm:py-10 lg:py-12">
+        <div className="max-w-[1280px] mx-auto px-4">
+          <h2 id="clients-title" className="lixin-heading font-display text-2xl lg:text-[28px] font-medium text-[#071A33]">
+            代表性服务客户
+          </h2>
+          <ul className="mt-6 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-px bg-slate-200">
+            {FEATURED_CLIENTS.map(([logo, name]) => (
+              <li key={logo} className="flex items-center justify-center h-16 sm:h-24 lg:h-28 bg-white px-3">
+                <img src={`/src/assets/images/clients/${logo}.webp`} alt={name} loading="lazy"
+                  className="w-full max-w-28 h-10 sm:h-14 object-contain saturate-50 hover:saturate-100 transition-[filter]" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            <button
-              type="button"
-              onClick={() => navigate('about')}
-              className="group inline-flex items-center gap-1 text-[13px] font-medium text-[#071A33] hover:text-[#1447A6] whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
-            >
-              走进立信
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+      <section aria-labelledby="international-projects" className="bg-[#EEF3FA] py-8 sm:py-10 lg:py-12">
+        <div className="max-w-[1280px] mx-auto px-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <h2 id="international-projects" className="lixin-heading font-display text-2xl lg:text-[28px] font-medium text-[#071A33]">
+              跨越国界的价值判断
+            </h2>
+            <div className="flex gap-5 text-[13px] text-[#1447A6]">
+              <button type="button" onClick={() => navigate('members')} className="cursor-pointer hover:underline">立信成员网络</button>
+              <button type="button" onClick={() => navigate('mandates')} className="inline-flex items-center gap-1 cursor-pointer hover:underline">
+                查看公司业绩 <ArrowRight className="size-4" />
+              </button>
+            </div>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-black/[0.08] bg-white rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-            {/* Left Archival Heritage Spread (Option 2: Dr. Xulun Pan Portrait & Calligraphy) */}
-            <div className="lg:col-span-6 relative min-h-[360px] lg:min-h-[396px] bg-[linear-gradient(155deg,#FAFBFD_0%,#F1F4F8_100%)] p-6 lg:p-7 flex flex-col justify-between gap-5 overflow-hidden">
-              <div className="flex items-center justify-between gap-3 pb-3 border-b border-black/[0.08]">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#1447A6]">
-                  <span className="w-4 h-[1.5px] bg-[#1447A6]" aria-hidden="true" />
-                  <span>品牌渊源 · 1927</span>
-                </div>
-                <span className="text-xs text-neutral-500">上海立信</span>
-              </div>
-
-              <div className="flex-1 flex flex-col sm:flex-row items-center sm:items-stretch justify-between gap-6 min-h-0">
-                <div className="flex flex-col items-center sm:items-start justify-center shrink-0 gap-2.5">
-                  <div className="w-[132px] sm:w-[138px] lg:w-[148px] aspect-[212/278] overflow-hidden border border-black/[0.12] bg-white p-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-                    <img
-                      src={PAN_PORTRAIT_IMAGE}
-                      alt="潘序伦博士肖像（1893-1985），中国现代会计之父"
-                      className="w-full h-full object-cover object-top grayscale contrast-[1.04]"
-                    />
-                  </div>
-                  <div className="text-center sm:text-left space-y-0.5">
-                    <div className="font-display text-[13px] font-medium text-[#071A33] leading-tight tabular">
-                      潘序伦（1893-1985）
-                    </div>
-                    <div className="text-xs text-neutral-500 leading-tight">
-                      中国现代会计之父
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex-1 flex items-center justify-center min-w-0 sm:border-l sm:border-black/[0.08] sm:pl-6">
-                  <img
-                    src={PAN_CALLIGRAPHY_IMAGE}
-                    alt="潘序伦博士1983年题词：信以立志，信以守身，信以处事，信以待人，毋忘立信，当必有成"
-                    className="max-h-[208px] sm:max-h-[222px] lg:max-h-[238px] w-auto max-w-full object-contain mix-blend-multiply select-none"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-3.5 border-t border-black/[0.08] space-y-1">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#1447A6]">
-                  <span className="w-3.5 h-[1px] bg-[#1447A6]" aria-hidden="true" />
-                  <span>独立 · 客观 · 公正</span>
-                </div>
-                <p className="font-display text-[15px] lg:text-[16px] font-medium leading-snug text-[#071A33]">
-                  弘扬潘序伦博士“立信”精神，以经得起资本市场与司法质证的专业报告锚定公允价值
-                </p>
-              </div>
-            </div>
-
-            {/* Right Balanced Twin Planes: 评 / 估 */}
-            <div className="lg:col-span-6 flex flex-col divide-y divide-black/[0.08] bg-white">
-              {/* Top Plane: 评 (Pure White + Deep Marine Left Anchor) */}
-              <div className="flex-1 bg-white p-6 lg:p-7 flex flex-col justify-between gap-4 border-l-[3px] border-l-[#071A33]">
-                <div className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-3 border-b border-black/[0.08] pb-2.5">
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-2xl font-medium text-[#071A33]">评</span>
-                      <span className="text-[13px] font-medium text-[#071A33]">
-                        基准日现值鉴证
-                      </span>
-                    </div>
-                    <span className="text-xs font-medium text-[#071A33] bg-[#071A33]/[0.06] px-2 py-0.5 rounded">
-                      存量核实
+          <div className="grid md:grid-cols-3 gap-3 lg:gap-5 items-start">
+            {INTERNATIONAL_PROJECTS.map(project => (
+              <details key={project.subject} className="group bg-white rounded-lg overflow-hidden">
+                <summary className="list-none cursor-pointer max-md:flex max-md:items-center [&::-webkit-details-marker]:hidden focus-visible:outline-offset-[-3px]">
+                  <div className="relative flex items-center h-28 max-md:w-[30%] max-md:h-24 max-md:shrink-0 max-md:[&>svg]:h-auto max-md:[&>svg]:w-[116%] max-md:[&>svg]:max-w-none overflow-hidden bg-gradient-to-r from-[#071A33] to-[#15477c]">
+                    <ProjectIllustration subject={project.subject} />
+                    <span className="hidden md:block relative pl-5 pr-10 py-2 text-sm text-white bg-gradient-to-r from-[#071A33] via-[#092342] to-transparent">
+                      {project.category}
                     </span>
                   </div>
-                  <p className="text-[13px] leading-relaxed text-neutral-600">
-                    穿透核查股权架构、实物资产、土地矿权、数据确权及表外无形资产，夯实估值基准日客观底数，经受证券监管与司法质证检验。
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {PING_CHECKPOINTS.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-1.5 text-xs leading-snug text-[#071A33]"
-                    >
-                      <Check className="w-3.5 h-3.5 text-[#071A33] shrink-0 mt-0.5" />
-                      <span>{item}</span>
+                  <div className="px-3 py-3 md:px-4 md:py-5">
+                    <span className="md:hidden text-xs text-slate-600">{project.category}</span>
+                    <h3 className="font-display text-base md:text-lg lg:text-xl font-medium text-[#071A33] group-hover:text-[#1447A6]">{project.title}</h3>
+                    <div className="flex items-center gap-1 mt-1 md:mt-3 text-[13px] text-[#1447A6]">
+                      <span className="group-open:hidden">查看项目</span>
+                      <span className="hidden group-open:inline">收起项目</span>
+                      <ChevronDown className="size-4 group-open:rotate-180" />
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bottom Plane: 估 (Soft Mist Tint + Cobalt Left Anchor) */}
-              <div className="flex-1 bg-[#F8FAFC] p-6 lg:p-7 flex flex-col justify-between gap-4 border-l-[3px] border-l-[#1447A6]">
-                <div className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-3 border-b border-black/[0.08] pb-2.5">
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-2xl font-medium text-[#1447A6]">估</span>
-                      <span className="text-[13px] font-medium text-[#071A33]">
-                        未来价值预测
-                      </span>
-                    </div>
-                    <span className="text-xs font-medium text-[#1447A6] bg-[#1447A6]/[0.08] px-2 py-0.5 rounded">
-                      增量推演
-                    </span>
                   </div>
-                  <p className="text-[13px] leading-relaxed text-neutral-600">
-                    运用DCF现金流折现、市场可比倍数、风险调整净现值（rNPV）及实物期权模型，量化产业周期、国别风险与成长溢价。
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {GU_MODELS.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-1.5 text-xs leading-snug text-[#071A33]"
-                    >
-                      <Check className="w-3.5 h-3.5 text-[#1447A6] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+                </summary>
+                <p className="mx-4 border-t border-black/10 py-4 text-sm leading-7 text-neutral-700">{project.detail}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Band 3: Big-Four Style Practice Architecture (2 Flagship Media Cards + 4-Col Rule Matrix) */}
-      <section className="w-full bg-white border-y border-black/[0.08] py-12 lg:py-14">
-        <div className="max-w-[1280px] mx-auto px-4 space-y-6">
+      <section className="w-full bg-white border-y border-black/[0.08] py-8 sm:py-12 lg:py-14">
+        <div className="max-w-[1280px] mx-auto px-4 space-y-4 sm:space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.08]">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                <span className="lixin-rule text-accent" aria-hidden="true" />
                 <span className="text-xs font-medium tracking-wide text-[#1447A6]">
-                  服务领域
+                  专业服务领域
                 </span>
               </div>
               <h2 className="font-display text-2xl lg:text-[28px] font-medium tracking-tight leading-tight text-[#071A33]">
-                覆盖资本运作与实体产业的全谱系估值服务
+                按业务需求选择评估服务
               </h2>
             </div>
 
@@ -366,8 +270,17 @@ export const HomePage: React.FC = () => {
             </button>
           </div>
 
+          <div role="group" aria-label="按经济行为快速直达" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-slate-200 rounded-lg overflow-hidden border border-slate-200">
+            {ECONOMIC_BEHAVIOR_ROUTES.map(item => (
+              <button key={item.id} type="button" onClick={() => navigate(item.targetPage, item.query)}
+                className="flex items-center justify-between gap-1 bg-slate-50 hover:bg-blue-50 px-3 py-4 text-left text-[13px] font-medium text-[#1447A6] cursor-pointer focus-visible:outline-offset-[-2px]">
+                {item.label} <ArrowRight className="size-3.5 shrink-0" />
+              </button>
+            ))}
+          </div>
+
           {/* Top Tier: 2 Flagship Full-Bleed Architectural Cards (No Gray Outer Tray) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               {
                 practice: enterprisePractice,
@@ -390,7 +303,7 @@ export const HomePage: React.FC = () => {
                 onClick={() => navigate('practices', { id: practice.id })}
                 className="group bg-white border border-black/[0.08] hover:border-[#1447A6]/50 rounded-lg overflow-hidden text-left flex flex-col cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out active:scale-[0.995]"
               >
-                <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#071A33]">
+                <div className="relative w-full h-24 md:h-auto md:aspect-[2/1] overflow-hidden bg-[#071A33]">
                   <img
                     src={img}
                     alt={alt}
@@ -400,7 +313,7 @@ export const HomePage: React.FC = () => {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-[#071A33]/72 via-[#071A33]/12 to-transparent"
                   />
-                  <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 pb-3.5 sm:pb-4 flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                  <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 pb-3.5 sm:pb-4 flex flex-col items-start lg:flex-row lg:items-center lg:justify-between gap-1.5">
                     <span className="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-[#071A33]/90 text-white border border-white/[0.18]">
                       {tag}
                     </span>
@@ -408,20 +321,20 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col justify-between gap-4 border-t-2 border-t-[#071A33] group-hover:border-t-[#1447A6] transition-colors">
+                <div className="p-4 lg:p-6 flex-1 flex flex-col justify-between gap-2 lg:gap-4 border-t-2 border-t-[#071A33] group-hover:border-t-[#1447A6] transition-colors">
                   <div className="space-y-2">
-                    <div className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <div className="hidden sm:block text-xs font-medium tracking-wide text-[#1447A6]">
                       {practice.categoryLabel}
                     </div>
                     <h3 className="font-display text-xl font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
                       {practice.title}
                     </h3>
-                    <p className="text-[13px] leading-relaxed text-neutral-600 line-clamp-2">
+                    <p className="text-[13px] leading-relaxed text-neutral-600 hidden sm:line-clamp-2">
                       {practice.summary}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-black/[0.06] flex items-center justify-between gap-3">
+                  <div className="pt-3 border-t border-black/[0.06] hidden lg:flex items-center justify-between gap-3">
                     <span className="text-xs text-neutral-500 truncate">
                       {practice.regulatoryBasis}
                     </span>
@@ -443,7 +356,7 @@ export const HomePage: React.FC = () => {
                   key={practice.id}
                   type="button"
                   onClick={() => navigate('practices', { id: practice.id })}
-                  className={`group relative p-5 text-left flex flex-col justify-between gap-4 bg-white hover:bg-[#F8FAFC] cursor-pointer transition-colors duration-150 border-black/[0.08] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-transparent hover:before:bg-[#1447A6] before:transition-colors ${
+                  className={`group relative px-4 py-3 lg:p-5 text-left flex flex-col justify-between lg:gap-4 bg-white hover:bg-[#F8FAFC] cursor-pointer transition-colors duration-150 border-black/[0.08] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-transparent hover:before:bg-[#1447A6] before:transition-colors ${
                     idx > 0 ? 'border-t' : ''
                   } ${idx % 2 === 1 ? 'sm:border-l' : ''} ${
                     idx === 1 ? 'sm:border-t-0' : ''
@@ -452,7 +365,7 @@ export const HomePage: React.FC = () => {
                   }`}
                 >
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="hidden sm:flex items-center justify-between gap-2">
                       <span className="text-xs font-medium text-[#1447A6]">
                         {practice.categoryLabel}
                       </span>
@@ -465,13 +378,13 @@ export const HomePage: React.FC = () => {
                       <h3 className="font-display text-[17px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
                         {practice.title}
                       </h3>
-                      <p className="text-xs leading-relaxed text-neutral-600 line-clamp-2">
+                      <p className="text-xs leading-relaxed text-neutral-600 hidden lg:line-clamp-2">
                         {practice.summary}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-black/[0.06] flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-black/[0.06] hidden lg:flex items-center justify-between gap-2">
                     <span className="text-xs text-neutral-500 truncate">
                       {PRACTICE_SHORT_BASIS[practice.id] ?? practice.categoryLabel}
                     </span>
@@ -484,88 +397,98 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Band 4: Airy Lixin-Blue Benchmark Mandates Band (Clean Hairline Rows) */}
-      <section className="w-full bg-[#EEF3FA] border-y border-[#1447A6]/[0.12] py-14 lg:py-16">
-        <div className="max-w-[1280px] mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Authority Statement */}
-            <div className="lg:col-span-5 space-y-5 lg:pt-1">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                  <span className="text-xs font-medium tracking-wide text-[#1447A6]">
-                    代表业绩与全国布局
-                  </span>
-                </div>
-                <h2 className="font-display text-2xl lg:text-[28px] font-medium tracking-tight leading-tight text-[#071A33]">
-                  三十年重大资本运作、央地预算评审与全球跨境沉淀
-                </h2>
-                <p className="text-[13px] leading-relaxed text-neutral-600">
-                  依托上海总部、北京央企事业部、四大区域分公司、江苏办事处、宁波立信及三大专业子公司，形成覆盖全国34个省市与全球6大洲39个国家的执业协同网络。
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => navigate('mandates')}
-                  className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
-                >
-                  查看公司业绩
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('members')}
-                  className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white border border-black/[0.12] hover:border-[#1447A6] hover:text-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 ease-out active:scale-[0.98]"
-                >
-                  立信成员网络
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
+      <section aria-labelledby="quality-title" className="bg-[#071A33] text-white py-8 sm:py-12 lg:py-16">
+        <div className="max-w-[1280px] mx-auto px-4 grid lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-2 text-xs tracking-widest text-blue-200">
+              <span aria-hidden="true" className="lixin-rule" />
+              质量控制
             </div>
-
-            {/* Right Clean White Hairline Editorial Ledger */}
-            <div className="lg:col-span-7 bg-white border border-black/[0.08] rounded-lg overflow-hidden divide-y divide-black/[0.08]">
-              {featuredMandates.map((item) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  onClick={() => navigate('mandates')}
-                  className="group w-full p-5 sm:p-6 hover:bg-[#F8FAFC] text-left flex flex-col sm:flex-row sm:items-start gap-4 cursor-pointer transition-colors duration-150"
-                >
-                  <div className="sm:w-[116px] shrink-0 space-y-0.5">
-                    <div className="font-display text-2xl font-medium text-[#1447A6] tabular leading-none">
-                      {item.year}
-                    </div>
-                    <div className="text-xs font-medium text-neutral-500 pt-1">
-                      {item.metricValue}
-                    </div>
+            <h2 id="quality-title" className="mt-4 font-display text-2xl lg:text-[30px] leading-snug text-balance">
+              每一份评估报告，都经过三级审核
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-slate-300">
+              1998年，立信建立 ISO 9001 品质管理体系，通过香港品质保证局认证。
+            </p>
+            <button type="button" onClick={() => navigate('about', { tab: 'governance' })}
+              className="mt-4 inline-flex items-center gap-2 min-h-11 text-sm text-blue-200 hover:text-white cursor-pointer">
+              了解组织架构与质控体系 <ArrowRight className="size-4" />
+            </button>
+          </div>
+          <div className="lg:col-span-7">
+            <ol className="flex gap-2 sm:gap-0">
+              {['项目经理', '总评估师', '法定代表人'].map((role, index) => (
+                <li key={role} className="flex-1 space-y-2 sm:space-y-3">
+                  <div className="flex items-center gap-4 sm:pr-4" aria-hidden="true">
+                    <span className="font-display text-3xl text-blue-300 leading-none">0{index + 1}</span>
+                    {index < 2 && <span className="flex-1 h-px bg-blue-300/40" />}
                   </div>
-                  <div className="flex-1 min-w-0 space-y-1">
-                    <div className="text-xs font-medium text-[#1447A6]">{item.category}</div>
-                    <h3 className="font-display text-[17px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-neutral-600 line-clamp-2">
-                      {item.metricLabel}
-                    </p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-[#1447A6] group-hover:translate-x-1 shrink-0 mt-1 transition-all hidden sm:block" />
-                </button>
+                  <div className="text-sm text-blue-200">{['一级审核', '二级审核', '三级审核'][index]}</div>
+                  <div className="font-display text-base sm:text-xl">{role}</div>
+                </li>
               ))}
+            </ol>
+            <div className="mt-6 border-t border-white/20 pt-5">
+              <h3 className="font-medium">评估报告与工作底稿评分</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-300">
+                立信制定了《评估报告打分依据》和《工作底稿评分标准》，由质量管理办公室和总师室对每份报告进行评分。
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Band 5: Big-Four Editorial Insights & News Spread */}
-      <section className="w-full bg-[#F5F6F8] py-12 lg:py-14">
-        <div className="max-w-[1280px] mx-auto px-4 space-y-6">
+      <HomeExperts />
+
+      <section aria-labelledby="heritage-title" className="bg-[#F1F4F8] py-8 sm:py-12 lg:py-16">
+        <div className="max-w-[1280px] mx-auto px-4 grid lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center">
+          <figure className="lg:col-span-5">
+            <div className="grid grid-cols-[2fr_3fr] items-center gap-5 sm:gap-8 max-w-[280px] sm:max-w-md mx-auto">
+              <img src={PAN_PORTRAIT_IMAGE} width={212} height={278} alt="潘序伦博士肖像" loading="lazy"
+                className="w-full grayscale bg-white p-1.5 shadow-sm" />
+              <img src={PAN_CALLIGRAPHY_IMAGE} width={351} height={452} alt="潘序伦博士题词手迹" loading="lazy"
+                className="w-full max-h-60 object-contain mix-blend-multiply" />
+            </div>
+            <figcaption className="text-center text-xs text-slate-600 mt-4">潘序伦（1893–1985）与题词手迹</figcaption>
+          </figure>
+          <div className="lg:col-span-7 text-[#071A33]">
+            <h2 id="heritage-title" className="lixin-heading font-display text-2xl lg:text-[28px] font-medium">立信精神，薪火相传</h2>
+            <blockquote className="mt-3 font-display text-lg text-[#1447A6] text-balance">
+              信以立志，信以守身，信以处事，信以待人。
+            </blockquote>
+            <ol className="mt-4 grid sm:grid-cols-3 gap-2 border-y border-slate-300 py-3 sm:py-5">
+              {[
+                ['1927', '“立信”品牌肇始'],
+                ['1996', '上海立信资产评估有限公司成立'],
+                ['2026', '资产评估执业三十载'],
+              ].map(([year, milestone]) => (
+                <li key={year} className="flex items-center sm:items-start sm:flex-col gap-3 sm:gap-1">
+                  <span className="font-display text-2xl tabular-nums text-[#1447A6]">{year}</span>
+                  <span className="text-sm">{milestone}</span>
+                </li>
+              ))}
+            </ol>
+            <dl className="mt-4 space-y-3 text-sm leading-6 text-slate-700">
+              {[
+                ['评', '核实资产权属、经营状况和财务数据。'],
+                ['估', '结合市场证据、未来收益与风险，判断基准日的资产价值。'],
+              ].map(([term, meaning]) => (
+                <div key={term} className="flex items-baseline gap-3">
+                  <dt className="font-display text-xl text-accent">{term}</dt>
+                  <dd>{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full bg-white py-8 sm:py-12 lg:py-14">
+        <div className="max-w-[1280px] mx-auto px-4 space-y-4 sm:space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.08]">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                <span className="lixin-rule text-accent" aria-hidden="true" />
                 <span className="text-xs font-medium tracking-wide text-[#1447A6]">
                   新闻中心与洞察
                 </span>
@@ -592,7 +515,7 @@ export const HomePage: React.FC = () => {
               onClick={() => navigate('insights', { article: leadInsight.id })}
               className="group lg:col-span-7 bg-white border border-black/[0.08] hover:border-[#1447A6]/50 rounded-lg overflow-hidden text-left flex flex-col cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out active:scale-[0.995]"
             >
-              <div className="relative w-full aspect-[16/9] lg:aspect-[16/10] overflow-hidden bg-[#071A33]">
+              <div className="relative w-full aspect-[2.5/1] md:aspect-[3/1] lg:aspect-[2/1] overflow-hidden bg-[#071A33]">
                 {leadInsight.image && (
                   <img
                     src={leadInsight.image}
@@ -609,7 +532,7 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="p-6 flex-1 flex flex-col justify-between gap-4 border-t-2 border-t-[#071A33] group-hover:border-t-[#1447A6] transition-colors">
+              <div className="p-4 lg:p-6 flex-1 flex flex-col justify-between gap-2 lg:gap-4 border-t-2 border-t-[#071A33] group-hover:border-t-[#1447A6] transition-colors">
                 <div className="space-y-2">
                   <div className="text-xs text-neutral-500 tabular">
                     <span>{leadInsight.date}</span>
@@ -621,7 +544,7 @@ export const HomePage: React.FC = () => {
                   <h3 className="font-display text-xl lg:text-[22px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
                     {leadInsight.title}
                   </h3>
-                  <p className="text-[13px] leading-relaxed text-neutral-600 line-clamp-2">
+                  <p className="text-[13px] leading-relaxed text-neutral-600 hidden sm:line-clamp-2">
                     {leadInsight.excerpt}
                   </p>
                 </div>
@@ -635,7 +558,7 @@ export const HomePage: React.FC = () => {
 
             {/* Right Editorial Headline Ledger */}
             <div className="lg:col-span-5 bg-white border border-black/[0.08] border-t-2 border-t-[#071A33] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col">
-              <div className="px-5 py-3.5 border-b border-black/[0.08] flex items-center justify-between gap-2 bg-[#F8FAFC]">
+              <div className="px-5 py-3.5 border-b border-black/[0.08] hidden lg:flex items-center justify-between gap-2 bg-[#F8FAFC]">
                 <span className="text-xs font-medium text-[#071A33]">精选动态与专业视角</span>
                 <span className="text-xs text-neutral-500 tabular">
                   {secondaryInsights[0]?.date.slice(0, 7)}
@@ -648,7 +571,7 @@ export const HomePage: React.FC = () => {
                     key={article.id}
                     type="button"
                     onClick={() => navigate('insights', { article: article.id })}
-                    className="group flex-1 p-5 text-left flex flex-col justify-between gap-2.5 hover:bg-[#F8FAFC] cursor-pointer transition-colors duration-150"
+                    className="group flex-1 px-4 py-3 lg:p-5 text-left flex flex-col justify-between gap-2.5 hover:bg-[#F8FAFC] cursor-pointer transition-colors duration-150"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2 text-xs tabular">
@@ -658,11 +581,11 @@ export const HomePage: React.FC = () => {
                       <h3 className="font-display text-[16px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
                         {article.title}
                       </h3>
-                      <p className="text-xs leading-relaxed text-neutral-600 line-clamp-2">
+                      <p className="text-xs leading-relaxed text-neutral-600 hidden lg:line-clamp-2">
                         {article.excerpt}
                       </p>
                     </div>
-                    <div className="inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                    <div className="hidden lg:inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#1447A6] transition-colors">
                       阅读详情
                       <ArrowRight className="w-3 h-3 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </div>
@@ -673,12 +596,33 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('insights')}
-                className="px-5 py-3 border-t border-black/[0.08] bg-[#F8FAFC] hover:bg-[#EEF2F6] text-left flex items-center justify-between gap-2 text-xs font-medium text-[#071A33] hover:text-[#1447A6] cursor-pointer transition-colors"
+                className="px-5 py-3 border-t border-black/[0.08] bg-[#F8FAFC] hover:bg-[#EEF2F6] text-left hidden lg:flex items-center justify-between gap-2 text-xs font-medium text-[#071A33] hover:text-[#1447A6] cursor-pointer transition-colors"
               >
                 <span>浏览全部立信新闻与专业研究</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="contact-title" className="bg-gradient-to-r from-[#071A33] to-[#123C70] py-8 sm:py-10 lg:py-14 text-white">
+        <div className="max-w-[1280px] mx-auto px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <p className="text-sm text-blue-200 mb-3">联系立信</p>
+            <h2 id="contact-title" className="font-display text-2xl lg:text-[28px] text-balance">为您的重大决策，提供专业的价值判断</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-200">从企业并购、跨境投资到国资改革与无形资产评估，欢迎与立信团队交流项目需求。</p>
+            <p className="mt-3 text-xs sm:text-sm leading-6 text-blue-200 break-keep max-[360px]:[word-spacing:-2px]">
+              独立执业 · 利益冲突排查 · 商业秘密保护 · 三级审核
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0 max-[360px]:flex-col">
+            <button type="button" onClick={focusExperts} className={primaryAction}>
+              咨询评估专家 <ArrowRight className="size-4" />
+            </button>
+            <button type="button" onClick={() => navigate('contact', { section: 'offices' })} className={secondaryAction}>
+              联系全国分支机构 <ArrowRight className="size-4" />
+            </button>
           </div>
         </div>
       </section>

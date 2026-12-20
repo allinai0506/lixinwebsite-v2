@@ -19,7 +19,7 @@ interface PageHeaderProps {
   title: string;
   subtitle: string;
   currentLabel: string;
-  stats?: { label: string; value: string }[];
+  stats?: { label: string; value: string; href?: `tel:${string}` | `mailto:${string}` }[];
   image?: string;
   tabs?: PageHeaderTab[];
   activeTab?: string;
@@ -140,15 +140,15 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                  <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                  <span className="lixin-rule text-accent" aria-hidden="true" />
+                  <span className="text-xs font-medium tracking-widest text-accent">
                     {isEn ? 'Shanghai Lixin Appraisal' : '上海立信资产评估'}
                   </span>
                 </div>
                 <h1 className="font-display text-3xl lg:text-[38px] font-medium tracking-tight leading-[1.15] text-[#071A33] [text-wrap:balance]">
                   {title}
                 </h1>
-                <p className="text-[14px] lg:text-[15px] leading-relaxed text-neutral-600 max-w-2xl">
+                <p className="text-sm lg:text-[15px] leading-7 text-neutral-600 max-w-2xl">
                   {subtitle}
                 </p>
               </div>
@@ -169,9 +169,13 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                       idx === stats.length - 1 ? 'sm:pr-0' : 'sm:pr-6'
                     }`}
                   >
-                    <div className="text-xs text-neutral-500 leading-tight">{item.label}</div>
-                    <div className="font-display text-[16px] sm:text-[17px] lg:text-lg font-medium text-[#071A33] tabular leading-tight">
-                      {item.value}
+                    <div className="text-xs text-neutral-600 leading-tight">{item.label}</div>
+                    <div className="font-display text-[16px] sm:text-[17px] lg:text-lg font-medium text-[#071A33] tabular leading-tight [overflow-wrap:anywhere]">
+                      {item.href ? (
+                        <a href={item.href} className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-current">
+                          {item.value}
+                        </a>
+                      ) : item.value}
                     </div>
                   </div>
                 ))}
@@ -181,7 +185,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
           {/* Right crisp architectural photo frame */}
           <div className="lg:col-span-5 hidden sm:block">
-            <div className="relative w-full h-[172px] lg:h-[208px] overflow-hidden rounded-lg border border-black/[0.08] bg-[#071A33]">
+            <div className="relative w-full h-[172px] lg:h-[224px] overflow-hidden rounded-lg border border-black/[0.08] bg-[#071A33]">
               <img
                 src={media.src}
                 alt={media.alt}

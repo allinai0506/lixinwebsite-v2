@@ -16,16 +16,15 @@ export interface InquiryDraft {
 export const HQ_INQUIRY_EMAIL = 'lixin@lixin.cn';
 
 export function validateInquiryInput(input: InquiryInput): string | null {
-  const orgName = input.orgName.trim();
   const contactName = input.contactName.trim();
   const contactVal = input.contactPhoneOrEmail.trim();
 
-  if (!orgName || !contactName || !contactVal) {
-    return '请完整填写机构名称、联系人及有效联系电话或企业邮箱。';
+  if (!contactName || !contactVal) {
+    return '请填写联系人称呼和联系电话或邮箱。';
   }
 
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
-  const isValidPhone = /^[\d\s+\-()]{7,20}$/.test(contactVal);
+  const isValidPhone = /^[\d\s+\-()]{7,20}$/.test(contactVal) && contactVal.replace(/\D/g, '').length >= 7;
   if (!isValidEmail && !isValidPhone) {
     return '请输入正确的手机号码、座机号或电子邮箱格式。';
   }
@@ -43,14 +42,14 @@ export function buildInquiryDraft(
   const inquiryType = input.inquiryType.trim() || '综合评估咨询';
   const brief = input.brief.trim();
 
-  const subject = `【官网委托预沟通】${inquiryType} - ${orgName}`;
+  const subject = `【官网业务咨询】${inquiryType}${orgName ? ` - ${orgName}` : ''}`;
   const lines = [
     '上海立信资产评估有限公司：',
     '',
     '您好！我方拟就以下业务进行前期沟通与独立性排查，烦请协助对接对应专业部门负责人：',
     '',
-    `委托机构/企业：${orgName}`,
-    `联系人及职务：${contactName}`,
+    ...(orgName ? [`委托机构/企业：${orgName}`] : []),
+    `联系人：${contactName}`,
     `联系电话/邮箱：${contactVal}`,
     `评估目的/类别：${inquiryType}`,
   ];

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, CheckCircle2, Copy, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, FileText, Copy, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { QrCodeModal } from '../components/QrCodeModal';
-import { OFFICE_LOCATIONS, VERIFICATION_CONTACTS, WECHAT_QR_IMAGE } from '../data/lixinData';
+import { EXPERT_NEEDS, OFFICE_LOCATIONS, VERIFICATION_CONTACTS, WECHAT_QR_IMAGE } from '../data/lixinData';
 import {
   buildInquiryDraft,
   HQ_INQUIRY_EMAIL,
@@ -18,6 +18,7 @@ interface ContactPageProps {
 }
 
 const INQUIRY_TYPES = [
+  '综合评估咨询',
   '企业价值与各类单项资产评估',
   '跨境出海与国际估值咨询',
   '数据资产、知识产权与尽职调查',
@@ -58,11 +59,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [orgName, setOrgName] = useState('');
   const [contactName, setContactName] = useState('');
   const [contactPhoneOrEmail, setContactPhoneOrEmail] = useState('');
-  const [inquiryType, setInquiryType] = useState(INQUIRY_TYPES[0]);
+  const [inquiryType, setInquiryType] = useState('综合评估咨询');
   const [brief, setBrief] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [draft, setDraft] = useState<InquiryDraft | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [qrOpen, setQrOpen] = useState(false);
   const successRef = useRef<HTMLDivElement | null>(null);
 
@@ -70,33 +71,36 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
   useEffect(() => {
     if (preselectedTopic) {
-      const keyword = preselectedTopic.slice(0, 4);
+      const need = EXPERT_NEEDS.find(item => item.title === preselectedTopic);
+      const keyword = need?.topic ?? preselectedTopic.slice(0, 4);
       const matched = INQUIRY_TYPES.find(
         (t) => t.includes(preselectedTopic) || t.includes(keyword),
       );
       if (matched) {
         setInquiryType(matched);
-      } else {
+      }
+      if (need || !matched) {
         setBrief((prev) => (prev ? prev : `意向咨询领域：${preselectedTopic}`));
       }
     }
   }, [preselectedTopic]);
 
   useEffect(() => {
-    if (initialSection === 'verify') {
-      const target = document.getElementById('verify');
+    if (initialSection === 'verify' || initialSection === 'offices') {
+      const target = document.getElementById(initialSection);
       if (target) {
-        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        const timer = window.setTimeout(() => target.scrollIntoView({ block: 'start' }), 60);
+        return () => window.clearTimeout(timer);
       }
     }
   }, [initialSection]);
 
-  // 提交生成沟通函后，表单区块被沟通函卡片替换，需把视口带到卡片上确保窄屏可见
+  // 窄屏先展示草稿状态和发送说明。
   useEffect(() => {
     if (!draft) return;
     const el = successRef.current;
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.scrollIntoView({ block: 'start' });
     el.focus({ preventScroll: true });
   }, [draft]);
 
@@ -115,10 +119,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     const validationError = validateInquiryInput(payload);
     if (validationError) {
       setErrorMsg(validationError);
+      document.getElementById(contactName.trim() ? 'contactPhoneOrEmail' : 'contactName')?.focus();
       return;
     }
 
-    setCopied(false);
+    setCopyState('idle');
     setDraft(buildInquiryDraft(payload, HQ_INQUIRY_EMAIL));
   };
 
@@ -126,10 +131,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     if (!draft) return;
     try {
       await navigator.clipboard.writeText(`${draft.subject}\n\n${draft.body}`);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
+      setCopyState('copied');
     } catch {
-      setCopied(false);
+      setCopyState('failed');
     }
   };
 
@@ -137,32 +141,32 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     <div className="flex flex-col">
       <PageHeader
         title="联系我们"
-        subtitle="发起专项评估委托或查询上海总部及全国各分支机构地址、电话与邮箱。"
+        subtitle="可直接致电或发邮件给上海总部，也可在下方起草咨询邮件。"
         currentLabel="联系我们"
         stats={[
-          { label: '上海总部', value: '+86-21-68877288' },
-          { label: '企业邮箱', value: 'lixin@lixin.cn' },
+          { label: '致电上海总部', value: '+86-21-68877288', href: 'tel:+862168877288' },
+          { label: '发送邮件', value: HQ_INQUIRY_EMAIL, href: `mailto:${HQ_INQUIRY_EMAIL}` },
           { label: '直属与分支', value: `${OFFICE_LOCATIONS.length}处联络节点` },
         ]}
       />
 
       {/* Band 1: Consultation Intake Spread */}
-      <section className="w-full bg-white py-12 lg:py-16 border-b border-black/[0.08]">
+      <section className="w-full bg-white py-8 lg:py-14 border-b border-black/[0.08]">
         <div className="max-w-[1280px] mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Validated Commission Form */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-6">
             <div className="space-y-1.5 pb-4 border-b border-black/[0.08]">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                <span className="lixin-rule text-accent" aria-hidden="true" />
                 <span className="text-xs font-medium tracking-wide text-[#1447A6]">
-                  业务委托预沟通
+                  业务咨询
                 </span>
               </div>
               <h2 className="font-display text-2xl lg:text-[28px] font-medium tracking-tight text-[#071A33]">
-                在线提交评估需求
+                起草咨询邮件
               </h2>
               <p className="text-[14px] leading-relaxed text-neutral-600">
-                无论处于IPO筹备、并购交易前期尽调、跨境出海或国资备案阶段，均可提交初步需求。
+                只需填写称呼和一种联系方式。草稿在本页生成，请在邮箱中确认并发送。
               </p>
             </div>
 
@@ -174,19 +178,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2.5 text-[#1447A6]">
-                    <CheckCircle2 className="w-5 h-5 shrink-0" />
+                    <FileText className="w-5 h-5 shrink-0" />
                     <h3 className="font-display text-xl font-medium text-[#071A33]">
-                      委托预沟通函已生成
+                      草稿已生成，尚未发送
                     </h3>
                   </div>
                   <p className="text-[13px] leading-relaxed text-neutral-600">
-                    为保护商业秘密，本页面不直接存储您的项目资料。请点击下方按钮通过邮箱客户端发送至上海总部{' '}
+                    请在邮箱中核对内容后发送至{' '}
                     <span className="font-medium text-[#071A33]">{draft.recipientEmail}</span>
-                    ，或复制正文后发送/致电对接。
+                    。如未配置邮箱应用，可复制内容到常用邮箱发送。
                   </p>
                 </div>
 
-                <div className="bg-white border border-black/[0.08] rounded-md p-4 space-y-2 text-[13px]">
+                <div className="bg-white border border-black/[0.08] rounded-md p-4 space-y-2 text-[13px] [overflow-wrap:anywhere]">
                   <div className="text-xs font-medium text-neutral-500 pb-1.5 border-b border-black/[0.06]">
                     邮件主题：{draft.subject}
                   </div>
@@ -201,51 +205,46 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    打开邮箱发送至总部
+                    在邮箱中打开草稿
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyDraft}
                     className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white border border-black/[0.12] hover:border-[#1447A6] hover:text-[#1447A6] whitespace-nowrap cursor-pointer transition-colors"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-[#1447A6]" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copied ? '已复制正文' : '复制委托函正文'}
+                    {copyState === 'copied' ? <Check className="w-3.5 h-3.5 text-[#1447A6]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copyState === 'copied' ? '已复制邮件内容' : '复制邮件内容'}
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setDraft(null);
-                      setCopied(false);
+                      setCopyState('idle');
                     }}
                     className="inline-flex items-center justify-center gap-1 h-10 sm:h-9 px-3 text-[13px] font-medium text-neutral-600 hover:text-[#071A33] cursor-pointer transition-colors"
                   >
                     返回修改内容
                   </button>
+                  {copyState === 'failed' && (
+                    <p role="alert" className="text-sm text-amber-800">未能自动复制，请选中上方邮件内容手动复制。</p>
+                  )}
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                {errorMsg && (
+                  <p role="alert" className="text-[13px] font-medium text-[#B91C1C]">
+                    {errorMsg}
+                  </p>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label htmlFor="orgName" className="block text-[13px] font-medium text-[#071A33]">
-                      委托机构或企业名称 <span className="text-[#1447A6]">*</span>
-                    </label>
-                    <input
-                      id="orgName"
-                      type="text"
-                      required
-                      value={orgName}
-                      onChange={(e) => setOrgName(e.target.value)}
-                      placeholder="例：上海某某科技股份有限公司"
-                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
-                    />
-                  </div>
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contactName"
                       className="block text-[13px] font-medium text-[#071A33]"
                     >
-                      联系人及职务 <span className="text-[#1447A6]">*</span>
+                      联系人称呼 <span className="text-[#1447A6]">*</span>
                     </label>
                     <input
                       id="contactName"
@@ -253,19 +252,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       required
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      placeholder="例：张先生，财务总监"
-                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      placeholder="例：张先生"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
                     />
                   </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contactPhoneOrEmail"
                       className="block text-[13px] font-medium text-[#071A33]"
                     >
-                      联系电话或企业邮箱 <span className="text-[#1447A6]">*</span>
+                      联系电话或邮箱 <span className="text-[#1447A6]">*</span>
                     </label>
                     <input
                       id="contactPhoneOrEmail"
@@ -274,7 +270,24 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={contactPhoneOrEmail}
                       onChange={(e) => setContactPhoneOrEmail(e.target.value)}
                       placeholder="手机号码或 name@company.com"
-                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label htmlFor="orgName" className="block text-[13px] font-medium text-[#071A33]">
+                      机构或企业名称（选填）
+                    </label>
+                    <input
+                      id="orgName"
+                      type="text"
+                      autoComplete="organization"
+                      value={orgName}
+                      onChange={(e) => setOrgName(e.target.value)}
+                      placeholder="例：上海某某科技股份有限公司"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -288,7 +301,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       id="inquiryType"
                       value={inquiryType}
                       onChange={(e) => setInquiryType(e.target.value)}
-                      className="w-full h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] focus:outline-none focus:border-[#1447A6] transition-colors"
                     >
                       {INQUIRY_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -305,29 +318,23 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </label>
                   <textarea
                     id="brief"
-                    rows={5}
+                    rows={3}
                     value={brief}
                     onChange={(e) => setBrief(e.target.value)}
-                    placeholder="请简述评估目的、涉及资产类型及预计时间节点"
+                    placeholder="简述评估目的即可，请勿填写交易对手、未公开金额等敏感信息"
                     className="w-full p-3 rounded-md text-[16px] sm:text-[14px] leading-relaxed bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
                   />
                 </div>
 
-                {errorMsg && (
-                  <p role="alert" className="text-[13px] font-medium text-[#B91C1C]">
-                    {errorMsg}
-                  </p>
-                )}
-
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-black/[0.08]">
                   <span className="text-xs text-neutral-500">
-                    填写后将生成标准化预沟通函供您发送至官方邮箱，页面不存储敏感项目信息。
+                    首次沟通请勿提供商业秘密。敏感资料请在签署保密协议后另行传递。
                   </span>
                   <button
                     type="submit"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-11 sm:h-10 px-5 rounded-lg text-[14px] sm:text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                   >
-                    生成委托预沟通函
+                    生成邮件草稿
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -561,12 +568,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       </section>
 
       {/* Band 3: National Office Directory Hairline Grid */}
-      <section className="w-full bg-white py-12 lg:py-16">
+      <section id="offices" className="scroll-mt-16 w-full bg-white py-12 lg:py-16">
         <div className="max-w-[1280px] mx-auto px-4 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.08]">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                <span className="lixin-rule text-accent" aria-hidden="true" />
                 <span className="text-xs font-medium tracking-wide text-[#1447A6]">
                   全国联络网络
                 </span>
