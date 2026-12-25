@@ -120,8 +120,8 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
                 <div className="lg:col-span-7 space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       立信准则研究与实务课题
                     </span>
                   </div>
@@ -147,7 +147,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                     <div className="text-xs text-neutral-500">持续研究跨度</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="font-display text-2xl lg:text-[26px] font-medium text-[#1447A6] tabular">
+                    <div className="font-display text-2xl lg:text-[26px] font-medium text-[#144098] tabular">
                       IVS
                     </div>
                     <div className="text-xs text-neutral-500">国际评估准则翻译承担</div>
@@ -175,7 +175,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                         onClick={() => setTopicFilter(opt.id)}
                         className={`pb-3 text-[14px] border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                           active
-                            ? 'border-[#1447A6] text-[#071A33] font-medium'
+                            ? 'border-[#144098] text-[#071A33] font-medium'
                             : 'border-transparent text-neutral-500 hover:text-[#071A33]'
                         }`}
                       >
@@ -200,7 +200,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                         <div className="font-display text-xl font-medium text-[#071A33] tabular">
                           {pub.year}
                         </div>
-                        <div className="text-xs font-medium text-[#1447A6]">
+                        <div className="text-xs font-medium text-[#144098]">
                           {pub.commissioner}
                         </div>
                         <div className="text-xs text-neutral-500 leading-relaxed">
@@ -221,7 +221,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                         <button
                           type="button"
                           onClick={() => navigate('contact', { topic: pub.contactTopic })}
-                          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#071A33] hover:text-[#1447A6] whitespace-nowrap cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#071A33] hover:text-[#144098] whitespace-nowrap cursor-pointer transition-colors"
                         >
                           咨询相关实务
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -236,7 +236,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setTopicFilter('all')}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
                   >
                     显示全部研究
                   </button>
@@ -250,7 +250,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate('about', { tab: 'credentials' })}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1447A6] hover:text-[#071A33] whitespace-nowrap cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#144098] hover:text-[#071A33] whitespace-nowrap cursor-pointer transition-colors"
                 >
                   查看完整资质与行业贡献名录
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -288,7 +288,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
               <div className="lg:col-span-5 p-6 lg:p-10 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-black/[0.08]">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 tabular">
-                    <span className="font-medium text-[#1447A6]">{leadArticle.category}</span>
+                    <span className="font-medium text-[#144098]">{leadArticle.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{leadArticle.date}</span>
                     <span aria-hidden="true">·</span>
@@ -299,7 +299,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveArticle(leadArticle)}
-                      className="text-left hover:text-[#1447A6] transition-colors cursor-pointer"
+                      className="text-left hover:text-[#144098] transition-colors cursor-pointer"
                     >
                       {leadArticle.title}
                     </button>
@@ -315,7 +315,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveArticle(leadArticle)}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap cursor-pointer transition-colors"
                   >
                     阅读全文简报
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -333,7 +333,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
           {featuredArticles.length > 0 && (
             <div className="space-y-6">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
                 <h2 className="font-display text-2xl font-medium text-[#071A33]">精选专题与动态</h2>
               </div>
 
@@ -356,7 +356,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                     <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between gap-5">
                       <div className="space-y-2.5">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 tabular">
-                          <span className="font-medium text-[#1447A6]">{article.category}</span>
+                          <span className="font-medium text-[#144098]">{article.category}</span>
                           <span aria-hidden="true">·</span>
                           <span>{article.date}</span>
                           <span aria-hidden="true">·</span>
@@ -366,7 +366,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                           <button
                             type="button"
                             onClick={() => setActiveArticle(article)}
-                            className="text-left hover:text-[#1447A6] transition-colors cursor-pointer"
+                            className="text-left hover:text-[#144098] transition-colors cursor-pointer"
                           >
                             {article.title}
                           </button>
@@ -381,7 +381,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                         <button
                           type="button"
                           onClick={() => setActiveArticle(article)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#071A33] hover:text-[#1447A6] cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#071A33] hover:text-[#144098] cursor-pointer transition-colors"
                         >
                           阅读全文
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -413,15 +413,15 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                     <div className="md:col-span-2 text-xs text-neutral-500 tabular">
                       {article.date}
                     </div>
-                    <div className="md:col-span-2 text-xs font-medium text-[#1447A6]">
+                    <div className="md:col-span-2 text-xs font-medium text-[#144098]">
                       {article.category}
                     </div>
-                    <div className="md:col-span-6 font-display text-[17px] font-medium text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                    <div className="md:col-span-6 font-display text-[17px] font-medium text-[#071A33] group-hover:text-[#144098] transition-colors">
                       {article.title}
                     </div>
                     <div className="md:col-span-2 flex items-center md:justify-end gap-1.5 text-xs text-neutral-500">
                       <span>{article.readTime}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:text-[#1447A6] transition-all" />
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:text-[#144098] transition-all" />
                     </div>
                   </button>
                 ))}
@@ -448,7 +448,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
           >
             <div className="sticky top-0 z-10 bg-white px-6 lg:px-8 py-4 border-b border-black/[0.08] flex items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 tabular">
-                <span className="text-[#1447A6] font-medium">{activeArticle.category}</span>
+                <span className="text-[#144098] font-medium">{activeArticle.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>{activeArticle.date}</span>
                 <span aria-hidden="true">·</span>

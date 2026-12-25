@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { LOGO_WHITE_IMAGE, PRACTICE_AREAS, WECHAT_QR_IMAGE } from '../data/lixinData';
+import { LOGO_IMAGE, PRACTICE_AREAS, WECHAT_QR_IMAGE } from '../data/lixinData';
 import { navigate, RouteKey } from '../lib/router';
 import { EN_PRACTICES } from '../lib/englishConstants';
 import { QrCodeModal } from './QrCodeModal';
@@ -51,11 +51,11 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
     return (
       <footer
         lang="en"
-        className="bg-[#071A33] text-slate-300 border-t-2 border-t-[#1447A6] mt-auto pb-[env(safe-area-inset-bottom)]"
+        className="bg-[#F4F7FB] text-slate-600 border-t-2 border-t-[#144098] mt-auto pb-[env(safe-area-inset-bottom)]"
       >
         <div className="max-w-[1280px] mx-auto px-4">
           {/* Top Tier */}
-          <div className="py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/[0.12]">
+          <div className="py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-200/90">
             <div className="space-y-2 max-w-2xl">
               <button
                 type="button"
@@ -65,18 +65,18 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                     : navigate('en')
                 }
                 aria-label="Shanghai Lixin Appraisal Co., Ltd. · Back to top"
-                className="inline-flex items-center cursor-pointer transition-opacity hover:opacity-90"
+                className="inline-flex items-center cursor-pointer transition-opacity hover:opacity-85"
               >
                 <img
-                  src={LOGO_WHITE_IMAGE}
+                  src={LOGO_IMAGE}
                   alt="Shanghai Lixin Appraisal Co., Ltd."
                   className="h-8 w-auto block"
                 />
               </button>
-              <div className="font-display text-lg lg:text-xl font-medium tracking-tight text-white">
+              <div className="font-display text-lg lg:text-xl font-medium tracking-tight text-[#071A33]">
                 Shanghai Lixin Appraisal Co., Ltd.
               </div>
-              <p className="text-[13px] leading-relaxed text-slate-300">
+              <p className="text-[13px] leading-relaxed text-slate-600">
                 Founded in Shanghai in 1996, Lixin was among the first firms in China to qualify
                 for securities and futures appraisal work. Lixin joined the International Valuation
                 Standards Council in 2025.
@@ -87,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
               <button
                 type="button"
                 onClick={() => navigate('home')}
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-white bg-white/[0.08] border border-white/[0.2] hover:bg-white/[0.16] whitespace-nowrap cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white border border-slate-300 hover:border-[#144098] hover:text-[#144098] whitespace-nowrap cursor-pointer transition-colors"
               >
                 Chinese Portal
               </button>
@@ -95,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                 href={`mailto:lixin@lixin.cn?subject=${encodeURIComponent(
                   'International Valuation Inquiry — Shanghai Lixin Appraisal',
                 )}`}
-                className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap transition-colors"
+                className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-white bg-[#144098] hover:bg-[#0E3074] whitespace-nowrap transition-colors"
               >
                 Email Inquiry
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -104,9 +104,9 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
           </div>
 
           {/* Middle Tier */}
-          <div className="py-8 lg:py-12 grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10 border-b border-white/[0.12]">
+          <div className="py-8 lg:py-12 grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10 border-b border-slate-200/90">
             <div className="lg:col-span-2 space-y-3">
-              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
                 Overview
               </div>
               <ul className="space-y-2.5 text-[13px]">
@@ -123,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                     <button
                       type="button"
                       onClick={() => handleEnAnchor(item.id)}
-                      className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                      className="text-slate-600 hover:text-[#144098] transition-colors cursor-pointer text-left"
                     >
                       {item.label}
                     </button>
@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             </div>
 
             <div className="max-sm:row-start-2 col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
-              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
                 Services
               </div>
               <ul className="space-y-2.5 text-[13px]">
@@ -142,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                     <button
                       type="button"
                       onClick={() => handleEnAnchor(`en-${id}`)}
-                      className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                      className="text-slate-600 hover:text-[#144098] transition-colors cursor-pointer text-left"
                     >
                       {title}
                     </button>
@@ -152,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             </div>
 
             <div className="lg:col-span-2 space-y-3">
-              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
                 Chinese Portal
               </div>
               <ul className="space-y-2.5 text-[13px]">
@@ -168,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                     <button
                       type="button"
                       onClick={() => navigate(item.key, item.query)}
-                      className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                      className="text-slate-600 hover:text-[#144098] transition-colors cursor-pointer text-left"
                     >
                       {item.label}
                     </button>
@@ -178,16 +178,16 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             </div>
 
             <div className="col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
-              <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+              <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
                 Shanghai Headquarters
               </div>
-              <div className="space-y-2 text-[13px] leading-relaxed text-slate-300">
+              <div className="space-y-2 text-[13px] leading-relaxed text-slate-600">
                 <div>8F, 738 Shenjianong Road, Pudong New Area, Shanghai 200135, P.R. China</div>
                 <div className="tabular">
                   Tel:{' '}
                   <a
                     href="tel:+862168877288"
-                    className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                    className="hover:text-[#144098] underline-offset-2 hover:underline transition-colors"
                   >
                     +86-21-68877288
                   </a>
@@ -197,12 +197,12 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                   Email:{' '}
                   <a
                     href="mailto:lixin@lixin.cn"
-                    className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                    className="hover:text-[#144098] underline-offset-2 hover:underline transition-colors"
                   >
                     lixin@lixin.cn
                   </a>
                 </div>
-                <div className="pt-2 text-xs text-slate-400">
+                <div className="pt-2 text-xs text-slate-500">
                   Offices: Beijing · SOE Division · Shenzhen · Jiangsu · Nanjing Office · Hubei ·
                   Ningbo Lixin
                 </div>
@@ -211,7 +211,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                     type="button"
                     onClick={() => setQrOpen(true)}
                     aria-label="Enlarge Shanghai Lixin Official QR Code"
-                    className="w-[74px] h-[74px] p-1 rounded-md bg-white shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                    className="w-[74px] h-[74px] p-1 rounded-md bg-white border border-slate-200 shrink-0 cursor-pointer hover:border-[#144098]/50 transition-colors"
                   >
                     <img
                       src={WECHAT_QR_IMAGE}
@@ -220,12 +220,12 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                     />
                   </button>
                   <div className="space-y-0.5 text-xs leading-snug">
-                    <div className="font-medium text-white">Official QR Code</div>
-                    <div className="text-slate-400">Scan via WeChat</div>
+                    <div className="font-medium text-[#071A33]">Official QR Code</div>
+                    <div className="text-slate-500">Scan via WeChat</div>
                     <button
                       type="button"
                       onClick={() => setQrOpen(true)}
-                      className="text-sky-300 hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+                      className="text-[#144098] hover:text-[#0E3074] underline-offset-2 hover:underline cursor-pointer transition-colors"
                     >
                       Enlarge
                     </button>
@@ -236,10 +236,10 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
           </div>
 
           {/* Bottom Tier */}
-          <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-400">
+          <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>© 1996-2026 Shanghai Lixin Appraisal Co., Ltd. All rights reserved.</span>
-              <span aria-hidden="true" className="hidden sm:inline text-white/20">
+              <span aria-hidden="true" className="hidden sm:inline text-slate-300">
                 |
               </span>
               <span>Independent · Objective · Impartial</span>
@@ -248,18 +248,18 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
               <button
                 type="button"
                 onClick={() => navigate('privacy', { lang: 'en' })}
-                className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+                className="hover:text-[#144098] underline-offset-2 hover:underline cursor-pointer transition-colors"
               >
                 Privacy Policy
               </button>
               <button
                 type="button"
                 onClick={() => navigate('compliance', { lang: 'en' })}
-                className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+                className="hover:text-[#144098] underline-offset-2 hover:underline cursor-pointer transition-colors"
               >
                 Compliance & Ethics
               </button>
-              <span aria-hidden="true" className="hidden sm:inline text-white/20">
+              <span aria-hidden="true" className="hidden sm:inline text-slate-300">
                 |
               </span>
               <span>ICP 17038392-1</span>
@@ -273,27 +273,27 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
   }
 
   return (
-    <footer className="bg-[#071A33] text-slate-300 border-t-2 border-t-[#1447A6] mt-auto pb-[env(safe-area-inset-bottom)]">
+    <footer className="bg-[#F4F7FB] text-slate-600 border-t-2 border-t-[#144098] mt-auto pb-[env(safe-area-inset-bottom)]">
       <div className="max-w-[1280px] mx-auto px-4">
         {/* Top Tier: Firm Lockup & Mandate CTA */}
-        <div className="py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/[0.12]">
+        <div className="py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-200/90">
           <div className="space-y-2 max-w-2xl">
             <button
               type="button"
               onClick={() => navigate('home')}
               aria-label="上海立信资产评估有限公司 · 返回首页"
-              className="inline-flex items-center cursor-pointer transition-opacity hover:opacity-90"
+              className="inline-flex items-center cursor-pointer transition-opacity hover:opacity-85"
             >
               <img
-                src={LOGO_WHITE_IMAGE}
+                src={LOGO_IMAGE}
                 alt="上海立信资产评估有限公司"
                 className="h-8 w-auto block"
               />
             </button>
-            <div className="font-display text-lg lg:text-xl font-medium tracking-tight text-white">
+            <div className="font-display text-lg lg:text-xl font-medium tracking-tight text-[#071A33]">
               上海立信资产评估有限公司
             </div>
-            <p className="text-[13px] leading-relaxed text-slate-300 max-w-2xl">
+            <p className="text-[13px] leading-relaxed text-slate-600 max-w-2xl">
               承袭1927年潘序伦博士“立信”品牌，<span className="whitespace-nowrap">全国首批证券期货评估资质机构；</span><br className="hidden sm:inline" /><span className="whitespace-nowrap">国际评估准则理事会（IVSC）成员、</span><span className="whitespace-nowrap">全国文明单位。</span>
             </p>
           </div>
@@ -302,14 +302,14 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             <button
               type="button"
               onClick={() => navigate('contact', { section: 'verify' })}
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-white bg-white/[0.08] border border-white/[0.2] hover:bg-white/[0.16] whitespace-nowrap cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white border border-slate-300 hover:border-[#144098] hover:text-[#144098] whitespace-nowrap cursor-pointer transition-colors"
             >
               报告核验指引
             </button>
             <button
               type="button"
               onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-[#071A33] bg-white hover:bg-neutral-100 whitespace-nowrap cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-white bg-[#144098] hover:bg-[#0E3074] whitespace-nowrap cursor-pointer transition-colors"
             >
               联系评估团队
               <ArrowRight className="w-3.5 h-3.5" />
@@ -318,9 +318,9 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
         </div>
 
         {/* Middle Tier: Structured 4-Column Corporate Sitemap */}
-        <div className="py-7 lg:py-12 grid grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-6 lg:gap-10 border-b border-white/[0.12]">
+        <div className="py-7 lg:py-12 grid grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-6 lg:gap-10 border-b border-slate-200/90">
           <div className="lg:col-span-2 space-y-3">
-            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+            <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
               走进立信
             </div>
             <ul className="space-y-2.5 text-[13px]">
@@ -329,7 +329,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                   <button
                     type="button"
                     onClick={() => navigate(item.key, item.query)}
-                    className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                    className="text-slate-600 hover:text-[#144098] transition-colors cursor-pointer text-left"
                   >
                     {item.label}
                   </button>
@@ -339,7 +339,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
           </div>
 
           <div className="max-sm:row-start-2 col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
-            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+            <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
               专业服务领域
             </div>
             <ul className="grid grid-cols-2 gap-3 sm:block sm:space-y-2.5 text-[13px]">
@@ -348,7 +348,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                   <button
                     type="button"
                     onClick={() => navigate('practices', { id: area.id })}
-                    className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                    className="text-slate-600 hover:text-[#144098] transition-colors cursor-pointer text-left"
                   >
                     {area.title}
                   </button>
@@ -358,7 +358,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
           </div>
 
           <div className="lg:col-span-2 space-y-3">
-            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+            <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
               机构与洞察
             </div>
             <ul className="space-y-2.5 text-[13px]">
@@ -367,7 +367,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                   <button
                     type="button"
                     onClick={() => navigate(item.key, item.query)}
-                    className="text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                    className="text-slate-600 hover:text-[#144098] transition-colors cursor-pointer text-left"
                   >
                     {item.label}
                   </button>
@@ -377,16 +377,16 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
           </div>
 
           <div className="col-span-2 sm:col-span-1 lg:col-span-4 space-y-3">
-            <div className="text-xs font-medium tracking-wide text-white pb-2 border-b border-white/[0.14]">
+            <div className="text-xs font-medium tracking-wide text-[#071A33] pb-2 border-b border-slate-200">
               上海总部与全国网络
             </div>
-            <div className="space-y-2 text-[13px] leading-relaxed text-slate-300">
+            <div className="space-y-2 text-[13px] leading-relaxed text-slate-600">
               <div>上海市浦东新区沈家弄路738号8楼（邮编 200135）</div>
               <div className="tabular">
                 总机：
                 <a
                   href="tel:+862168877288"
-                  className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                  className="hover:text-[#144098] underline-offset-2 hover:underline transition-colors"
                 >
                   +86-21-68877288
                 </a>
@@ -396,12 +396,12 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                 邮箱：
                 <a
                   href="mailto:lixin@lixin.cn"
-                  className="hover:text-white underline-offset-2 hover:underline transition-colors"
+                  className="hover:text-[#144098] underline-offset-2 hover:underline transition-colors"
                 >
                   lixin@lixin.cn
                 </a>
               </div>
-              <div className="pt-2 text-xs text-slate-400">
+              <div className="pt-2 text-xs text-slate-500">
                 全国分支：<span className="whitespace-nowrap">北京分公司</span> · <span className="whitespace-nowrap">央企事业部</span> · <span className="whitespace-nowrap">深圳</span> · <span className="whitespace-nowrap">江苏</span> · <span className="whitespace-nowrap">江苏办事处</span> · <span className="whitespace-nowrap">湖北</span> · <span className="whitespace-nowrap">宁波立信</span>
               </div>
               <div className="pt-3 flex items-center gap-3.5">
@@ -409,7 +409,7 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                   type="button"
                   onClick={() => setQrOpen(true)}
                   aria-label="点击放大上海立信官方二维码"
-                  className="w-[74px] h-[74px] p-1 rounded-md bg-white shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                  className="w-[74px] h-[74px] p-1 rounded-md bg-white border border-slate-200 shrink-0 cursor-pointer hover:border-[#144098]/50 transition-colors"
                 >
                   <img
                     src={WECHAT_QR_IMAGE}
@@ -418,12 +418,12 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
                   />
                 </button>
                 <div className="space-y-0.5 text-xs leading-snug">
-                  <div className="font-medium text-white">官方二维码</div>
-                  <div className="text-slate-400">微信扫一扫 · 关注立信评估</div>
+                  <div className="font-medium text-[#071A33]">官方二维码</div>
+                  <div className="text-slate-500">微信扫一扫 · 关注立信评估</div>
                   <button
                     type="button"
                     onClick={() => setQrOpen(true)}
-                    className="text-sky-300 hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+                    className="text-[#144098] hover:text-[#0E3074] underline-offset-2 hover:underline cursor-pointer transition-colors"
                   >
                     点击放大查看
                   </button>
@@ -434,10 +434,10 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
         </div>
 
         {/* Bottom Tier: Legal & Motto Sign-off */}
-        <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>© 1996-2026 上海立信资产评估有限公司 版权所有</span>
-            <span aria-hidden="true" className="hidden sm:inline text-white/20">
+            <span aria-hidden="true" className="hidden sm:inline text-slate-300">
               |
             </span>
             <span>独立 · 客观 · 公正</span>
@@ -446,18 +446,18 @@ export const Footer: React.FC<FooterProps> = ({ activePage, isEnglish: isEnglish
             <button
               type="button"
               onClick={() => navigate('privacy')}
-              className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+              className="hover:text-[#144098] underline-offset-2 hover:underline cursor-pointer transition-colors"
             >
               隐私政策
             </button>
             <button
               type="button"
               onClick={() => navigate('compliance')}
-              className="hover:text-white underline-offset-2 hover:underline cursor-pointer transition-colors"
+              className="hover:text-[#144098] underline-offset-2 hover:underline cursor-pointer transition-colors"
             >
               合规与监督通道
             </button>
-            <span aria-hidden="true" className="hidden sm:inline text-white/20">
+            <span aria-hidden="true" className="hidden sm:inline text-slate-300">
               |
             </span>
             <span>沪ICP备17038392号-1</span>

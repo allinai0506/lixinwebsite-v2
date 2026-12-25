@@ -8,8 +8,8 @@
   --color-ink-muted: #4b5563;
   --color-marine: #071a33;
   --color-marine-surface: #0d2545;
-  --color-accent: #1447a6;
-  --color-accent-hover: #0e3682;
+  --color-accent: #144098;
+  --color-accent-hover: #0e3074;
 
   --font-display: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
@@ -35,7 +35,7 @@
     font-size: 14px;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    -webkit-tap-highlight-color: rgba(20, 71, 166, 0.08);
+    -webkit-tap-highlight-color: rgba(20,64,152, 0.08);
   }
 
   h1,

@@ -158,7 +158,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <div className="space-y-1.5 pb-4 border-b border-black/[0.08]">
               <div className="flex items-center gap-2">
                 <span className="lixin-rule text-accent" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                <span className="text-xs font-medium tracking-wide text-[#144098]">
                   业务咨询
                 </span>
               </div>
@@ -177,7 +177,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 className="border border-black/[0.08] rounded-lg bg-[#F8FAFC] p-6 lg:p-8 space-y-5 outline-none scroll-mt-24"
               >
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2.5 text-[#1447A6]">
+                  <div className="flex items-center gap-2.5 text-[#144098]">
                     <FileText className="w-5 h-5 shrink-0" />
                     <h3 className="font-display text-xl font-medium text-[#071A33]">
                       草稿已生成，尚未发送
@@ -202,7 +202,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={draft.mailtoHref}
-                    className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     在邮箱中打开草稿
@@ -210,9 +210,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyDraft}
-                    className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white border border-black/[0.12] hover:border-[#1447A6] hover:text-[#1447A6] whitespace-nowrap cursor-pointer transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-white border border-black/[0.12] hover:border-[#144098] hover:text-[#144098] whitespace-nowrap cursor-pointer transition-colors"
                   >
-                    {copyState === 'copied' ? <Check className="w-3.5 h-3.5 text-[#1447A6]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copyState === 'copied' ? <Check className="w-3.5 h-3.5 text-[#144098]" /> : <Copy className="w-3.5 h-3.5" />}
                     {copyState === 'copied' ? '已复制邮件内容' : '复制邮件内容'}
                   </button>
                   <button
@@ -244,7 +244,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       htmlFor="contactName"
                       className="block text-[13px] font-medium text-[#071A33]"
                     >
-                      联系人称呼 <span className="text-[#1447A6]">*</span>
+                      联系人称呼 <span className="text-[#144098]">*</span>
                     </label>
                     <input
                       id="contactName"
@@ -253,7 +253,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       placeholder="例：张先生"
-                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#144098] transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -261,7 +261,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       htmlFor="contactPhoneOrEmail"
                       className="block text-[13px] font-medium text-[#071A33]"
                     >
-                      联系电话或邮箱 <span className="text-[#1447A6]">*</span>
+                      联系电话或邮箱 <span className="text-[#144098]">*</span>
                     </label>
                     <input
                       id="contactPhoneOrEmail"
@@ -270,7 +270,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={contactPhoneOrEmail}
                       onChange={(e) => setContactPhoneOrEmail(e.target.value)}
                       placeholder="手机号码或 name@company.com"
-                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#144098] transition-colors"
                     />
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={orgName}
                       onChange={(e) => setOrgName(e.target.value)}
                       placeholder="例：上海某某科技股份有限公司"
-                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#144098] transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -301,7 +301,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       id="inquiryType"
                       value={inquiryType}
                       onChange={(e) => setInquiryType(e.target.value)}
-                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] focus:outline-none focus:border-[#1447A6] transition-colors"
+                      className="w-full scroll-mt-36 h-11 sm:h-10 px-3 rounded-md text-[16px] sm:text-[14px] bg-white border border-black/[0.14] text-[#071A33] focus:outline-none focus:border-[#144098] transition-colors"
                     >
                       {INQUIRY_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -322,7 +322,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     value={brief}
                     onChange={(e) => setBrief(e.target.value)}
                     placeholder="简述评估目的即可，请勿填写交易对手、未公开金额等敏感信息"
-                    className="w-full p-3 rounded-md text-[16px] sm:text-[14px] leading-relaxed bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#1447A6] transition-colors"
+                    className="w-full p-3 rounded-md text-[16px] sm:text-[14px] leading-relaxed bg-white border border-black/[0.14] text-[#071A33] placeholder:text-neutral-400 focus:outline-none focus:border-[#144098] transition-colors"
                   />
                 </div>
 
@@ -332,7 +332,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </span>
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-11 sm:h-10 px-5 rounded-lg text-[14px] sm:text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-11 sm:h-10 px-5 rounded-lg text-[14px] sm:text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                   >
                     生成邮件草稿
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -344,15 +344,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
           {/* Right: HQ Direct Contact + Engagement Process */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="border border-[#1447A6]/[0.16] border-t-[3px] border-t-[#1447A6] rounded-lg bg-[#F0F4FA] text-[#071A33] p-6 lg:p-7 space-y-5">
-              <div className="space-y-1 pb-3 border-b border-[#1447A6]/[0.14]">
-                <div className="text-xs font-medium text-[#1447A6]">上海总部直联</div>
+            <div className="border border-[#144098]/[0.16] border-t-[3px] border-t-[#144098] rounded-lg bg-[#F0F4FA] text-[#071A33] p-6 lg:p-7 space-y-5">
+              <div className="space-y-1 pb-3 border-b border-[#144098]/[0.14]">
+                <div className="text-xs font-medium text-[#144098]">上海总部直联</div>
                 <h3 className="font-display text-xl font-medium text-[#071A33]">{hqOffice.name}</h3>
               </div>
 
               <dl className="space-y-3.5 text-[14px]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#1447A6] mt-1 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#144098] mt-1 shrink-0" />
                   <div>
                     <dt className="text-xs text-neutral-500">总部地址</dt>
                     <dd className="text-[#071A33] mt-0.5">
@@ -361,33 +361,33 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#1447A6] mt-1 shrink-0" />
+                  <Phone className="w-4 h-4 text-[#144098] mt-1 shrink-0" />
                   <div>
                     <dt className="text-xs text-neutral-500">总机与传真</dt>
                     <dd className="text-[#071A33] tabular mt-0.5">
                       {renderPhoneLinks(
                         hqOffice.phone,
-                        'hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                        'hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                       )}
                       {hqOffice.fax ? ` · 传真 ${hqOffice.fax}` : ''}
                     </dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#1447A6] mt-1 shrink-0" />
+                  <Mail className="w-4 h-4 text-[#144098] mt-1 shrink-0" />
                   <div>
                     <dt className="text-xs text-neutral-500">官方邮箱</dt>
                     <dd className="text-[#071A33] mt-0.5">
                       {renderEmailLinks(
                         hqOffice.email,
-                        'hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                        'hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                       )}
                     </dd>
                   </div>
                 </div>
               </dl>
 
-              <div className="pt-4 border-t border-[#1447A6]/[0.14] flex items-center gap-4">
+              <div className="pt-4 border-t border-[#144098]/[0.14] flex items-center gap-4">
                 <button
                   type="button"
                   onClick={() => setQrOpen(true)}
@@ -406,7 +406,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setQrOpen(true)}
-                    className="text-[#1447A6] hover:text-[#071A33] underline-offset-2 hover:underline cursor-pointer transition-colors"
+                    className="text-[#144098] hover:text-[#071A33] underline-offset-2 hover:underline cursor-pointer transition-colors"
                   >
                     点击放大扫描
                   </button>
@@ -421,7 +421,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <div className="divide-y divide-black/[0.06]">
                 {ENGAGEMENT_STEPS.map((item) => (
                   <div key={item.step} className="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5">
-                    <span className="font-display text-lg font-medium text-[#1447A6] tabular shrink-0 leading-snug">
+                    <span className="font-display text-lg font-medium text-[#144098] tabular shrink-0 leading-snug">
                       {item.step}
                     </span>
                     <div className="space-y-0.5">
@@ -443,8 +443,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       >
         <div className="max-w-[1280px] mx-auto px-4 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border border-black/[0.08] rounded-lg bg-white overflow-hidden">
-            <div className="lg:col-span-5 bg-[#F0F4FA] border-b lg:border-b-0 lg:border-r border-[#1447A6]/[0.14] text-[#071A33] p-6 lg:p-8 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#1447A6]">
+            <div className="lg:col-span-5 bg-[#F0F4FA] border-b lg:border-b-0 lg:border-r border-[#144098]/[0.14] text-[#071A33] p-6 lg:p-8 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#144098]">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <span>行业合规与公信力核验</span>
               </div>
@@ -461,7 +461,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     setInquiryType('评估报告核验与备案咨询');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap cursor-pointer transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap cursor-pointer transition-colors"
                 >
                   生成核验沟通函
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -469,7 +469,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate('compliance')}
-                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#1447A6] hover:text-[#071A33] underline-offset-2 hover:underline cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#144098] hover:text-[#071A33] underline-offset-2 hover:underline cursor-pointer transition-colors"
                 >
                   合规与监督通道
                 </button>
@@ -496,14 +496,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       如需二次核验报告真实性或补充备案证明，请致电上海总部总机{' '}
                       <a
                         href="tel:+862168877288"
-                        className="text-[#1447A6] tabular underline-offset-2 hover:underline"
+                        className="text-[#144098] tabular underline-offset-2 hover:underline"
                       >
                         +86-21-68877288
                       </a>{' '}
                       或发送邮件至{' '}
                       <a
                         href="mailto:lixin@lixin.cn"
-                        className="text-[#1447A6] underline-offset-2 hover:underline"
+                        className="text-[#144098] underline-offset-2 hover:underline"
                       >
                         lixin@lixin.cn
                       </a>
@@ -513,7 +513,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 },
               ].map((step) => (
                 <div key={step.num} className="py-4 first:pt-0 last:pb-0 flex items-baseline gap-4">
-                  <span className="font-display text-lg font-medium text-[#1447A6] tabular shrink-0">
+                  <span className="font-display text-lg font-medium text-[#144098] tabular shrink-0">
                     {step.num}
                   </span>
                   <div className="space-y-1">
@@ -528,7 +528,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-black/[0.08]">
               <div className="space-y-1">
-                <span className="text-xs font-medium text-[#1447A6]">精准对接</span>
+                <span className="text-xs font-medium text-[#144098]">精准对接</span>
                 <h2 className="font-display text-2xl font-medium text-[#071A33]">
                   主要业务线牵头负责人直联
                 </h2>
@@ -542,7 +542,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   key={item.line}
                   className="border-r border-b border-black/[0.08] p-5 space-y-2.5 hover:bg-[#F8FAFC] transition-colors"
                 >
-                  <div className="text-xs font-medium text-[#1447A6]">{item.line}</div>
+                  <div className="text-xs font-medium text-[#144098]">{item.line}</div>
                   <div className="font-display text-[16px] font-medium text-[#071A33]">
                     {item.lead}
                   </div>
@@ -550,13 +550,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <div className="tabular">
                       {renderPhoneLinks(
                         item.phone,
-                        'text-[#071A33] hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                        'text-[#071A33] hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                       )}
                     </div>
                     <div>
                       {renderEmailLinks(
                         item.email,
-                        'text-[#071A33] hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                        'text-[#071A33] hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                       )}
                     </div>
                   </div>
@@ -574,7 +574,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="lixin-rule text-accent" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                <span className="text-xs font-medium tracking-wide text-[#144098]">
                   全国联络网络
                 </span>
               </div>
@@ -597,7 +597,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <h3 className="font-display text-[17px] font-medium text-[#071A33]">
                     {office.name}
                   </h3>
-                  <span className="text-xs font-medium text-[#1447A6] shrink-0">
+                  <span className="text-xs font-medium text-[#144098] shrink-0">
                     {office.type}
                     {office.contactPerson ? ` · ${office.contactPerson}` : ''}
                   </span>
@@ -605,27 +605,27 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                 <dl className="space-y-2 text-[13px] leading-relaxed text-neutral-700">
                   <div className="flex items-start gap-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#1447A6] mt-1 shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#144098] mt-1 shrink-0" />
                     <dd>
                       {office.address}（邮编 {office.postcode}）
                     </dd>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <Phone className="w-3.5 h-3.5 text-[#1447A6] mt-1 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#144098] mt-1 shrink-0" />
                     <dd className="tabular">
                       {renderPhoneLinks(
                         office.phone,
-                        'hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                        'hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                       )}
                       {office.fax ? ` · 传真 ${office.fax}` : ''}
                     </dd>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <Mail className="w-3.5 h-3.5 text-[#1447A6] mt-1 shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-[#144098] mt-1 shrink-0" />
                     <dd className="break-all">
                       {renderEmailLinks(
                         office.email,
-                        'hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                        'hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                       )}
                     </dd>
                   </div>

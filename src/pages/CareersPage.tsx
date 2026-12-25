@@ -48,7 +48,7 @@ export const CareersPage: React.FC = () => {
                     <div className="flex items-start gap-3 min-w-0">
                       <span
                         className={`text-xs font-medium tabular pt-0.5 shrink-0 ${
-                          active ? 'text-[#1447A6]' : 'text-neutral-400'
+                          active ? 'text-[#144098]' : 'text-neutral-400'
                         }`}
                       >
                         {`0${idx + 1}`}
@@ -71,7 +71,7 @@ export const CareersPage: React.FC = () => {
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 mt-1 transition-all ${
                         active
-                          ? 'text-[#1447A6]'
+                          ? 'text-[#144098]'
                           : 'text-neutral-300 group-hover:text-[#071A33] group-hover:translate-x-0.5'
                       }`}
                     />
@@ -85,7 +85,7 @@ export const CareersPage: React.FC = () => {
           <div className="lg:col-span-8 border border-black/[0.08] rounded-lg overflow-hidden bg-white">
             <div className="p-6 lg:p-8 border-b border-black/[0.08] bg-[#F8FAFC] space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
-                <span className="font-medium text-[#1447A6]">{activeJob.locations}</span>
+                <span className="font-medium text-[#144098]">{activeJob.locations}</span>
                 <span aria-hidden="true">·</span>
                 <span>招聘{activeJob.headcount}</span>
               </div>
@@ -108,7 +108,7 @@ export const CareersPage: React.FC = () => {
                       key={q}
                       className="flex items-start gap-2.5 text-[13px] leading-relaxed text-neutral-700"
                     >
-                      <Check className="w-4 h-4 text-[#1447A6] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#144098] shrink-0 mt-0.5" />
                       <span>{q}</span>
                     </div>
                   ))}
@@ -138,7 +138,7 @@ export const CareersPage: React.FC = () => {
                 <div className="font-medium text-[#071A33]">
                   投递说明：请将简历发送至指定邮箱，并注明应聘岗位及办公地点
                 </div>
-                <div className="text-[#1447A6] font-medium break-all">
+                <div className="text-[#144098] font-medium break-all">
                   {renderEmailLinks(
                     CAREER_GROWTH_SYSTEM.hrEmails,
                     'hover:underline underline-offset-2',
@@ -150,7 +150,7 @@ export const CareersPage: React.FC = () => {
                 href={`mailto:${CAREER_GROWTH_SYSTEM.hrEmails[0]}?subject=${encodeURIComponent(
                   `应聘-${activeJob.title}`,
                 )}`}
-                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 transition-colors w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 transition-colors w-full sm:w-auto"
               >
                 <Mail className="w-3.5 h-3.5" />
                 发送应聘邮件
@@ -161,12 +161,12 @@ export const CareersPage: React.FC = () => {
       </section>
 
       {/* Band 2: Airy Lixin-Blue Five-Tier Career Progression */}
-      <section className="w-full bg-[#EEF3FA] border-y border-[#1447A6]/[0.12] py-14 lg:py-16">
+      <section className="w-full bg-[#EEF3FA] border-y border-[#144098]/[0.12] py-14 lg:py-16">
         <div className="max-w-[1280px] mx-auto px-4 space-y-8">
-          <div className="space-y-1.5 pb-4 border-b border-[#1447A6]/[0.14]">
+          <div className="space-y-1.5 pb-4 border-b border-[#144098]/[0.14]">
             <div className="flex items-center gap-2">
-              <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-              <span className="text-xs font-medium tracking-wide text-[#1447A6]">职业发展体系</span>
+              <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+              <span className="text-xs font-medium tracking-wide text-[#144098]">职业发展体系</span>
             </div>
             <h2 className="font-display text-2xl lg:text-[28px] font-medium tracking-tight text-[#071A33]">
               五级职业晋升通道
@@ -179,7 +179,7 @@ export const CareersPage: React.FC = () => {
                 key={step}
                 className="p-5 sm:p-6 border-r border-b border-black/[0.08] space-y-2.5"
               >
-                <div className="flex items-center justify-between text-xs font-medium text-[#1447A6] tabular">
+                <div className="flex items-center justify-between text-xs font-medium text-[#144098] tabular">
                   <span>{`层级 0${i + 1}`}</span>
                   {i < CAREER_GROWTH_SYSTEM.promotionPath.length - 1 && (
                     <ArrowRight className="w-3.5 h-3.5 text-neutral-400 hidden lg:block" />
@@ -197,8 +197,8 @@ export const CareersPage: React.FC = () => {
         <div className="max-w-[1280px] mx-auto px-4 space-y-8">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-              <span className="text-xs font-medium tracking-wide text-[#1447A6]">培养与福利</span>
+              <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+              <span className="text-xs font-medium tracking-wide text-[#144098]">培养与福利</span>
             </div>
             <h2 className="font-display text-2xl font-medium text-[#071A33]">
               持续赋能的培养机制与薪酬福利
@@ -211,7 +211,7 @@ export const CareersPage: React.FC = () => {
                 key={item}
                 className="border-r border-b border-black/[0.08] p-6 space-y-2"
               >
-                <div className="font-display text-lg font-medium text-[#1447A6] tabular">
+                <div className="font-display text-lg font-medium text-[#144098] tabular">
                   {`0${idx + 1}`}
                 </div>
                 <p className="text-[14px] leading-relaxed text-[#071A33]">{item}</p>
@@ -226,7 +226,7 @@ export const CareersPage: React.FC = () => {
             </div>
             <div className="space-y-1">
               <div className="text-xs text-neutral-500">简历投递邮箱</div>
-              <div className="font-medium text-[#1447A6] break-all">
+              <div className="font-medium text-[#144098] break-all">
                 {renderEmailLinks(
                   CAREER_GROWTH_SYSTEM.hrEmails,
                   'hover:underline underline-offset-2',
@@ -234,7 +234,7 @@ export const CareersPage: React.FC = () => {
               </div>
             </div>
             <div className="space-y-1 flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-[#1447A6] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#144098] shrink-0 mt-0.5" />
               <div>
                 <div className="text-xs text-neutral-500">上海总部地址</div>
                 <div className="text-[#071A33]">{CAREER_GROWTH_SYSTEM.hqAddress}</div>

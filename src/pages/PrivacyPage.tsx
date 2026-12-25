@@ -120,7 +120,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ lang = 'zh' }) => {
           {/* Left sticky summary / navigation */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
             <div className="border border-black/[0.08] rounded-lg bg-[#F8FAFC] p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#1447A6]">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#144098]">
                 <Shield className="w-4 h-4 shrink-0" />
                 <span>{isEn ? 'Core Summary' : '核心要点'}</span>
               </div>
@@ -141,9 +141,9 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ lang = 'zh' }) => {
                       const el = document.getElementById(`privacy-${s.num}`);
                       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="w-full text-left flex items-baseline gap-2.5 text-neutral-600 hover:text-[#1447A6] cursor-pointer transition-colors"
+                    className="w-full text-left flex items-baseline gap-2.5 text-neutral-600 hover:text-[#144098] cursor-pointer transition-colors"
                   >
-                    <span className="font-display text-xs text-[#1447A6] tabular shrink-0">
+                    <span className="font-display text-xs text-[#144098] tabular shrink-0">
                       {s.num}
                     </span>
                     <span>{s.title}</span>
@@ -156,7 +156,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ lang = 'zh' }) => {
               <button
                 type="button"
                 onClick={() => navigate('compliance', isEn ? { lang: 'en' } : undefined)}
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1447A6] hover:text-[#071A33] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#144098] hover:text-[#071A33] cursor-pointer transition-colors"
               >
                 <span>{isEn ? 'View Compliance & Ethics' : '查看合规与监督通道'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -173,7 +173,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ lang = 'zh' }) => {
                 className="py-7 first:pt-0 scroll-mt-24 space-y-3"
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-display text-lg font-medium text-[#1447A6] tabular shrink-0">
+                  <span className="font-display text-lg font-medium text-[#144098] tabular shrink-0">
                     {section.num}
                   </span>
                   <h2 className="font-display text-xl lg:text-2xl font-medium text-[#071A33]">
@@ -191,7 +191,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ lang = 'zh' }) => {
             ))}
 
             <div className="pt-8">
-              <div className="rounded-lg border border-[#1447A6]/[0.16] border-l-[3px] border-l-[#1447A6] bg-[#F0F4FA] text-[#071A33] p-6 lg:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="rounded-lg border border-[#144098]/[0.16] border-l-[3px] border-l-[#144098] bg-[#F0F4FA] text-[#071A33] p-6 lg:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="space-y-1.5">
                   <div className="font-display text-lg font-medium text-[#071A33]">
                     {isEn ? 'Shanghai Headquarters Contact' : '隐私与信息保护联络窗口'}
@@ -204,7 +204,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ lang = 'zh' }) => {
                 </div>
                 <a
                   href={mailto.mailtoHref}
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   {isEn ? 'Email Privacy Desk' : '发送咨询邮件'}

@@ -86,7 +86,7 @@ export interface CareerOpening {
 export const LOGO_IMAGE = '/src/assets/images/brand/logo_lixin.png';
 export const LOGO_WHITE_IMAGE = '/src/assets/images/brand/logo_lixin_white.png';
 export const WECHAT_QR_IMAGE = '/src/assets/images/brand/wechat_qr_lixin.png';
-export const HERO_IMAGE = '/src/assets/images/hero_lixin_skyline_1797603580820.jpg';
+export const HERO_IMAGE = '/src/assets/images/hero_lujiazui_accurate_sunny_1798153640851.jpg';
 export const EDITORIAL_STUDY_IMAGE = '/src/assets/images/lixin_anchor_spirit_1797651765726.jpg';
 export const PAN_PORTRAIT_IMAGE = '/src/assets/images/pan_xulun_portrait.png';
 export const PAN_CALLIGRAPHY_IMAGE = '/src/assets/images/pan_xulun_calligraphy.png';

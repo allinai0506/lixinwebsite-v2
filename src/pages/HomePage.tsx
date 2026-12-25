@@ -21,8 +21,7 @@ function focusExperts() {
   section?.scrollIntoView({ block: 'start' });
 }
 
-const primaryAction = 'inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-4 text-sm font-medium cursor-pointer bg-white text-[#071A33] hover:bg-blue-50';
-const secondaryAction = 'inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-4 text-sm font-medium cursor-pointer border border-white/60 text-white hover:bg-white/10';
+const primaryAction = 'inline-flex items-center justify-center gap-2 min-h-11 rounded-[4px] px-6 text-sm font-medium cursor-pointer bg-[#144098] text-white hover:bg-[#0E3074] transition-colors whitespace-nowrap shrink-0';
 
 const PRACTICE_SHORT_BASIS: Record<string, string> = {
   'outbound-valuation': 'IVS国际准则 · ODI备案',
@@ -47,54 +46,88 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Banner */}
-      <section className="relative w-full min-h-[56svh] sm:min-h-[66dvh] lg:min-h-[74dvh] flex items-center bg-[#071A33] overflow-hidden">
-        {!heroImgFailed ? (
-          <img
-            src={HERO_IMAGE}
-            alt="上海浦东陆家嘴金融区与外滩建筑立面"
-            referrerPolicy="no-referrer"
-            onError={() => setHeroImgFailed(true)}
-            className="absolute inset-0 w-full h-full object-cover object-center"
+      {/* Hero Banner: Unified Full-Bleed Sunlit Panorama with Bright Daylight Veil */}
+      <section className="relative w-full mt-14 overflow-hidden bg-[#DCEAF8] border-b border-[#144098]/12">
+        <div className="relative w-full sm:min-h-[500px] lg:h-[600px] xl:h-[640px] 2xl:h-[700px] flex flex-col sm:flex-row items-stretch sm:items-center">
+          {/* Desktop / Tablet full-bleed sunlit Lujiazui skyline */}
+          {!heroImgFailed ? (
+            <img
+              src={HERO_IMAGE}
+              alt="晴空下的上海陆家嘴金融区与黄浦江全景"
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+              className="hidden sm:block absolute inset-0 w-full h-full object-cover object-[50%_26%] 2xl:object-[50%_18%]"
+            />
+          ) : (
+            <div className="hidden sm:flex absolute inset-0 items-center justify-center bg-[#DCEAF8] text-[#144098]/25">
+              <Landmark className="w-24 h-24" />
+            </div>
+          )}
+
+          {/* Bright daylight atmospheric fade — keeps text razor-sharp while leaving the towers 100% sunlit */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden sm:block bg-[linear-gradient(90deg,rgba(255,255,255,0.94)_0%,rgba(255,255,255,0.88)_26%,rgba(248,252,255,0.68)_39%,rgba(244,249,255,0.22)_51%,rgba(255,255,255,0)_62%)]"
           />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-white/40">
-            <Landmark className="w-20 h-20" />
-          </div>
-        )}
+          {/* Subtle top mist seam kissing the white navbar */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-16 hidden sm:block bg-gradient-to-b from-white/35 to-transparent"
+          />
 
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#071A33]/65 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#071A33]/92 via-[#071A33]/77 to-[#071A33]/56"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#071A33]/72 to-transparent"
-        />
-
-        <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 pt-20 pb-10 lg:pt-24 lg:pb-12">
-          <div className="hero-reveal max-w-3xl flex flex-col items-start gap-3">
-            <div className="flex flex-col gap-3">
-              <h1 className="font-display text-[clamp(1.75rem,8vw,2.25rem)] sm:text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.12] font-medium tracking-tight text-white [text-wrap:balance]">
-                评定当下价值之实，估算未来发展之势
-              </h1>
-              <p className="text-sm leading-relaxed text-white/90 max-w-[56ch]">
-                承袭1927年“立信”品牌，全国首批证券期货评估资质，国际评估准则理事会（IVSC）成员机构。
+          {/* Integrated editorial headline & CTA */}
+          <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 pt-8 pb-6 sm:py-14 lg:py-0 max-sm:bg-gradient-to-b max-sm:from-white max-sm:via-[#F5FAFF] max-sm:to-[#E3F0FC]">
+            <div className="hero-reveal max-w-[540px] flex flex-col items-start gap-4 sm:gap-5">
+              <p className="flex items-center gap-2.5 text-xs sm:text-[13px] font-medium tracking-wide text-[#144098]">
+                <span className="lixin-rule text-accent" aria-hidden="true" />
+                上海立信资产评估有限公司
               </p>
-            </div>
 
-            <div className="mt-3 flex flex-wrap gap-3">
-              <button type="button" onClick={() => navigate('about')} className={primaryAction}>
-                了解立信 <ArrowRight className="size-4" />
-              </button>
-              <button type="button" onClick={focusExperts} className={secondaryAction}>
-                咨询评估专家 <ArrowRight className="size-4" />
-              </button>
+              <h1 className="font-display text-[clamp(1.95rem,8vw,2.55rem)] sm:text-[clamp(2.5rem,3.9vw,3.35rem)] leading-[1.16] font-medium tracking-tight text-[#071A33] [text-wrap:balance]">
+                评定当下价值之实，<br className="hidden sm:inline" />
+                估算未来发展之势
+              </h1>
+
+              <p className="text-sm sm:text-[15px] leading-[1.7] text-[#1E314A] max-w-[34em]">
+                <span className="sm:whitespace-nowrap">承袭1927年“立信”品牌，全国首批证券期货评估资质，</span>
+                <br className="hidden sm:inline" />
+                <span className="sm:whitespace-nowrap">国际评估准则理事会（IVSC）成员机构。</span>
+              </p>
+
+              <div className="pt-1 flex flex-wrap gap-3">
+                <button type="button" onClick={() => navigate('about')} className={primaryAction}>
+                  了解立信 <ArrowRight className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={focusExperts}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 rounded-[4px] px-5 text-sm font-medium cursor-pointer bg-white/92 backdrop-blur-[2px] border border-[#144098]/25 text-[#071A33] hover:bg-white hover:border-[#144098] hover:text-[#144098] transition-colors whitespace-nowrap shrink-0"
+                >
+                  咨询评估专家 <ArrowRight className="size-4" />
+                </button>
+              </div>
             </div>
+          </div>
+
+          {/* Mobile seamless sunlit skyline beneath soft sky gradient */}
+          <div className="sm:hidden relative w-full aspect-[16/9] overflow-hidden bg-[#DCEAF8]">
+            {!heroImgFailed ? (
+              <img
+                src={HERO_IMAGE}
+                alt="晴空下的上海陆家嘴金融区与黄浦江全景"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="w-full h-full object-cover object-center"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-[#144098]/25">
+                <Landmark className="w-16 h-16" />
+              </div>
+            )}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#E3F0FC] to-transparent"
+            />
           </div>
         </div>
       </section>
@@ -121,7 +154,7 @@ export const HomePage: React.FC = () => {
                 <div className="font-display text-[clamp(22px,7vw,30px)] lg:text-[36px] font-medium tracking-tight leading-none text-[#071A33] tabular">
                   {stat.figure}
                 </div>
-                <div className="text-[13px] font-medium text-[#1447A6] pt-1">{stat.label}</div>
+                <div className="text-[13px] font-medium text-[#144098] pt-1">{stat.label}</div>
                 <p className="text-xs leading-snug text-neutral-600">{stat.detail}</p>
               </div>
             ))}
@@ -151,7 +184,7 @@ export const HomePage: React.FC = () => {
             <h2 id="international-projects" className="lixin-heading font-display text-2xl lg:text-[28px] font-medium text-[#071A33]">
               跨越国界的价值判断
             </h2>
-            <div className="flex gap-5 text-[13px] text-[#1447A6]">
+            <div className="flex gap-5 text-[13px] text-[#144098]">
               <button type="button" onClick={() => navigate('members')} className="cursor-pointer hover:underline">立信成员网络</button>
               <button type="button" onClick={() => navigate('mandates')} className="inline-flex items-center gap-1 cursor-pointer hover:underline">
                 查看公司业绩 <ArrowRight className="size-4" />
@@ -162,16 +195,16 @@ export const HomePage: React.FC = () => {
             {INTERNATIONAL_PROJECTS.map(project => (
               <details key={project.subject} className="group bg-white rounded-lg overflow-hidden">
                 <summary className="list-none cursor-pointer max-md:flex max-md:items-center [&::-webkit-details-marker]:hidden focus-visible:outline-offset-[-3px]">
-                  <div className="relative flex items-center h-28 max-md:w-[30%] max-md:h-24 max-md:shrink-0 max-md:[&>svg]:h-auto max-md:[&>svg]:w-[116%] max-md:[&>svg]:max-w-none overflow-hidden bg-gradient-to-r from-[#071A33] to-[#15477c]">
+                  <div className="relative flex items-center h-28 max-md:w-[30%] max-md:h-24 max-md:shrink-0 max-md:[&>svg]:h-auto max-md:[&>svg]:w-[116%] max-md:[&>svg]:max-w-none overflow-hidden bg-[linear-gradient(135deg,#144098_0%,#1F66C9_58%,#3B89E6_100%)]">
                     <ProjectIllustration subject={project.subject} />
-                    <span className="hidden md:block relative pl-5 pr-10 py-2 text-sm text-white bg-gradient-to-r from-[#071A33] via-[#092342] to-transparent">
+                    <span className="hidden md:block relative pl-5 pr-10 py-2 text-sm font-medium text-white bg-gradient-to-r from-[#0F3C8F]/85 via-[#144098]/55 to-transparent">
                       {project.category}
                     </span>
                   </div>
                   <div className="px-3 py-3 md:px-4 md:py-5">
                     <span className="md:hidden text-xs text-slate-600">{project.category}</span>
-                    <h3 className="font-display text-base md:text-lg lg:text-xl font-medium text-[#071A33] group-hover:text-[#1447A6]">{project.title}</h3>
-                    <div className="flex items-center gap-1 mt-1 md:mt-3 text-[13px] text-[#1447A6]">
+                    <h3 className="font-display text-base md:text-lg lg:text-xl font-medium text-[#071A33] group-hover:text-[#144098]">{project.title}</h3>
+                    <div className="flex items-center gap-1 mt-1 md:mt-3 text-[13px] text-[#144098]">
                       <span className="group-open:hidden">查看项目</span>
                       <span className="hidden group-open:inline">收起项目</span>
                       <ChevronDown className="size-4 group-open:rotate-180" />
@@ -192,7 +225,7 @@ export const HomePage: React.FC = () => {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="lixin-rule text-accent" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                <span className="text-xs font-medium tracking-wide text-[#144098]">
                   专业服务领域
                 </span>
               </div>
@@ -204,7 +237,7 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('practices')}
-              className="group inline-flex items-center gap-1 text-[13px] font-medium text-[#071A33] hover:text-[#1447A6] whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
+              className="group inline-flex items-center gap-1 text-[13px] font-medium text-[#071A33] hover:text-[#144098] whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
             >
               全部服务领域
               <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -214,7 +247,7 @@ export const HomePage: React.FC = () => {
           <div role="group" aria-label="按经济行为快速直达" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-slate-200 rounded-lg overflow-hidden border border-slate-200">
             {ECONOMIC_BEHAVIOR_ROUTES.map(item => (
               <button key={item.id} type="button" onClick={() => navigate(item.targetPage, item.query)}
-                className="flex items-center justify-between gap-1 bg-slate-50 hover:bg-blue-50 px-3 py-4 text-left text-[13px] font-medium text-[#1447A6] cursor-pointer focus-visible:outline-offset-[-2px]">
+                className="flex items-center justify-between gap-1 bg-slate-50 hover:bg-blue-50 px-3 py-4 text-left text-[13px] font-medium text-[#144098] cursor-pointer focus-visible:outline-offset-[-2px]">
                 {item.label} <ArrowRight className="size-3.5 shrink-0" />
               </button>
             ))}
@@ -242,9 +275,9 @@ export const HomePage: React.FC = () => {
                 key={practice.id}
                 type="button"
                 onClick={() => navigate('practices', { id: practice.id })}
-                className="group bg-white border border-black/[0.08] hover:border-[#1447A6]/50 rounded-lg overflow-hidden text-left flex flex-col cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out active:scale-[0.995]"
+                className="group bg-white border border-black/[0.08] hover:border-[#144098]/50 rounded-lg overflow-hidden text-left flex flex-col cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out active:scale-[0.995]"
               >
-                <div className="relative w-full h-24 md:h-auto md:aspect-[2/1] overflow-hidden bg-[#071A33]">
+                <div className="relative w-full h-24 md:h-auto md:aspect-[2/1] overflow-hidden bg-[#EEF3FA]">
                   <img
                     src={img}
                     alt={alt}
@@ -252,22 +285,22 @@ export const HomePage: React.FC = () => {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#071A33]/72 via-[#071A33]/12 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0B2C66]/45 via-transparent to-transparent"
                   />
                   <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 pb-3.5 sm:pb-4 flex flex-col items-start lg:flex-row lg:items-center lg:justify-between gap-1.5">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-[#071A33]/90 text-white border border-white/[0.18]">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-white/95 text-[#144098] shadow-xs">
                       {tag}
                     </span>
-                    <span className="text-xs font-medium text-white/90 leading-snug">{scopeNote}</span>
+                    <span className="text-xs font-medium text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] leading-snug">{scopeNote}</span>
                   </div>
                 </div>
 
-                <div className="p-4 lg:p-6 flex-1 flex flex-col justify-between gap-2 lg:gap-4 border-t-2 border-t-[#071A33] group-hover:border-t-[#1447A6] transition-colors">
+                <div className="p-4 lg:p-6 flex-1 flex flex-col justify-between gap-2 lg:gap-4 border-t-2 border-t-[#144098]/80 group-hover:border-t-[#144098] transition-colors">
                   <div className="space-y-2">
-                    <div className="hidden sm:block text-xs font-medium tracking-wide text-[#1447A6]">
+                    <div className="hidden sm:block text-xs font-medium tracking-wide text-[#144098]">
                       {practice.categoryLabel}
                     </div>
-                    <h3 className="font-display text-xl font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                    <h3 className="font-display text-xl font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#144098] transition-colors">
                       {practice.title}
                     </h3>
                     <p className="text-[13px] leading-relaxed text-neutral-600 hidden sm:line-clamp-2">
@@ -279,7 +312,7 @@ export const HomePage: React.FC = () => {
                     <span className="text-xs text-neutral-500 truncate">
                       {practice.regulatoryBasis}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#1447A6] whitespace-nowrap shrink-0 transition-colors">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#144098] whitespace-nowrap shrink-0 transition-colors">
                       查看详情
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </span>
@@ -297,7 +330,7 @@ export const HomePage: React.FC = () => {
                   key={practice.id}
                   type="button"
                   onClick={() => navigate('practices', { id: practice.id })}
-                  className={`group relative px-4 py-3 lg:p-5 text-left flex flex-col justify-between lg:gap-4 bg-white hover:bg-[#F8FAFC] cursor-pointer transition-colors duration-150 border-black/[0.08] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-transparent hover:before:bg-[#1447A6] before:transition-colors ${
+                  className={`group relative px-4 py-3 lg:p-5 text-left flex flex-col justify-between lg:gap-4 bg-white hover:bg-[#F8FAFC] cursor-pointer transition-colors duration-150 border-black/[0.08] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-transparent hover:before:bg-[#144098] before:transition-colors ${
                     idx > 0 ? 'border-t' : ''
                   } ${idx % 2 === 1 ? 'sm:border-l' : ''} ${
                     idx === 1 ? 'sm:border-t-0' : ''
@@ -307,7 +340,7 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="space-y-2.5">
                     <div className="hidden sm:flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[#1447A6]">
+                      <span className="text-xs font-medium text-[#144098]">
                         {practice.categoryLabel}
                       </span>
                       <span className="text-xs font-medium text-neutral-400 tabular">
@@ -316,7 +349,7 @@ export const HomePage: React.FC = () => {
                     </div>
 
                     <div className="space-y-1.5">
-                      <h3 className="font-display text-[17px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                      <h3 className="font-display text-[17px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#144098] transition-colors">
                         {practice.title}
                       </h3>
                       <p className="text-xs leading-relaxed text-neutral-600 hidden lg:line-clamp-2">
@@ -329,7 +362,7 @@ export const HomePage: React.FC = () => {
                     <span className="text-xs text-neutral-500 truncate">
                       {PRACTICE_SHORT_BASIS[practice.id] ?? practice.categoryLabel}
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#071A33] group-hover:text-[#1447A6] group-hover:translate-x-0.5 shrink-0 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#071A33] group-hover:text-[#144098] group-hover:translate-x-0.5 shrink-0 transition-all" />
                   </div>
                 </button>
               ))}
@@ -338,21 +371,21 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <section aria-labelledby="quality-title" className="bg-[#071A33] text-white py-8 sm:py-12 lg:py-16">
+      <section aria-labelledby="quality-title" className="bg-[#EEF4FC] border-y border-[#144098]/12 text-[#071A33] py-8 sm:py-12 lg:py-16">
         <div className="max-w-[1280px] mx-auto px-4 grid lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs tracking-widest text-blue-200">
-              <span aria-hidden="true" className="lixin-rule" />
+            <div className="flex items-center gap-2 text-xs font-medium tracking-widest text-[#144098]">
+              <span aria-hidden="true" className="lixin-rule text-accent" />
               质量控制
             </div>
-            <h2 id="quality-title" className="mt-4 font-display text-2xl lg:text-[30px] leading-snug text-balance">
+            <h2 id="quality-title" className="mt-4 font-display text-2xl lg:text-[30px] font-medium leading-snug text-[#071A33] text-balance">
               每一份评估报告，都经过三级审核
             </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-300">
+            <p className="mt-4 text-sm leading-7 text-slate-600">
               1998年，立信建立 ISO 9001 品质管理体系，通过香港品质保证局认证。
             </p>
             <button type="button" onClick={() => navigate('about', { tab: 'governance' })}
-              className="mt-4 inline-flex items-center gap-2 min-h-11 text-sm text-blue-200 hover:text-white cursor-pointer">
+              className="mt-4 inline-flex items-center gap-2 min-h-11 text-sm font-medium text-[#144098] hover:text-[#0E3074] hover:underline cursor-pointer">
               了解组织架构与质控体系 <ArrowRight className="size-4" />
             </button>
           </div>
@@ -361,17 +394,17 @@ export const HomePage: React.FC = () => {
               {['项目经理', '总评估师', '法定代表人'].map((role, index) => (
                 <li key={role} className="flex-1 space-y-2 sm:space-y-3">
                   <div className="flex items-center gap-4 sm:pr-4" aria-hidden="true">
-                    <span className="font-display text-3xl text-blue-300 leading-none">0{index + 1}</span>
-                    {index < 2 && <span className="flex-1 h-px bg-blue-300/40" />}
+                    <span className="font-display text-3xl text-[#144098] leading-none tabular-nums">0{index + 1}</span>
+                    {index < 2 && <span className="flex-1 h-px bg-[#144098]/25" />}
                   </div>
-                  <div className="text-sm text-blue-200">{['一级审核', '二级审核', '三级审核'][index]}</div>
-                  <div className="font-display text-base sm:text-xl">{role}</div>
+                  <div className="text-sm font-medium text-[#144098]">{['一级审核', '二级审核', '三级审核'][index]}</div>
+                  <div className="font-display text-base sm:text-xl font-medium text-[#071A33]">{role}</div>
                 </li>
               ))}
             </ol>
-            <div className="mt-6 border-t border-white/20 pt-5">
-              <h3 className="font-medium">评估报告与工作底稿评分</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-300">
+            <div className="mt-6 border-t border-[#144098]/15 pt-5">
+              <h3 className="font-medium text-[#071A33]">评估报告与工作底稿评分</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">
                 立信制定了《评估报告打分依据》和《工作底稿评分标准》，由质量管理办公室和总师室对每份报告进行评分。
               </p>
             </div>
@@ -394,7 +427,7 @@ export const HomePage: React.FC = () => {
           </figure>
           <div className="lg:col-span-7 text-[#071A33]">
             <h2 id="heritage-title" className="lixin-heading font-display text-2xl lg:text-[28px] font-medium">立信精神，薪火相传</h2>
-            <blockquote className="mt-3 font-display text-lg text-[#1447A6] text-balance">
+            <blockquote className="mt-3 font-display text-lg text-[#144098] text-balance">
               信以立志，信以守身，信以处事，信以待人。
             </blockquote>
             <ol className="mt-4 grid sm:grid-cols-3 gap-2 border-y border-slate-300 py-3 sm:py-5">
@@ -404,7 +437,7 @@ export const HomePage: React.FC = () => {
                 ['2026', '资产评估执业三十载'],
               ].map(([year, milestone]) => (
                 <li key={year} className="flex items-center sm:items-start sm:flex-col gap-3 sm:gap-1">
-                  <span className="font-display text-2xl tabular-nums text-[#1447A6]">{year}</span>
+                  <span className="font-display text-2xl tabular-nums text-[#144098]">{year}</span>
                   <span className="text-sm">{milestone}</span>
                 </li>
               ))}
@@ -430,7 +463,7 @@ export const HomePage: React.FC = () => {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="lixin-rule text-accent" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                <span className="text-xs font-medium tracking-wide text-[#144098]">
                   新闻中心与洞察
                 </span>
               </div>
@@ -442,7 +475,7 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('insights')}
-              className="group inline-flex items-center gap-1 text-[13px] font-medium text-[#071A33] hover:text-[#1447A6] whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
+              className="group inline-flex items-center gap-1 text-[13px] font-medium text-[#071A33] hover:text-[#144098] whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
             >
               进入新闻中心
               <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -454,9 +487,9 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('insights', { article: leadInsight.id })}
-              className="group lg:col-span-7 bg-white border border-black/[0.08] hover:border-[#1447A6]/50 rounded-lg overflow-hidden text-left flex flex-col cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out active:scale-[0.995]"
+              className="group lg:col-span-7 bg-white border border-black/[0.08] hover:border-[#144098]/50 rounded-lg overflow-hidden text-left flex flex-col cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out active:scale-[0.995]"
             >
-              <div className="relative w-full aspect-[2.5/1] md:aspect-[3/1] lg:aspect-[2/1] overflow-hidden bg-[#071A33]">
+              <div className="relative w-full aspect-[2.5/1] md:aspect-[3/1] lg:aspect-[2/1] overflow-hidden bg-[#EEF3FA]">
                 {leadInsight.image && (
                   <img
                     src={leadInsight.image}
@@ -466,14 +499,14 @@ export const HomePage: React.FC = () => {
                 )}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#071A33]/65 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B2C66]/20 via-transparent to-transparent"
                 />
-                <span className="absolute top-4 left-4 inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-[#071A33]/90 text-white border border-white/[0.16]">
+                <span className="absolute top-4 left-4 inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-white/95 text-[#144098] shadow-xs">
                   {leadInsight.category}
                 </span>
               </div>
 
-              <div className="p-4 lg:p-6 flex-1 flex flex-col justify-between gap-2 lg:gap-4 border-t-2 border-t-[#071A33] group-hover:border-t-[#1447A6] transition-colors">
+              <div className="p-4 lg:p-6 flex-1 flex flex-col justify-between gap-2 lg:gap-4 border-t-2 border-t-[#144098]/80 group-hover:border-t-[#144098] transition-colors">
                 <div className="space-y-2">
                   <div className="text-xs text-neutral-500 tabular">
                     <span>{leadInsight.date}</span>
@@ -482,7 +515,7 @@ export const HomePage: React.FC = () => {
                     {' · '}
                     <span>{leadInsight.author}</span>
                   </div>
-                  <h3 className="font-display text-xl lg:text-[22px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                  <h3 className="font-display text-xl lg:text-[22px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#144098] transition-colors">
                     {leadInsight.title}
                   </h3>
                   <p className="text-[13px] leading-relaxed text-neutral-600 hidden sm:line-clamp-2">
@@ -490,7 +523,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-black/[0.06] inline-flex items-center gap-1 text-xs font-medium text-[#1447A6]">
+                <div className="pt-3 border-t border-black/[0.06] inline-flex items-center gap-1 text-xs font-medium text-[#144098]">
                   阅读全文
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </div>
@@ -498,7 +531,7 @@ export const HomePage: React.FC = () => {
             </button>
 
             {/* Right Editorial Headline Ledger */}
-            <div className="lg:col-span-5 bg-white border border-black/[0.08] border-t-2 border-t-[#071A33] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col">
+            <div className="lg:col-span-5 bg-white border border-black/[0.08] border-t-2 border-t-[#144098] rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col">
               <div className="px-5 py-3.5 border-b border-black/[0.08] hidden lg:flex items-center justify-between gap-2 bg-[#F8FAFC]">
                 <span className="text-xs font-medium text-[#071A33]">精选动态与专业视角</span>
                 <span className="text-xs text-neutral-500 tabular">
@@ -516,17 +549,17 @@ export const HomePage: React.FC = () => {
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2 text-xs tabular">
-                        <span className="text-[#1447A6] font-medium">{article.category}</span>
+                        <span className="text-[#144098] font-medium">{article.category}</span>
                         <span className="text-neutral-500">{article.date}</span>
                       </div>
-                      <h3 className="font-display text-[16px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                      <h3 className="font-display text-[16px] font-medium tracking-tight leading-snug text-[#071A33] group-hover:text-[#144098] transition-colors">
                         {article.title}
                       </h3>
                       <p className="text-xs leading-relaxed text-neutral-600 hidden lg:line-clamp-2">
                         {article.excerpt}
                       </p>
                     </div>
-                    <div className="hidden lg:inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                    <div className="hidden lg:inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#144098] transition-colors">
                       阅读详情
                       <ArrowRight className="w-3 h-3 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </div>
@@ -537,7 +570,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('insights')}
-                className="px-5 py-3 border-t border-black/[0.08] bg-[#F8FAFC] hover:bg-[#EEF2F6] text-left hidden lg:flex items-center justify-between gap-2 text-xs font-medium text-[#071A33] hover:text-[#1447A6] cursor-pointer transition-colors"
+                className="px-5 py-3 border-t border-black/[0.08] bg-[#F8FAFC] hover:bg-[#EEF2F6] text-left hidden lg:flex items-center justify-between gap-2 text-xs font-medium text-[#071A33] hover:text-[#144098] cursor-pointer transition-colors"
               >
                 <span>浏览全部立信新闻与专业研究</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -552,11 +585,11 @@ export const HomePage: React.FC = () => {
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="lixin-rule text-accent" aria-hidden="true" />
-              <span className="text-xs font-medium tracking-wide text-[#1447A6]">联系立信</span>
+              <span className="text-xs font-medium tracking-wide text-[#144098]">联系立信</span>
             </div>
             <h2 id="contact-title" className="font-display text-2xl lg:text-[28px] font-medium text-[#071A33] text-balance">为您的重大决策，提供专业的价值判断</h2>
             <p className="mt-3 text-sm leading-6 text-neutral-600">从企业并购、跨境投资到国资改革与无形资产评估，欢迎与立信团队交流项目需求。</p>
-            <p className="mt-3 text-xs sm:text-sm leading-6 text-[#1447A6] break-keep max-[360px]:[word-spacing:-2px]">
+            <p className="mt-3 text-xs sm:text-sm leading-6 text-[#144098] break-keep max-[360px]:[word-spacing:-2px]">
               独立执业 · 利益冲突排查 · 商业秘密保护 · 三级审核
             </p>
           </div>
@@ -564,14 +597,14 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={focusExperts}
-              className="inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-5 text-sm font-medium cursor-pointer bg-[#071A33] text-white hover:bg-[#1447A6] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-5 text-sm font-medium cursor-pointer bg-[#144098] text-white hover:bg-[#0E3074] transition-colors"
             >
               咨询评估专家 <ArrowRight className="size-4" />
             </button>
             <button
               type="button"
               onClick={() => navigate('contact', { section: 'offices' })}
-              className="inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-5 text-sm font-medium cursor-pointer bg-white border border-black/[0.14] text-[#071A33] hover:border-[#1447A6] hover:text-[#1447A6] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-11 rounded-lg px-5 text-sm font-medium cursor-pointer bg-white border border-black/[0.14] text-[#071A33] hover:border-[#144098] hover:text-[#144098] transition-colors"
             >
               浏览全国分支机构 <ArrowRight className="size-4" />
             </button>

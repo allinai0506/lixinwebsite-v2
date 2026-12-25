@@ -85,11 +85,11 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                   active ? 'text-[#071A33]' : 'text-neutral-500'
                 }`}
               >
-                <span className="tabular text-[#1447A6] mr-1">{`0${idx + 1}`}</span>
+                <span className="tabular text-[#144098] mr-1">{`0${idx + 1}`}</span>
                 {area.categoryLabel}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#1447A6] transition-opacity ${
+                  className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#144098] transition-opacity ${
                     active ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
@@ -128,7 +128,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                     <div className="flex items-start gap-3 min-w-0">
                       <span
                         className={`text-xs font-medium tabular pt-0.5 shrink-0 ${
-                          active ? 'text-[#1447A6]' : 'text-neutral-400 group-hover:text-neutral-600'
+                          active ? 'text-[#144098]' : 'text-neutral-400 group-hover:text-neutral-600'
                         }`}
                       >
                         {`0${idx + 1}`}
@@ -136,7 +136,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                       <div className="space-y-0.5 min-w-0">
                         <div
                           className={`text-xs font-medium ${
-                            active ? 'text-[#1447A6]' : 'text-neutral-500'
+                            active ? 'text-[#144098]' : 'text-neutral-500'
                           }`}
                         >
                           {area.categoryLabel}
@@ -155,7 +155,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 mt-1 transition-all duration-150 ${
                         active
-                          ? 'text-[#1447A6] translate-x-0'
+                          ? 'text-[#144098] translate-x-0'
                           : 'text-neutral-300 group-hover:text-[#071A33] group-hover:translate-x-0.5'
                       }`}
                     />
@@ -221,7 +221,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
             {/* Deliverables Hairline Ledger */}
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="w-4 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                <span className="w-4 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
                 <h3 className="text-sm font-medium text-[#071A33]">核心服务内容与交付范围</h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-black/[0.08] rounded-lg overflow-hidden">
@@ -230,7 +230,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                     key={item}
                     className="border-r border-b border-black/[0.08] bg-[#F8FAFC] p-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-neutral-800"
                   >
-                    <Check className="w-4 h-4 text-[#1447A6] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#144098] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -241,7 +241,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
             {current.id === 'enterprise-valuation' && (
               <div id="financial-reporting" className="space-y-3 scroll-mt-24">
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                  <span className="w-4 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
                   <h3 className="text-sm font-medium text-[#071A33]">以财报为目的评估典型案例</h3>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-black/[0.08] rounded-lg overflow-hidden bg-white">
@@ -251,7 +251,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                       className="border-r border-b border-black/[0.08] p-5 space-y-2 hover:bg-[#F8FAFC] transition-colors"
                     >
                       <div className="flex items-baseline justify-between gap-2 text-xs">
-                        <span className="font-medium text-[#1447A6]">{c.category}</span>
+                        <span className="font-medium text-[#144098]">{c.category}</span>
                         <span className="font-medium text-[#071A33] tabular">{c.metric}</span>
                       </div>
                       <h4 className="font-display text-[16px] font-medium leading-snug text-[#071A33]">
@@ -267,7 +267,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
             {current.id === 'outbound-valuation' && (
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                  <span className="w-4 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
                   <h3 className="text-sm font-medium text-[#071A33]">
                     境外并购经典案例（6大洲39国服务网络）
                   </h3>
@@ -275,7 +275,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                 <div className="border-t border-black/[0.1] divide-y divide-black/[0.08]">
                   {OVERSEAS_COVERAGE.classicCases.map((c) => (
                     <div key={c.title} className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6">
-                      <span className="font-display text-lg font-medium text-[#1447A6] tabular w-16 shrink-0">
+                      <span className="font-display text-lg font-medium text-[#144098] tabular w-16 shrink-0">
                         {c.year}
                       </span>
                       <div className="space-y-1">
@@ -294,12 +294,12 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
+                    <span className="w-4 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
                     <h3 className="text-sm font-medium text-[#071A33]">
                       数据资产化六步一站式服务体系
                     </h3>
                   </div>
-                  <span className="text-xs text-[#1447A6]">
+                  <span className="text-xs text-[#144098]">
                     浦江知识产权国际论坛首席支持单位 · 上海数交所会员
                   </span>
                 </div>
@@ -307,7 +307,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                   {DATA_ASSET_STEPS.map((s) => (
                     <div key={s.step} className="border-r border-b border-black/[0.08] p-4 space-y-1.5">
                       <div className="flex items-baseline gap-2">
-                        <span className="font-display text-lg font-medium text-[#1447A6] tabular">
+                        <span className="font-display text-lg font-medium text-[#144098] tabular">
                           {s.step}
                         </span>
                         <span className="text-[14px] font-medium text-[#071A33]">{s.title}</span>
@@ -348,14 +348,14 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                       specialty: PRACTICE_TO_SPECIALTY[current.id] ?? 'all',
                     })
                   }
-                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.12] hover:border-[#1447A6] hover:text-[#1447A6] whitespace-nowrap cursor-pointer transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.12] hover:border-[#144098] hover:text-[#144098] whitespace-nowrap cursor-pointer transition-colors duration-150"
                 >
                   查看该领域专家团队
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('contact', { topic: current.title })}
-                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap cursor-pointer transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap cursor-pointer transition-colors duration-150"
                 >
                   发起该领域业务委托
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
       <section className="w-full bg-[#F5F6F8] py-12 lg:py-14">
         <div className="max-w-[1280px] mx-auto px-4 space-y-5">
           <div className="space-y-1">
-            <span className="text-xs font-medium text-[#1447A6]">跨领域协同</span>
+            <span className="text-xs font-medium text-[#144098]">跨领域协同</span>
             <h2 className="font-display text-xl lg:text-2xl font-medium text-[#071A33]">
               探索其他专业服务领域
             </h2>
@@ -388,12 +388,12 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                 className="group border-r border-b border-black/[0.08] p-5 text-left flex flex-col justify-between gap-4 hover:bg-[#F8FAFC] cursor-pointer transition-colors"
               >
                 <div className="space-y-1.5">
-                  <div className="text-xs font-medium text-[#1447A6]">{area.categoryLabel}</div>
-                  <div className="font-display text-[15px] font-medium leading-snug text-[#071A33] group-hover:text-[#1447A6] transition-colors">
+                  <div className="text-xs font-medium text-[#144098]">{area.categoryLabel}</div>
+                  <div className="font-display text-[15px] font-medium leading-snug text-[#071A33] group-hover:text-[#144098] transition-colors">
                     {area.title}
                   </div>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1447A6] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#144098] group-hover:translate-x-0.5 transition-all" />
               </button>
             ))}
           </div>

@@ -107,7 +107,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       {/* Subtle architectural paper grid & cool marine mist */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(140deg,rgba(20,71,166,0.03)_0%,rgba(255,255,255,0.6)_46%,rgba(7,26,51,0.04)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(140deg,rgba(20,64,152,0.03)_0%,rgba(255,255,255,0.6)_46%,rgba(7,26,51,0.04)_100%)]"
       />
       <div
         aria-hidden="true"
@@ -130,7 +130,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate(isEn ? 'en' : 'home')}
-                  className="hover:text-[#1447A6] cursor-pointer transition-colors duration-150"
+                  className="hover:text-[#144098] cursor-pointer transition-colors duration-150"
                 >
                   {isEn ? 'English Overview' : '首页'}
                 </button>
@@ -225,7 +225,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                   <span
                     aria-hidden="true"
                     className={`absolute inset-x-0 bottom-0 h-[2px] transition-opacity duration-150 ${
-                      active ? 'bg-[#1447A6] opacity-100' : 'bg-[#1447A6] opacity-0'
+                      active ? 'bg-[#144098] opacity-100' : 'bg-[#144098] opacity-0'
                     }`}
                   />
                 </button>

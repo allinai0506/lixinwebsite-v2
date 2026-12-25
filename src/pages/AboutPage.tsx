@@ -147,8 +147,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="lg:col-span-6 space-y-5">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                      <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                      <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                      <span className="text-xs font-medium tracking-wide text-[#144098]">
                         立信简介与品牌传承
                       </span>
                     </div>
@@ -204,7 +204,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     <div className="font-display text-3xl lg:text-[34px] font-medium text-[#071A33] tabular leading-none">
                       {item.figure}
                     </div>
-                    <div className="text-[13px] font-medium text-[#1447A6] pt-1">{item.label}</div>
+                    <div className="text-[13px] font-medium text-[#144098] pt-1">{item.label}</div>
                     <p className="text-xs leading-snug text-neutral-600">{item.detail}</p>
                   </div>
                 ))}
@@ -214,8 +214,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="mt-2 pt-8 border-t border-black/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-3 space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium text-[#1447A6]">三十周年 · 使命愿景</span>
+                    <span className="w-4 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium text-[#144098]">三十周年 · 使命愿景</span>
                   </div>
                   <h3 className="font-display text-lg font-medium text-[#071A33]">
                     立信理念与领导致辞
@@ -223,7 +223,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setTab('team')}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1447A6] hover:text-[#071A33] cursor-pointer pt-1 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#144098] hover:text-[#071A33] cursor-pointer pt-1 transition-colors"
                   >
                     查看董事长及领导团队
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -247,8 +247,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.08]">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       品牌渊源与执业哲学
                     </span>
                   </div>
@@ -301,10 +301,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <div className="flex-1 p-6 lg:p-8 bg-[#F8FAFC] space-y-2">
                     <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-black/[0.06]">
                       <div className="flex items-baseline gap-2.5">
-                        <span className="font-display text-2xl font-medium text-[#1447A6]">估</span>
+                        <span className="font-display text-2xl font-medium text-[#144098]">估</span>
                         <span className="text-sm font-medium text-[#071A33]">未来定价</span>
                       </div>
-                      <span className="text-xs text-[#1447A6]">面向增量价值</span>
+                      <span className="text-xs text-[#144098]">面向增量价值</span>
                     </div>
                     <p className="text-[14px] leading-relaxed text-neutral-600">
                       面向未来现金流、技术转化周期、国别风险与行业不确定性执行科学建模与多情景压力测试，为资本运作与战略决策提供前瞻价值锚点。
@@ -316,13 +316,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </section>
 
           {/* Band 3: Airy Lixin-Blue Interactive Methodology Matrix */}
-          <section className="w-full bg-[#EEF3FA] border-y border-[#1447A6]/[0.12] py-14 lg:py-16">
+          <section className="w-full bg-[#EEF3FA] border-y border-[#144098]/[0.12] py-14 lg:py-16">
             <div className="max-w-[1280px] mx-auto px-4 space-y-8">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-[#1447A6]/[0.14]">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-[#144098]/[0.14]">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       方法论对照矩阵
                     </span>
                   </div>
@@ -353,7 +353,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         {s.label}
                         <span
                           aria-hidden="true"
-                          className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#1447A6] transition-opacity ${
+                          className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#144098] transition-opacity ${
                             active ? 'opacity-100' : 'opacity-0'
                           }`}
                         />
@@ -366,7 +366,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-2 border border-black/[0.08] rounded-lg overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-black/[0.08] bg-white">
                 <div className="p-6 lg:p-8 space-y-5">
                   <div className="space-y-2">
-                    <div className="text-xs font-medium text-[#1447A6]">评 · 基准日存量鉴证</div>
+                    <div className="text-xs font-medium text-[#144098]">评 · 基准日存量鉴证</div>
                     <h3 className="font-display text-xl font-medium text-[#071A33]">
                       {currentScenario.pingTitle}
                     </h3>
@@ -377,7 +377,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <div className="divide-y divide-black/[0.08] border-t border-black/[0.08]">
                     {currentScenario.pingCheckpoints.map((pt) => (
                       <div key={pt} className="py-3 flex items-start gap-2.5 text-[13px] text-neutral-700">
-                        <Check className="w-4 h-4 text-[#1447A6] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#144098] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </div>
                     ))}
@@ -386,7 +386,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
                 <div className="p-6 lg:p-8 space-y-5 bg-[#F8FAFC]">
                   <div className="space-y-2">
-                    <div className="text-xs font-medium text-[#1447A6]">估 · 未来价值预测</div>
+                    <div className="text-xs font-medium text-[#144098]">估 · 未来价值预测</div>
                     <h3 className="font-display text-xl font-medium text-[#071A33]">
                       {currentScenario.guTitle}
                     </h3>
@@ -397,7 +397,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <div className="divide-y divide-black/[0.08] border-t border-black/[0.08]">
                     {currentScenario.guModels.map((m) => (
                       <div key={m} className="py-3 flex items-start gap-2.5 text-[13px] text-neutral-700">
-                        <Check className="w-4 h-4 text-[#1447A6] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#144098] shrink-0 mt-0.5" />
                         <span>{m}</span>
                       </div>
                     ))}
@@ -419,7 +419,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate('contact', { topic: currentScenario.label })}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto transition-all duration-150"
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto transition-all duration-150"
                 >
                   咨询此场景方案
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -437,8 +437,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="max-w-[1280px] mx-auto px-4 space-y-8">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                  <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                  <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-medium tracking-wide text-[#144098]">
                     执业资质与品牌公信力
                   </span>
                 </div>
@@ -456,7 +456,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     <div className="divide-y divide-black/[0.06]">
                       {group.items.map((item, idx) => (
                         <div key={item} className="py-3.5 flex items-baseline gap-4">
-                          <span className="text-xs font-medium text-[#1447A6] tabular shrink-0 w-5">
+                          <span className="text-xs font-medium text-[#144098] tabular shrink-0 w-5">
                             {`0${idx + 1}`}
                           </span>
                           <span className="text-[14px] leading-relaxed text-neutral-800">{item}</span>
@@ -487,7 +487,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   },
                 ].map((item) => (
                   <div key={item.title} className="p-6 space-y-2">
-                    <div className="text-xs font-medium text-[#1447A6]">{item.tag}</div>
+                    <div className="text-xs font-medium text-[#144098]">{item.tag}</div>
                     <h3 className="font-display text-lg font-medium text-[#071A33]">{item.title}</h3>
                     <p className="text-[13px] leading-relaxed text-neutral-600">{item.detail}</p>
                   </div>
@@ -501,8 +501,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="lg:col-span-5 space-y-5">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       2012至2025
                     </span>
                   </div>
@@ -513,7 +513,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="border-t border-black/[0.12] divide-y divide-black/[0.08]">
                   {HONOR_TIMELINE.map((h) => (
                     <div key={h.year} className="py-3.5 flex items-baseline gap-5">
-                      <span className="font-display text-base font-medium text-[#1447A6] tabular w-12 shrink-0">
+                      <span className="font-display text-base font-medium text-[#144098] tabular w-12 shrink-0">
                         {h.year}
                       </span>
                       <span className="text-[14px] leading-relaxed text-neutral-800">{h.event}</span>
@@ -525,8 +525,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="lg:col-span-7 space-y-5">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       2004至2025
                     </span>
                   </div>
@@ -561,8 +561,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="lg:col-span-6 space-y-5">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       现代治理体系
                     </span>
                   </div>
@@ -588,7 +588,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       key={row.tier}
                       className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5"
                     >
-                      <span className="text-xs font-medium text-[#1447A6] sm:w-14 shrink-0">
+                      <span className="text-xs font-medium text-[#144098] sm:w-14 shrink-0">
                         {row.tier}
                       </span>
                       <span className="text-[14px] leading-relaxed text-neutral-800">{row.desc}</span>
@@ -600,8 +600,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="lg:col-span-6 space-y-5">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       部门设置
                     </span>
                   </div>
@@ -629,12 +629,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </div>
           </section>
 
-          <section className="w-full bg-[#EEF3FA] border-y border-[#1447A6]/[0.12] py-14 lg:py-16">
+          <section className="w-full bg-[#EEF3FA] border-y border-[#144098]/[0.12] py-14 lg:py-16">
             <div className="max-w-[1280px] mx-auto px-4 space-y-8">
-              <div className="space-y-1.5 pb-4 border-b border-[#1447A6]/[0.14]">
+              <div className="space-y-1.5 pb-4 border-b border-[#144098]/[0.14]">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                  <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                  <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-medium tracking-wide text-[#144098]">
                     质量控制体系
                   </span>
                 </div>
@@ -646,7 +646,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-3 border border-black/[0.08] rounded-lg overflow-hidden divide-y md:divide-y-0 md:divide-x divide-black/[0.08] bg-white">
                 {QUALITY_CONTROL_PILLARS.map((pillar) => (
                   <div key={pillar.index} className="p-6 lg:p-8 space-y-3">
-                    <div className="font-display text-3xl font-medium text-[#1447A6] tabular leading-none">
+                    <div className="font-display text-3xl font-medium text-[#144098] tabular leading-none">
                       {pillar.index}
                     </div>
                     <h3 className="font-display text-lg font-medium text-[#071A33]">
@@ -673,8 +673,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="flex items-end justify-between gap-3 pb-3 border-b border-black/[0.08]">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                      <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                      <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                      <span className="text-xs font-medium tracking-wide text-[#144098]">
                         人才结构
                       </span>
                     </div>
@@ -682,7 +682,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       专业资质与职称构成
                     </h2>
                   </div>
-                  <span className="text-xs font-medium text-[#1447A6] tabular">
+                  <span className="text-xs font-medium text-[#144098] tabular">
                     合计 {TALENT_STRUCTURE.totalCredentials} 人次
                   </span>
                 </div>
@@ -694,7 +694,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         <span className="text-[#071A33] font-medium tabular">{item.pct}%</span>
                       </div>
                       <div className="h-2 w-full bg-[#EEF2F6] overflow-hidden">
-                        <div className="h-full bg-[#1447A6]" style={{ width: `${item.pct}%` }} />
+                        <div className="h-full bg-[#144098]" style={{ width: `${item.pct}%` }} />
                       </div>
                     </div>
                   ))}
@@ -704,8 +704,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div className="lg:col-span-5 space-y-5">
                 <div className="pb-3 border-b border-black/[0.08] space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       学术背景
                     </span>
                   </div>
@@ -740,8 +740,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                      <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                      <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                      <span className="text-xs font-medium tracking-wide text-[#144098]">
                         核心领导与专家检索
                       </span>
                     </div>
@@ -760,7 +760,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                           topic: specialty === 'all' ? '综合评估咨询' : activeSpecialtyLabel,
                         })
                       }
-                      className="inline-flex items-center gap-1 font-medium text-[#1447A6] hover:text-[#071A33] cursor-pointer whitespace-nowrap transition-colors"
+                      className="inline-flex items-center gap-1 font-medium text-[#144098] hover:text-[#071A33] cursor-pointer whitespace-nowrap transition-colors"
                     >
                       联系该专业线团队
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -790,7 +790,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         {option.label}
                         <span
                           aria-hidden="true"
-                          className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#1447A6] transition-opacity ${
+                          className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#144098] transition-opacity ${
                             active ? 'opacity-100' : 'opacity-0'
                           }`}
                         />
@@ -819,8 +819,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-6">
                       <div className="space-y-2 pb-5 border-b border-black/[0.08]">
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                          <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                          <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                          <span className="text-xs font-medium tracking-wide text-[#144098]">
                             领导团队 · 董事长
                           </span>
                         </div>
@@ -867,8 +867,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     <div className="flex-1 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-5">
                       <div className="space-y-2 pb-4 border-b border-black/[0.08]">
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                          <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                          <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                          <span className="text-xs font-medium tracking-wide text-[#144098]">
                             荣誉领导 · 名誉董事长
                           </span>
                         </div>
@@ -942,7 +942,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                                 <h4 className="font-display text-xl lg:text-[22px] font-medium text-[#071A33]">
                                   {member.name}
                                 </h4>
-                                <span className="text-xs font-medium text-[#1447A6]">
+                                <span className="text-xs font-medium text-[#144098]">
                                   {member.title}
                                 </span>
                               </div>
@@ -994,7 +994,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                             <h4 className="font-display text-lg font-medium text-[#071A33]">
                               {leader.name}
                             </h4>
-                            <span className="text-xs font-medium text-[#1447A6]">{leader.role}</span>
+                            <span className="text-xs font-medium text-[#144098]">{leader.role}</span>
                           </div>
                           <p className="text-[13px] leading-relaxed text-neutral-600">{leader.bio}</p>
                         </div>
@@ -1047,7 +1047,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                           <span className="font-display text-lg font-medium text-[#071A33]">
                             {member.name}
                           </span>
-                          <span className="text-xs font-medium text-[#1447A6]">{member.role}</span>
+                          <span className="text-xs font-medium text-[#144098]">{member.role}</span>
                         </div>
                         <p className="text-xs text-neutral-500">{member.credentials}</p>
                         <p className="text-[13px] leading-relaxed text-neutral-700 pt-1">

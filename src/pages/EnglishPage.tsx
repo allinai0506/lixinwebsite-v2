@@ -35,24 +35,36 @@ export function EnglishPage() {
 
   return (
     <div lang="en" className="bg-white text-marine [overflow-wrap:anywhere]">
-      <section className="relative flex min-h-[56svh] items-center bg-marine text-white lg:min-h-[68dvh]">
-        <img src={HERO_IMAGE} alt="The Bund overlooking the Lujiazui skyline in Shanghai" className="absolute inset-0 size-full object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-marine/95 via-marine/75 to-marine/50" />
-        <div className={container + ' hero-reveal relative w-full pb-10 pt-24 lg:py-28'}>
-          <p className="flex items-center gap-3 text-xs font-medium tracking-wide text-sky-200 sm:text-sm">
-            <span className="lixin-rule" aria-hidden="true" />Shanghai Lixin Appraisal Co., Ltd.
-          </p>
-          <h1 className="mt-5 text-[clamp(1.5rem,7.6vw,3.75rem)] font-medium leading-[1.1] tracking-tight">
-            Independent Valuation.<br />Trusted Judgment.
-          </h1>
-          <p className="mt-5 max-w-[54ch] text-[15px] leading-6 text-slate-100 sm:text-base">
-            Based in Shanghai since 1996, we value businesses, technology and natural resources for transactions and financial reporting in China and overseas.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-white px-4 text-sm font-medium text-marine hover:bg-blue-50" onClick={() => goTo('en-practices')}>
-              Our services <ArrowRight size={16} />
-            </button>
-            <button type="button" className="min-h-11 cursor-pointer rounded-md border border-white/70 px-4 text-sm hover:bg-white/10" onClick={() => goTo('en-team')}>Meet the team</button>
+      <section className="relative bg-gradient-to-br from-white via-[#F6FAFF] to-[#EAF2FC] text-marine border-b border-[#144098]/[0.08] overflow-hidden">
+        <div className={container + ' hero-reveal pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-12'}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-5">
+              <p className="flex items-center gap-2.5 text-xs font-medium tracking-wide text-accent sm:text-sm">
+                <span className="lixin-rule" aria-hidden="true" />Shanghai Lixin Appraisal Co., Ltd.
+              </p>
+              <h1 className="mt-4 text-[clamp(1.75rem,7.2vw,3.15rem)] font-medium leading-[1.12] tracking-tight text-marine">
+                Independent Valuation.<br />Trusted Judgment.
+              </h1>
+              <p className="mt-4 max-w-[44ch] text-[15px] leading-6 text-slate-600 sm:text-base">
+                Based in Shanghai since 1996, we value businesses, technology and natural resources for transactions and financial reporting in China and overseas.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-[#144098] px-5 text-sm font-medium text-white hover:bg-[#0E3074] transition-colors" onClick={() => goTo('en-practices')}>
+                  Our services <ArrowRight size={16} />
+                </button>
+                <button type="button" className="min-h-11 cursor-pointer rounded-lg bg-white border border-[#144098]/25 px-5 text-sm font-medium text-marine hover:border-[#144098] hover:text-[#144098] transition-colors" onClick={() => goTo('en-team')}>Meet the team</button>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#DCE8F8] border border-[#144098]/12 shadow-[0_18px_40px_-20px_rgba(20,64,152,0.24)]">
+                <img
+                  src={HERO_IMAGE}
+                  alt="Clear sunlit panorama of Shanghai Lujiazui skyline across the Huangpu River"
+                  referrerPolicy="no-referrer"
+                  className="size-full object-cover object-center"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -90,7 +102,7 @@ export function EnglishPage() {
             {INTERNATIONAL_PROJECTS.map(({ subject, en }) => (
               <details key={subject} className="group overflow-hidden rounded-lg bg-white">
                 <summary className="flex cursor-pointer list-none items-stretch focus-visible:outline-offset-[-3px] md:block [&::-webkit-details-marker]:hidden">
-                  <div className="relative flex w-1/4 shrink-0 items-center overflow-hidden bg-gradient-to-r from-marine to-[#15477c] max-md:[&>svg]:h-auto max-md:[&>svg]:w-[120%] max-md:[&>svg]:max-w-none md:h-28 md:w-full">
+                  <div className="relative flex w-1/4 shrink-0 items-center overflow-hidden bg-[linear-gradient(135deg,#144098_0%,#1F66C9_58%,#3B89E6_100%)] max-md:[&>svg]:h-auto max-md:[&>svg]:w-[120%] max-md:[&>svg]:max-w-none md:h-28 md:w-full">
                     <ProjectIllustration subject={subject} />
                   </div>
                   <div className="p-4 lg:p-5">
@@ -128,23 +140,23 @@ export function EnglishPage() {
         </div>
       </section>
 
-      <section id="en-quality" className={band + ' bg-marine text-white'}>
+      <section id="en-quality" className={band + ' bg-[#EEF4FC] border-y border-[#144098]/12 text-marine'}>
         <div className={container + ' grid gap-7 lg:grid-cols-[2fr_3fr] lg:gap-14'}>
           <div>
-            <p className="flex items-center gap-3 text-xs uppercase tracking-widest text-blue-200"><span className="lixin-rule" aria-hidden="true" />Quality assurance</p>
-            <h2 className="mt-4 text-2xl lg:text-3xl">Three reviews for every valuation report</h2>
-            <p className="mt-4 text-sm leading-6 text-slate-200">In 1998, Lixin established an ISO 9001 quality management system and obtained certification from the Hong Kong Quality Assurance Agency.</p>
+            <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-widest text-accent"><span className="lixin-rule" aria-hidden="true" />Quality assurance</p>
+            <h2 className="mt-4 text-2xl font-medium lg:text-3xl text-marine">Three reviews for every valuation report</h2>
+            <p className="mt-4 text-sm leading-6 text-slate-600">In 1998, Lixin established an ISO 9001 quality management system and obtained certification from the Hong Kong Quality Assurance Agency.</p>
           </div>
           <div>
             <ol className="grid gap-4 sm:grid-cols-3">
               {review.map(([role, step], index) => (
                 <li key={role} className="flex items-center gap-4 sm:block">
-                  <span aria-hidden="true" className="font-display text-3xl text-blue-300">0{index + 1}</span>
-                  <div><p className="text-xs text-blue-200 sm:mt-2">{step}</p><p className="mt-1 font-display text-lg">{role}</p></div>
+                  <span aria-hidden="true" className="font-display text-3xl text-accent tabular-nums">0{index + 1}</span>
+                  <div><p className="text-xs font-medium text-accent sm:mt-2">{step}</p><p className="mt-1 font-display text-lg font-medium text-marine">{role}</p></div>
                 </li>
               ))}
             </ol>
-            <p className="mt-5 border-t border-white/25 pt-4 text-sm leading-6 text-slate-200">The quality management and chief appraiser’s offices score each report. Lixin sets separate assessment criteria for valuation reports and working papers.</p>
+            <p className="mt-5 border-t border-[#144098]/15 pt-4 text-sm leading-6 text-slate-600">The quality management and chief appraiser’s offices score each report. Lixin sets separate assessment criteria for valuation reports and working papers.</p>
           </div>
         </div>
       </section>

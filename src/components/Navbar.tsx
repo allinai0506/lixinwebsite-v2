@@ -280,8 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
 
   const isEnglish = isEnglishProp ?? activePage === 'en';
   const isLegalPage = activePage === 'privacy' || activePage === 'compliance';
-  const isOverlayHero =
-    (activePage === 'home' || activePage === 'en') && !scrolled && !mobileOpen && !openDropdown;
+  const isOverlayHero = false;
   const activeMenuConfig = !isEnglish && openDropdown
     ? NAV_ITEMS.find((item) => item.key === openDropdown && item.children?.length)
     : undefined;
@@ -402,7 +401,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                         <span
                           aria-hidden="true"
                           className={`absolute inset-x-0 bottom-0 h-[2px] transition-opacity duration-150 ${
-                            isOverlayHero ? 'bg-sky-300' : 'bg-[#1447A6]'
+                            isOverlayHero ? 'bg-sky-300' : 'bg-[#144098]'
                           } ${active || isOpen ? 'opacity-100' : 'opacity-0'}`}
                         />
                       </button>
@@ -433,10 +432,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
               onClick={() => (isEnglish ? handleEnAnchor('en-contact') : go('contact'))}
               className={`hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-md text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
                 activePage === 'contact'
-                  ? 'bg-[#1447A6] text-white'
-                  : isOverlayHero
-                  ? 'bg-white text-[#071A33] hover:bg-neutral-100'
-                  : 'bg-[#071A33] text-white hover:bg-[#1447A6]'
+                  ? 'bg-[#0E3074] text-white'
+                  : 'bg-[#144098] text-white hover:bg-[#0E3074]'
               }`}
             >
               {isEnglish ? 'Contact Us' : '联系我们'}
@@ -481,8 +478,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
             {/* Left Channel Overview */}
             <div className="col-span-4 pr-6 border-r border-black/[0.08] space-y-3">
               <div className="flex items-center gap-2">
-                <span className="w-4 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                <span className="text-xs font-medium text-[#1447A6]">栏目直达</span>
+                <span className="w-4 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                <span className="text-xs font-medium text-[#144098]">栏目直达</span>
               </div>
               <div className="font-display text-2xl font-medium text-[#071A33]">
                 {activeMenuConfig.overviewTitle ?? activeMenuConfig.label}
@@ -495,7 +492,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
               <button
                 type="button"
                 onClick={() => go(activeMenuConfig.key)}
-                className="inline-flex items-center gap-1 pt-1 text-[13px] font-medium text-[#071A33] hover:text-[#1447A6] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 pt-1 text-[13px] font-medium text-[#071A33] hover:text-[#144098] cursor-pointer transition-colors"
               >
                 进入{activeMenuConfig.label}总览
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -512,14 +509,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                   className="group py-3 px-3 -mx-3 rounded-md hover:bg-[#F8FAFC] border-b border-black/[0.06] text-left flex items-start justify-between gap-3 cursor-pointer transition-colors duration-150"
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <div className="text-[14px] font-medium text-[#071A33] group-hover:text-[#1447A6] transition-colors leading-snug">
+                    <div className="text-[14px] font-medium text-[#071A33] group-hover:text-[#144098] transition-colors leading-snug">
                       {sub.label}
                     </div>
                     <div className="text-xs text-neutral-500 leading-snug truncate">
                       {sub.desc}
                     </div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-[#1447A6] group-hover:translate-x-0.5 shrink-0 mt-1 transition-all" />
+                  <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-[#144098] group-hover:translate-x-0.5 shrink-0 mt-1 transition-all" />
                 </button>
               ))}
             </div>
@@ -543,7 +540,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                     key={item.id}
                     type="button"
                     onClick={() => handleEnAnchor(item.id)}
-                    className="w-full min-h-[46px] py-2.5 text-left text-[15px] font-medium text-[#071A33] hover:text-[#1447A6] flex items-center justify-between cursor-pointer"
+                    className="w-full min-h-[46px] py-2.5 text-left text-[15px] font-medium text-[#071A33] hover:text-[#144098] flex items-center justify-between cursor-pointer"
                   >
                     <span>{item.label}</span>
                     <ArrowRight className="w-4 h-4 text-neutral-400" />
@@ -553,7 +550,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                   <button
                     type="button"
                     onClick={() => handleEnAnchor('en-contact')}
-                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] cursor-pointer transition-colors"
+                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
                   >
                     Contact Us
                   </button>
@@ -580,7 +577,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                           type="button"
                           onClick={() => go(item.key)}
                           className={`flex-1 min-h-[44px] py-2.5 text-left text-[15px] font-medium cursor-pointer flex items-center ${
-                            active ? 'text-[#1447A6]' : 'text-[#071A33]'
+                            active ? 'text-[#144098]' : 'text-[#071A33]'
                           }`}
                         >
                           {item.label}
@@ -611,7 +608,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                               key={sub.label}
                               type="button"
                               onClick={() => go(sub.page, sub.query)}
-                              className="w-full min-h-[42px] py-2 text-left text-[14px] text-neutral-700 hover:text-[#1447A6] flex items-center justify-between gap-2 cursor-pointer"
+                              className="w-full min-h-[42px] py-2 text-left text-[14px] text-neutral-700 hover:text-[#144098] flex items-center justify-between gap-2 cursor-pointer"
                             >
                               <span className="truncate">{sub.label}</span>
                               <ArrowRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
@@ -627,7 +624,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                   <button
                     type="button"
                     onClick={() => go('contact')}
-                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] cursor-pointer transition-colors"
+                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
                   >
                     联系我们
                   </button>

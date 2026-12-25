@@ -188,7 +188,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
                     </div>
                     <span
                       className={`text-xs shrink-0 ${
-                        active ? 'text-[#1447A6] font-medium' : 'text-neutral-400'
+                        active ? 'text-[#144098] font-medium' : 'text-neutral-400'
                       }`}
                     >
                       {member.group}
@@ -206,7 +206,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
           >
             <div className="p-6 lg:p-8 border-b border-black/[0.08] bg-[#F8FAFC] space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
-                <span className="font-medium text-[#1447A6]">{current.group}</span>
+                <span className="font-medium text-[#144098]">{current.group}</span>
                 <span aria-hidden="true">·</span>
                 <span>{current.meta}</span>
               </div>
@@ -225,7 +225,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
 
               {current.leader && (
                 <div className="border-t border-black/[0.08] pt-5 space-y-1.5">
-                  <div className="text-xs font-medium text-[#1447A6]">主要负责人简介</div>
+                  <div className="text-xs font-medium text-[#144098]">主要负责人简介</div>
                   <p className="text-[14px] leading-[1.75] text-[#071A33]">{current.leader}</p>
                 </div>
               )}
@@ -234,7 +234,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
                 <dl className="border-t border-black/[0.08] pt-5 divide-y divide-black/[0.06] text-[14px]">
                   {current.address && (
                     <div className="py-3 flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-[#1447A6] mt-1 shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#144098] mt-1 shrink-0" />
                       <div>
                         <dt className="text-xs text-neutral-500">办公地址</dt>
                         <dd className="text-[#071A33] mt-0.5">{current.address}</dd>
@@ -243,13 +243,13 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
                   )}
                   {current.phone && (
                     <div className="py-3 flex items-start gap-3">
-                      <Phone className="w-4 h-4 text-[#1447A6] mt-1 shrink-0" />
+                      <Phone className="w-4 h-4 text-[#144098] mt-1 shrink-0" />
                       <div>
                         <dt className="text-xs text-neutral-500">联系电话</dt>
                         <dd className="text-[#071A33] tabular mt-0.5">
                           {renderPhoneLinks(
                             current.phone,
-                            'hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                            'hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                           )}
                           {current.fax ? `（传真：${current.fax}）` : ''}
                         </dd>
@@ -258,13 +258,13 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
                   )}
                   {current.email && (
                     <div className="py-3 flex items-start gap-3">
-                      <Mail className="w-4 h-4 text-[#1447A6] mt-1 shrink-0" />
+                      <Mail className="w-4 h-4 text-[#144098] mt-1 shrink-0" />
                       <div>
                         <dt className="text-xs text-neutral-500">电子邮箱</dt>
                         <dd className="text-[#071A33] mt-0.5 break-all">
                           {renderEmailLinks(
                             current.email,
-                            'hover:text-[#1447A6] underline-offset-2 hover:underline transition-colors',
+                            'hover:text-[#144098] underline-offset-2 hover:underline transition-colors',
                           )}
                         </dd>
                       </div>
@@ -280,7 +280,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
                 <button
                   type="button"
                   onClick={() => navigate('contact', { topic: current.name })}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                 >
                   联系该机构
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
       <section className="w-full bg-[#F5F6F8] py-12 lg:py-14">
         <div className="max-w-[1280px] mx-auto px-4 space-y-5">
           <div className="space-y-1">
-            <span className="text-xs font-medium text-[#1447A6]">一体化协同</span>
+            <span className="text-xs font-medium text-[#144098]">一体化协同</span>
             <h2 className="font-display text-2xl font-medium text-[#071A33]">
               集团化质控与多专业牌照互补架构
             </h2>
@@ -319,7 +319,7 @@ export const MembersPage: React.FC<MembersPageProps> = ({ initialGroup, initialM
               },
             ].map((item) => (
               <div key={item.num} className="p-6 space-y-2">
-                <div className="font-display text-2xl font-medium text-[#1447A6] tabular">
+                <div className="font-display text-2xl font-medium text-[#144098] tabular">
                   {item.num}
                 </div>
                 <h3 className="font-display text-lg font-medium text-[#071A33]">{item.title}</h3>

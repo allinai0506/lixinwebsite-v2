@@ -56,7 +56,7 @@ export function EnglishInquiry({ request }: { request: { topic: string } }) {
   }
 
   return (
-    <section id="en-contact" tabIndex={-1} className="scroll-mt-14 bg-[#EEF3FA] border-t border-[#1447A6]/[0.12] py-10 lg:py-16 text-marine">
+    <section id="en-contact" tabIndex={-1} className="scroll-mt-14 bg-[#EEF3FA] border-t border-[#144098]/[0.12] py-10 lg:py-16 text-marine">
       <div className="mx-auto grid max-w-[1280px] gap-7 px-4 lg:grid-cols-[2fr_3fr] lg:gap-14">
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-accent">Shanghai headquarters</p>
@@ -85,7 +85,7 @@ export function EnglishInquiry({ request }: { request: { topic: string } }) {
               })}
             </ul>
           </details>
-          <p className="mt-5 border-t border-[#1447A6]/[0.14] pt-4 text-sm leading-6 text-slate-600">
+          <p className="mt-5 border-t border-[#144098]/[0.14] pt-4 text-sm leading-6 text-slate-600">
             We check independence and conflicts of interest before accepting an engagement. Where needed, we arrange a confidentiality agreement before sharing sensitive documents.
           </p>
         </div>

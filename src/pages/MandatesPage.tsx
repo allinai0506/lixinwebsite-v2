@@ -111,13 +111,13 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
       {tab === 'cases' && (
         <div className="flex flex-col">
           {/* Top Airy Lixin-Blue Authority KPI Strip */}
-          <section className="w-full bg-[#EEF3FA] border-b border-[#1447A6]/[0.12] py-10 lg:py-12">
+          <section className="w-full bg-[#EEF3FA] border-b border-[#144098]/[0.12] py-10 lg:py-12">
             <div className="max-w-[1280px] mx-auto px-4">
               <div className="grid grid-cols-2 lg:grid-cols-4">
                 {INSTITUTIONAL_METRICS.map((metric, idx) => (
                   <div
                     key={metric.unit}
-                    className={`space-y-1.5 border-[#1447A6]/[0.16] ${
+                    className={`space-y-1.5 border-[#144098]/[0.16] ${
                       idx % 2 === 1 ? 'border-l pl-4 sm:pl-6' : 'pr-4 sm:pr-6'
                     } ${
                       idx >= 2 ? 'border-t pt-5 mt-5 lg:border-t-0 lg:pt-0 lg:mt-0' : ''
@@ -132,7 +132,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                     <div className="font-display text-2xl lg:text-[26px] font-medium text-[#071A33] tabular leading-tight">
                       {metric.value}
                     </div>
-                    <div className="text-xs font-medium text-[#1447A6]">{metric.unit}</div>
+                    <div className="text-xs font-medium text-[#144098]">{metric.unit}</div>
                     <p className="text-xs leading-relaxed text-neutral-600">{metric.detail}</p>
                   </div>
                 ))}
@@ -147,8 +147,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                      <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                      <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                      <span className="text-xs font-medium tracking-wide text-[#144098]">
                         业绩案例库
                       </span>
                     </div>
@@ -166,7 +166,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                       <button
                         type="button"
                         onClick={resetFilters}
-                        className="font-medium text-[#1447A6] hover:text-[#071A33] cursor-pointer transition-colors"
+                        className="font-medium text-[#144098] hover:text-[#071A33] cursor-pointer transition-colors"
                       >
                         重置筛选
                       </button>
@@ -201,7 +201,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                           {opt.label}
                           <span
                             aria-hidden="true"
-                            className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#1447A6] transition-opacity ${
+                            className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#144098] transition-opacity ${
                               active ? 'opacity-100' : 'opacity-0'
                             }`}
                           />
@@ -232,7 +232,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                           aria-selected={active}
                           onClick={() => setIndustryFilter(opt.id)}
                           className={`relative pb-1 text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors ${
-                            active ? 'text-[#1447A6]' : 'text-neutral-500 hover:text-[#071A33]'
+                            active ? 'text-[#144098]' : 'text-neutral-500 hover:text-[#071A33]'
                           }`}
                         >
                           {opt.label}
@@ -267,7 +267,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                     >
                       <div className="space-y-3">
                         <div className="flex items-baseline justify-between gap-2 text-xs text-neutral-500 tabular pb-2.5 border-b border-black/[0.06]">
-                          <span className="font-medium text-[#1447A6]">{item.sourceTag}</span>
+                          <span className="font-medium text-[#144098]">{item.sourceTag}</span>
                           <span>{item.year}</span>
                         </div>
 
@@ -291,7 +291,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                         <button
                           type="button"
                           onClick={() => navigate(item.targetPage, item.query)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#1447A6] cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#071A33] group-hover:text-[#144098] cursor-pointer transition-colors"
                         >
                           <span>{item.actionLabel}</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
@@ -309,14 +309,14 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.12] hover:border-[#1447A6] cursor-pointer transition-colors"
+                      className="h-9 px-4 rounded-lg text-[13px] font-medium text-[#071A33] bg-[#F8FAFC] border border-black/[0.12] hover:border-[#144098] cursor-pointer transition-colors"
                     >
                       查看全部 {CASE_LIBRARY.length} 宗案例
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('contact', { topic: '同类行业项目经验咨询' })}
-                      className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#1447A6] cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
                     >
                       咨询定制经验
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -333,8 +333,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.08]">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       客户覆盖
                     </span>
                   </div>
@@ -370,8 +370,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
               <div className="lg:col-span-5 space-y-5">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       国内布局
                     </span>
                   </div>
@@ -398,8 +398,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
               <div className="lg:col-span-7 space-y-5">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       全球协作
                     </span>
                   </div>
@@ -417,7 +417,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                       key={c.continent}
                       className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6"
                     >
-                      <span className="font-display text-base font-medium text-[#1447A6] w-20 shrink-0">
+                      <span className="font-display text-base font-medium text-[#144098] w-20 shrink-0">
                         {c.continent}
                       </span>
                       <span className="text-[14px] leading-relaxed text-neutral-700">
@@ -434,8 +434,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
             <div className="max-w-[1280px] mx-auto px-4 space-y-6">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                  <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                  <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-medium tracking-wide text-[#144098]">
                     跨境标杆
                   </span>
                 </div>
@@ -448,7 +448,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                 {OVERSEAS_COVERAGE.classicCases.map((item, idx) => (
                   <div key={item.title} className="p-6 lg:p-7 space-y-3">
                     <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-black/[0.06]">
-                      <span className="font-display text-2xl font-medium text-[#1447A6] tabular">
+                      <span className="font-display text-2xl font-medium text-[#144098] tabular">
                         {item.year}
                       </span>
                       <span className="text-xs text-neutral-400 tabular">{`0${idx + 1}`}</span>
@@ -473,8 +473,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.08]">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                    <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                    <span className="text-xs font-medium tracking-wide text-[#144098]">
                       经营规模曲线
                     </span>
                   </div>
@@ -486,8 +486,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                   </p>
                 </div>
 
-                <div className="bg-[#EEF3FA] border border-[#1447A6]/[0.18] border-l-[3px] border-l-[#1447A6] px-5 py-3 rounded-r-lg shrink-0 space-y-0.5">
-                  <div className="text-xs font-medium text-[#1447A6] tabular">
+                <div className="bg-[#EEF3FA] border border-[#144098]/[0.18] border-l-[3px] border-l-[#144098] px-5 py-3 rounded-r-lg shrink-0 space-y-0.5">
+                  <div className="text-xs font-medium text-[#144098] tabular">
                     {activePoint.year} 年度业务收入
                   </div>
                   <div className="font-display text-2xl font-medium text-[#071A33] tabular">
@@ -511,7 +511,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                 </div>
                 <div className="px-5 py-3.5 space-y-0.5">
                   <div className="text-xs text-neutral-500">近五年周期韧性</div>
-                  <div className="font-display text-xl font-medium text-[#1447A6] tabular">
+                  <div className="font-display text-xl font-medium text-[#144098] tabular">
                     连续 5 年高于 2.5 亿
                   </div>
                 </div>
@@ -572,10 +572,10 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                               style={{ height: `${heightPct}%` }}
                               className={`w-full max-w-[34px] rounded-t-sm transition-colors duration-150 ${
                                 isActive
-                                  ? 'bg-[#1447A6]'
+                                  ? 'bg-[#144098]'
                                   : isPeak
                                   ? 'bg-[#071A33]'
-                                  : 'bg-[#071A33]/70 group-hover:bg-[#1447A6]/85'
+                                  : 'bg-[#071A33]/70 group-hover:bg-[#144098]/85'
                               }`}
                             />
                           </div>
@@ -591,7 +591,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                         <div
                           key={point.year}
                           className={`flex-1 text-center text-xs tabular ${
-                            isActive ? 'text-[#1447A6] font-medium' : 'text-neutral-500'
+                            isActive ? 'text-[#144098] font-medium' : 'text-neutral-500'
                           }`}
                         >
                           {point.year}
@@ -612,8 +612,8 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
             <div className="max-w-[1280px] mx-auto px-4 space-y-6">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-[2px] bg-[#1447A6] shrink-0" aria-hidden="true" />
-                  <span className="text-xs font-medium tracking-wide text-[#1447A6]">
+                  <span className="w-5 h-[2px] bg-[#144098] shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-medium tracking-wide text-[#144098]">
                     1996至2026
                   </span>
                 </div>
@@ -628,7 +628,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                     key={m.year}
                     className="border-r border-b border-black/[0.08] p-5 flex items-baseline gap-5"
                   >
-                    <span className="font-display text-xl font-medium text-[#1447A6] tabular w-12 shrink-0">
+                    <span className="font-display text-xl font-medium text-[#144098] tabular w-12 shrink-0">
                       {m.year}
                     </span>
                     <span className="text-[14px] leading-relaxed text-neutral-800">{m.event}</span>
