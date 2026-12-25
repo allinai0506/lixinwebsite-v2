@@ -355,7 +355,7 @@ export const PracticesPage: React.FC<PracticesPageProps> = ({ initialId, initial
                 <button
                   type="button"
                   onClick={() => navigate('contact', { topic: current.title })}
-                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap cursor-pointer transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap cursor-pointer transition-colors duration-150"
                 >
                   发起该领域业务委托
                   <ArrowRight className="w-3.5 h-3.5" />

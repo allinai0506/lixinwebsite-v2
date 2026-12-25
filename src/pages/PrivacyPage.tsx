@@ -204,7 +204,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ lang = 'zh' }) => {
                 </div>
                 <a
                   href={mailto.mailtoHref}
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap shrink-0 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   {isEn ? 'Email Privacy Desk' : '发送咨询邮件'}

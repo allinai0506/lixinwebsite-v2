@@ -16,7 +16,7 @@ const offices: Record<string, string> = {
 };
 
 const field = 'mt-1.5 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2.5 text-base text-marine focus:border-accent';
-const action = 'inline-flex items-center justify-center gap-2 rounded-md bg-marine text-white min-h-11 px-4 text-sm cursor-pointer hover:bg-accent';
+const action = 'inline-flex items-center justify-center gap-2 rounded-md bg-[#1447A6] text-white min-h-11 px-4 text-sm cursor-pointer hover:bg-[#0E3682]';
 
 export function EnglishInquiry({ request }: { request: { topic: string } }) {
   const [topic, setTopic] = useState(request.topic);

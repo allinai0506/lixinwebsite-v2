@@ -550,7 +550,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                   <button
                     type="button"
                     onClick={() => handleEnAnchor('en-contact')}
-                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
+                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] cursor-pointer transition-colors"
                   >
                     Contact Us
                   </button>
@@ -624,7 +624,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, isEnglish: isEnglish
                   <button
                     type="button"
                     onClick={() => go('contact')}
-                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
+                    className="w-full h-11 rounded-md text-[14px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] cursor-pointer transition-colors"
                   >
                     联系我们
                   </button>

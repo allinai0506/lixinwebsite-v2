@@ -236,7 +236,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setTopicFilter('all')}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] cursor-pointer transition-colors"
                   >
                     显示全部研究
                   </button>
@@ -315,7 +315,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveArticle(leadArticle)}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap cursor-pointer transition-colors"
                   >
                     阅读全文简报
                     <ArrowUpRight className="w-3.5 h-3.5" />

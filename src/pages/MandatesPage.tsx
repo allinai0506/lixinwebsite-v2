@@ -316,7 +316,7 @@ export const MandatesPage: React.FC<MandatesPageProps> = ({ initialTab }) => {
                     <button
                       type="button"
                       onClick={() => navigate('contact', { topic: '同类行业项目经验咨询' })}
-                      className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] cursor-pointer transition-colors"
                     >
                       咨询定制经验
                       <ArrowRight className="w-3.5 h-3.5" />

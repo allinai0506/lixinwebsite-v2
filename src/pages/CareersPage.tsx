@@ -150,7 +150,7 @@ export const CareersPage: React.FC = () => {
                 href={`mailto:${CAREER_GROWTH_SYSTEM.hrEmails[0]}?subject=${encodeURIComponent(
                   `应聘-${activeJob.title}`,
                 )}`}
-                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 transition-colors w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap shrink-0 transition-colors w-full sm:w-auto"
               >
                 <Mail className="w-3.5 h-3.5" />
                 发送应聘邮件

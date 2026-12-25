@@ -202,7 +202,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={draft.mailtoHref}
-                    className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     在邮箱中打开草稿
@@ -332,7 +332,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </span>
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-11 sm:h-10 px-5 rounded-lg text-[14px] sm:text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-11 sm:h-10 px-5 rounded-lg text-[14px] sm:text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                   >
                     生成邮件草稿
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -461,7 +461,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     setInquiryType('评估报告核验与备案咨询');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap cursor-pointer transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 sm:h-9 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap cursor-pointer transition-colors"
                 >
                   生成核验沟通函
                   <ArrowRight className="w-3.5 h-3.5" />

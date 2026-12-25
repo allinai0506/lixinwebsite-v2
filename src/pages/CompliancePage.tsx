@@ -219,7 +219,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ lang = 'zh' }) =
               <div className="pt-2 flex flex-wrap items-center gap-2.5">
                 <a
                   href={feedback.mailtoHref}
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-white bg-[#071A33] hover:bg-[#144098] whitespace-nowrap transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg text-[13px] font-medium text-white bg-[#1447A6] hover:bg-[#0E3682] whitespace-nowrap transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   {isEn ? 'Draft Feedback Email' : '打开邮箱发送反馈'}
